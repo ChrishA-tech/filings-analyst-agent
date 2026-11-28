@@ -5,10 +5,29 @@ import json
 from pathlib import Path
 
 from . import config as C
+from . import finance as F
 from .agents import build
 from .llm import APIEmbeddings, FakeChat, HashEmbeddings, OpenAICompat
 from .retrieval import HybridIndex, load_rows, to_documents
 from .text import documents
+
+
+def finance_tool(sec_dir: Path = None):
+    """Deterministic finance tool from the XBRL facts on disk, or None if no filings have been downloaded.
+
+    Company names come from meta.json (what was actually fetched); falls back to config.COMPANIES."""
+    sec_dir = sec_dir or C.DATA / "sec"
+    meta_path = sec_dir / "meta.json"
+    if not meta_path.exists():
+        return None
+    meta = json.loads(meta_path.read_text())
+    facts_by, names = {}, {}
+    for t, m in meta.items():
+        f = F.load_facts(t, sec_dir)
+        if f:
+            facts_by[t] = f
+            names[t] = m.get("name") or (C.COMPANIES.get(t, (t,))[0])
+    return F.make_tool(facts_by, names) if facts_by else None
 
 
 def build_corpus(sec_dir: Path = None, out: Path = None) -> Path:
@@ -17,14 +36,19 @@ def build_corpus(sec_dir: Path = None, out: Path = None) -> Path:
     problems = []
     with out.open("w") as f:
         for t, m in meta.items():
-            raw = (sec_dir / f"{t}_10k.html").read_text(errors="ignore")
-            docs = documents(t, m["name"], m["report_date"][:4], raw)
-            items = sorted({d["meta"]["item"] for d in docs})
-            size = {i: sum(len(d["text"]) for d in docs if d["meta"]["item"] == i) // 1000 for i in ("1", "1A", "7", "8")}
-            print(f"{t}: {len(docs)} chunks, items {items}, thousand chars in Items 1/1A/7/8: {size}")
-            problems += [f"{t} missing Item {i}" for i in ("1", "1A", "7", "8") if i not in items]
-            for d in docs:
-                f.write(json.dumps(d) + "\n")
+            filings = m.get("filings") or [{"report_date": m["report_date"]}]   # back-compat: single latest filing
+            for fil in filings:
+                fy = fil["report_date"][:4]
+                path = sec_dir / f"{t}_{fy}_10k.html"
+                if not path.exists():
+                    path = sec_dir / f"{t}_10k.html"                             # legacy single-year layout
+                docs = documents(t, m["name"], fy, path.read_text(errors="ignore"))
+                items = sorted({d["meta"]["item"] for d in docs})
+                size = {i: sum(len(d["text"]) for d in docs if d["meta"]["item"] == i) // 1000 for i in ("1", "1A", "7", "8")}
+                print(f"{t} FY{fy}: {len(docs)} chunks, items {items}, thousand chars in Items 1/1A/7/8: {size}")
+                problems += [f"{t} FY{fy} missing Item {i}" for i in ("1", "1A", "7", "8") if i not in items]
+                for d in docs:
+                    f.write(json.dumps(d) + "\n")
     if problems:                      # section split failed: evals by Item would be meaningless
         print("WARNING: " + "; ".join(problems))
     return out
@@ -44,4 +68,4 @@ def make(backend: str = "ollama", verify: bool = True, chunks: Path = None,
         tag = f"{backend}-{llm.embed_model.replace(':', '_').replace('/', '_')}-{digest}"
         pdir = (C.INDEX_DIR / tag) if persist else None
     index = HybridIndex(to_documents(rows), emb, persist_dir=pdir)
-    return index, llm, build(index, llm, verify=verify)
+    return index, llm, build(index, llm, verify=verify, finance_tool=finance_tool())

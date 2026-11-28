@@ -37,6 +37,7 @@ class State(TypedDict, total=False):
     answer: str
     citations: List[Dict]
     status: str            # answered | abstained | blocked
+    tool: str              # "finance" when the deterministic finance tool answered
     trace: List[Dict]
 
 
@@ -56,8 +57,13 @@ def _sources(docs) -> str:
                      f"{d.page_content}" for i, d in enumerate(docs))
 
 
-def build(index, llm, verify: bool = True, judge=None):
-    """judge defaults to the same model; pass a different one to separate generator and verifier."""
+def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
+    """judge defaults to the same model; pass a different one to separate generator and verifier.
+
+    finance_tool: optional callable(question) -> {"status","answer","citations"} or None. When given, comparison
+    and trend questions are answered deterministically from XBRL (exact figures, cited) instead of via the LLM;
+    everything else falls through to the retrieve->research->verify path unchanged. Default None keeps the
+    original behaviour exactly."""
     judge = judge or llm
 
     def timed(name):
@@ -75,6 +81,16 @@ def build(index, llm, verify: bool = True, judge=None):
         if INJECTION.search(s["question"]):
             return {"status": "blocked", "answer": "Request blocked: it looks like a prompt-injection attempt.", "citations": []}
         return {"attempts": 0, "feedback": ""}
+
+    @timed("plan")
+    def plan(s):
+        """Try the deterministic finance tool first; if it answers, skip the LLM path entirely."""
+        if finance_tool:
+            r = finance_tool(s["question"])
+            if r:
+                return {"status": r["status"], "answer": r["answer"], "citations": r.get("citations", []),
+                        "tool": "finance"}
+        return {}
 
     @timed("retrieve")
     def retrieve(s):
@@ -136,10 +152,12 @@ def build(index, llm, verify: bool = True, judge=None):
         return {"status": "answered", "answer": text, "citations": cites}
 
     g = StateGraph(State)
-    for name, fn in [("guard", guard), ("retrieve", retrieve), ("research", research), ("verify", verifier), ("finalize", finalize)]:
+    for name, fn in [("guard", guard), ("plan", plan), ("retrieve", retrieve), ("research", research),
+                     ("verify", verifier), ("finalize", finalize)]:
         g.add_node(name, fn)
     g.set_entry_point("guard")
-    g.add_conditional_edges("guard", lambda s: END if s.get("status") == "blocked" else "retrieve")
+    g.add_conditional_edges("guard", lambda s: END if s.get("status") == "blocked" else "plan")
+    g.add_conditional_edges("plan", lambda s: END if s.get("tool") == "finance" else "retrieve")
     g.add_edge("retrieve", "research")
     g.add_conditional_edges("research", route, {"verify": "verify", "finalize": "finalize"})
     g.add_conditional_edges("verify", after_verify, {"research": "research", "finalize": "finalize"})

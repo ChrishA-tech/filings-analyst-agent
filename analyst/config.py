@@ -7,10 +7,15 @@ DATA = ROOT / "data"
 INDEX_DIR = DATA / "chroma"
 RESULTS = ROOT / "results"
 
-# Latest 10-K of each company (SEC EDGAR). CIKs from https://www.sec.gov/cgi-bin/browse-edgar
+# Companies to cover (SEC EDGAR). CIKs from https://www.sec.gov/cgi-bin/browse-edgar
 COMPANIES = {"AAPL": ("Apple", 320193), "MSFT": ("Microsoft", 789019), "NVDA": ("NVIDIA", 1045810),
-             "AMZN": ("Amazon", 1018724), "GOOGL": ("Alphabet", 1652044)}
+             "AMZN": ("Amazon", 1018724), "GOOGL": ("Alphabet", 1652044), "META": ("Meta Platforms", 1326801),
+             "TSLA": ("Tesla", 1318605), "AMD": ("AMD", 2488), "INTC": ("Intel", 50863),
+             "CRM": ("Salesforce", 1108524)}
 # Not JPMorgan: its 10-K body is a cross-reference shell, the content sits in the annual-report exhibit.
+# How many consecutive 10-Ks to download per company (1 = latest only). >1 enables multi-year trend questions
+# over the 10-K prose; the XBRL facts file already spans all years, so the finance tool does trends regardless.
+YEARS = int(os.environ.get("ANALYST_YEARS", "1"))
 # SEC requires a descriptive User-Agent with contact details for automated access.
 SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "Chrish Pep Felix A research project chrishpepfelixa@gmail.com")
 
