@@ -19,7 +19,7 @@ HTML = """<html><body><div style="display:none">hidden xbrl junk</div>
 
 def facts(acc, end, rev, ni, assets):
     def u(v, start=True):
-        d = {"val": v, "accn": acc, "end": end}
+        d = {"val": v, "accn": acc, "end": end, "form": "10-K", "fy": int(end[:4]), "fp": "FY"}
         if start:
             d["start"] = "2024-01-01"
         return {"units": {"USD": [d]}}

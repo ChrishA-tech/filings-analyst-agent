@@ -82,11 +82,26 @@ def test_abstains_without_evidence(corpus):
     assert ask(app, "zebra quantum giraffe?", "AAA")["answer"] == ABSTAIN
 
 
+def test_finance_tool_routes_comparison(corpus):
+    """A cross-company question is answered deterministically by the finance tool (not the LLM)."""
+    from analyst.pipeline import finance_tool
+    sec, _ = corpus
+    idx, _ = _app(corpus)
+    app = build(idx, FakeChat(), finance_tool=finance_tool(sec))
+    out = ask(app, "Compare the total revenue of Acme and Bolt")
+    assert out["status"] == "answered" and "Bolt" in out["answer"]      # Bolt $9.10B > Acme $5.00B
+    assert any(n["node"] == "plan" for n in out["trace"])
+    # a qualitative question still goes through retrieve -> research, not the tool
+    q = ask(app, "What does Acme say about cybersecurity breach risk?", "AAA")
+    assert q["status"] == "answered" and q.get("tool") != "finance"
+
+
 def test_eval_end_to_end(corpus, tmp_path):
     sec, _ = corpus
     cases = build_cases(sec)
     cats = {c["category"] for c in cases}
-    assert cats == {"numeric", "qualitative", "unanswerable", "adversarial"}
+    # single-year fixture -> trend needs >=2 years so it isn't generated; compare needs >=2 companies -> present
+    assert cats == {"numeric", "qualitative", "compare", "unanswerable", "adversarial"}
     assert any(c["category"] == "numeric" and c["truth"] == 5_000e6 for c in cases)
     idx, app = _app(corpus)
     rows = run(app, idx, cases, tmp_path / "log.jsonl")

@@ -24,29 +24,47 @@ def _get(url: str, retries: int = 3) -> bytes:
     raise RuntimeError("unreachable")
 
 
-def latest_10k(cik: int) -> Dict:
+def recent_10ks(cik: int, n: int = 1) -> list:
+    """The n most recent 10-K filings for a company, newest first."""
     sub = json.loads(_get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
     r = sub["filings"]["recent"]
+    out = []
     for i, form in enumerate(r["form"]):
         if form == "10-K":
-            return {"accession": r["accessionNumber"][i], "primary": r["primaryDocument"][i],
-                    "report_date": r["reportDate"][i], "filing_date": r["filingDate"][i]}
-    raise ValueError(f"No 10-K found for CIK {cik}")
+            out.append({"accession": r["accessionNumber"][i], "primary": r["primaryDocument"][i],
+                        "report_date": r["reportDate"][i], "filing_date": r["filingDate"][i]})
+            if len(out) >= n:
+                break
+    if not out:
+        raise ValueError(f"No 10-K found for CIK {cik}")
+    return out
 
 
-def download(out: Path = None) -> Dict[str, Dict]:
+def latest_10k(cik: int) -> Dict:
+    return recent_10ks(cik, 1)[0]
+
+
+def download(out: Path = None, years: int = None) -> Dict[str, Dict]:
+    """Download the last `years` 10-Ks per company (default C.YEARS). The latest is always written as
+    {ticker}_10k.html (legacy name); earlier years as {ticker}_{fiscal_year}_10k.html. One companyfacts file
+    per company holds every year's XBRL. meta[ticker]['filings'] lists all downloaded years, newest first."""
     out = out or C.DATA / "sec"
+    years = years or C.YEARS
     out.mkdir(parents=True, exist_ok=True)
     meta = {}
     for ticker, (name, cik) in C.COMPANIES.items():
-        f = latest_10k(cik)
-        acc = f["accession"].replace("-", "")
-        html = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{f['primary']}")
-        (out / f"{ticker}_10k.html").write_bytes(html)
+        fils = recent_10ks(cik, years)
+        for j, f in enumerate(fils):
+            acc = f["accession"].replace("-", "")
+            html = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{f['primary']}")
+            (out / f"{ticker}_{f['report_date'][:4]}_10k.html").write_bytes(html)
+            if j == 0:
+                (out / f"{ticker}_10k.html").write_bytes(html)      # latest, legacy name
+            time.sleep(0.5)                      # stay well under SEC's 10 requests/second limit
         facts = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
         (out / f"{ticker}_facts.json").write_bytes(facts)
-        meta[ticker] = {"name": name, "cik": cik, **f}
-        time.sleep(0.5)                      # stay well under SEC's 10 requests/second limit
+        meta[ticker] = {"name": name, "cik": cik, **fils[0], "filings": fils}
+        time.sleep(0.5)
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     return meta
 

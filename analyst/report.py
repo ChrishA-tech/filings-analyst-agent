@@ -22,7 +22,7 @@ def render() -> str:
         vs = list(r["variants"].values())
         rows = [("Model", [v["model"] for v in vs], False),
                 ("Overall accuracy", [v["overall_accuracy"] for v in vs], True)]
-        for cat in ("numeric", "numeric_new", "qualitative", "unanswerable", "adversarial"):
+        for cat in ("numeric", "numeric_new", "qualitative", "compare", "trend", "unanswerable", "adversarial"):
             label = "Numeric (held-out metrics) accuracy" if cat == "numeric_new" else f"{cat.capitalize()} accuracy"
             rows.append((label, [v["by_category"].get(cat, {}).get("accuracy") for v in vs], True))
         rows += [("Figure present in retrieved passages (numeric)",
