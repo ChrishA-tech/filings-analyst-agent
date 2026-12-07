@@ -1,0 +1,666 @@
+{
+  "corpus": [
+    {
+      "doc": "JPM-2022-Assets",
+      "year": 2022,
+      "issuer": "JPM",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000019617-23-000231",
+      "currency": "USD",
+      "value": 3665743000000
+    },
+    {
+      "doc": "JPM-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000019617-23-000231",
+      "currency": "USD",
+      "value": 37676000000
+    },
+    {
+      "doc": "JPM-2023-Assets",
+      "year": 2023,
+      "issuer": "JPM",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000019617-24-000225",
+      "currency": "USD",
+      "value": 3875393000000
+    },
+    {
+      "doc": "JPM-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000019617-24-000225",
+      "currency": "USD",
+      "value": 49552000000
+    },
+    {
+      "doc": "JPM-2024-Assets",
+      "year": 2024,
+      "issuer": "JPM",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000019617-25-000270",
+      "currency": "USD",
+      "value": 4002814000000
+    },
+    {
+      "doc": "JPM-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000019617-25-000270",
+      "currency": "USD",
+      "value": 58471000000
+    },
+    {
+      "doc": "PEP-2022-Assets",
+      "year": 2022,
+      "issuer": "PEP",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000077476-23-000007",
+      "currency": "USD",
+      "value": 92187000000
+    },
+    {
+      "doc": "PEP-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000077476-23-000007",
+      "currency": "USD",
+      "value": 8910000000
+    },
+    {
+      "doc": "PEP-2023-Assets",
+      "year": 2023,
+      "issuer": "PEP",
+      "metric": "Assets",
+      "period_end": "2023-12-30",
+      "accession": "0000077476-24-000008",
+      "currency": "USD",
+      "value": 100495000000
+    },
+    {
+      "doc": "PEP-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-30",
+      "accession": "0000077476-24-000008",
+      "currency": "USD",
+      "value": 9074000000
+    },
+    {
+      "doc": "PEP-2024-Assets",
+      "year": 2024,
+      "issuer": "PEP",
+      "metric": "Assets",
+      "period_end": "2024-12-28",
+      "accession": "0000077476-25-000007",
+      "currency": "USD",
+      "value": 99467000000
+    },
+    {
+      "doc": "PEP-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-28",
+      "accession": "0000077476-25-000007",
+      "currency": "USD",
+      "value": 9578000000
+    },
+    {
+      "doc": "IBM-2022-Assets",
+      "year": 2022,
+      "issuer": "IBM",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0001558370-23-002376",
+      "currency": "USD",
+      "value": 127243000000
+    },
+    {
+      "doc": "IBM-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0001558370-23-002376",
+      "currency": "USD",
+      "value": 1639000000
+    },
+    {
+      "doc": "IBM-2023-Assets",
+      "year": 2023,
+      "issuer": "IBM",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000051143-24-000012",
+      "currency": "USD",
+      "value": 135241000000
+    },
+    {
+      "doc": "IBM-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000051143-24-000012",
+      "currency": "USD",
+      "value": 7502000000
+    },
+    {
+      "doc": "IBM-2024-Assets",
+      "year": 2024,
+      "issuer": "IBM",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000051143-25-000015",
+      "currency": "USD",
+      "value": 137175000000
+    },
+    {
+      "doc": "IBM-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000051143-25-000015",
+      "currency": "USD",
+      "value": 6023000000
+    },
+    {
+      "doc": "DIS-2022-Assets",
+      "year": 2022,
+      "issuer": "DIS",
+      "metric": "Assets",
+      "period_end": "2022-10-01",
+      "accession": "0001744489-22-000213",
+      "currency": "USD",
+      "value": 203631000000
+    },
+    {
+      "doc": "DIS-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-10-01",
+      "accession": "0001744489-22-000213",
+      "currency": "USD",
+      "value": 3145000000
+    },
+    {
+      "doc": "DIS-2023-Assets",
+      "year": 2023,
+      "issuer": "DIS",
+      "metric": "Assets",
+      "period_end": "2023-09-30",
+      "accession": "0001744489-23-000216",
+      "currency": "USD",
+      "value": 205579000000
+    },
+    {
+      "doc": "DIS-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-09-30",
+      "accession": "0001744489-23-000216",
+      "currency": "USD",
+      "value": 2354000000
+    },
+    {
+      "doc": "DIS-2024-Assets",
+      "year": 2024,
+      "issuer": "DIS",
+      "metric": "Assets",
+      "period_end": "2024-09-28",
+      "accession": "0001744489-24-000276",
+      "currency": "USD",
+      "value": 196219000000
+    },
+    {
+      "doc": "DIS-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-09-28",
+      "accession": "0001744489-24-000276",
+      "currency": "USD",
+      "value": 4972000000
+    },
+    {
+      "doc": "ORCL-2022-Assets",
+      "year": 2022,
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "period_end": "2022-05-31",
+      "accession": "0001564590-22-023675",
+      "currency": "USD",
+      "value": 109297000000
+    },
+    {
+      "doc": "ORCL-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-05-31",
+      "accession": "0001564590-22-023675",
+      "currency": "USD",
+      "value": 6717000000
+    },
+    {
+      "doc": "ORCL-2023-Assets",
+      "year": 2023,
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "period_end": "2023-05-31",
+      "accession": "0000950170-23-028914",
+      "currency": "USD",
+      "value": 134384000000
+    },
+    {
+      "doc": "ORCL-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-05-31",
+      "accession": "0000950170-23-028914",
+      "currency": "USD",
+      "value": 8503000000
+    },
+    {
+      "doc": "ORCL-2024-Assets",
+      "year": 2024,
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "period_end": "2024-05-31",
+      "accession": "0000950170-24-075605",
+      "currency": "USD",
+      "value": 140976000000
+    },
+    {
+      "doc": "ORCL-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-05-31",
+      "accession": "0000950170-24-075605",
+      "currency": "USD",
+      "value": 10467000000
+    }
+  ],
+  "cases": [
+    {
+      "question": "What was JPM's total assets in fiscal 2022?",
+      "issuer": "JPM",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "JPM-2022-Assets",
+      "expected_value": 3665743000000
+    },
+    {
+      "question": "What was JPM's net income in fiscal 2022?",
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "JPM-2022-NetIncomeLoss",
+      "expected_value": 37676000000
+    },
+    {
+      "question": "What was JPM's operating income in fiscal 2022?",
+      "issuer": "JPM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JPM's total assets in fiscal 2023?",
+      "issuer": "JPM",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "JPM-2023-Assets",
+      "expected_value": 3875393000000
+    },
+    {
+      "question": "What was JPM's net income in fiscal 2023?",
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "JPM-2023-NetIncomeLoss",
+      "expected_value": 49552000000
+    },
+    {
+      "question": "What was JPM's operating income in fiscal 2023?",
+      "issuer": "JPM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JPM's total assets in fiscal 2024?",
+      "issuer": "JPM",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "JPM-2024-Assets",
+      "expected_value": 4002814000000
+    },
+    {
+      "question": "What was JPM's net income in fiscal 2024?",
+      "issuer": "JPM",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "JPM-2024-NetIncomeLoss",
+      "expected_value": 58471000000
+    },
+    {
+      "question": "What was JPM's operating income in fiscal 2024?",
+      "issuer": "JPM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PEP's total assets in fiscal 2022?",
+      "issuer": "PEP",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "PEP-2022-Assets",
+      "expected_value": 92187000000
+    },
+    {
+      "question": "What was PEP's net income in fiscal 2022?",
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "PEP-2022-NetIncomeLoss",
+      "expected_value": 8910000000
+    },
+    {
+      "question": "What was PEP's operating income in fiscal 2022?",
+      "issuer": "PEP",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PEP's total assets in fiscal 2023?",
+      "issuer": "PEP",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "PEP-2023-Assets",
+      "expected_value": 100495000000
+    },
+    {
+      "question": "What was PEP's net income in fiscal 2023?",
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "PEP-2023-NetIncomeLoss",
+      "expected_value": 9074000000
+    },
+    {
+      "question": "What was PEP's operating income in fiscal 2023?",
+      "issuer": "PEP",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PEP's total assets in fiscal 2024?",
+      "issuer": "PEP",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "PEP-2024-Assets",
+      "expected_value": 99467000000
+    },
+    {
+      "question": "What was PEP's net income in fiscal 2024?",
+      "issuer": "PEP",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "PEP-2024-NetIncomeLoss",
+      "expected_value": 9578000000
+    },
+    {
+      "question": "What was PEP's operating income in fiscal 2024?",
+      "issuer": "PEP",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was IBM's total assets in fiscal 2022?",
+      "issuer": "IBM",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "IBM-2022-Assets",
+      "expected_value": 127243000000
+    },
+    {
+      "question": "What was IBM's net income in fiscal 2022?",
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "IBM-2022-NetIncomeLoss",
+      "expected_value": 1639000000
+    },
+    {
+      "question": "What was IBM's operating income in fiscal 2022?",
+      "issuer": "IBM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was IBM's total assets in fiscal 2023?",
+      "issuer": "IBM",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "IBM-2023-Assets",
+      "expected_value": 135241000000
+    },
+    {
+      "question": "What was IBM's net income in fiscal 2023?",
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "IBM-2023-NetIncomeLoss",
+      "expected_value": 7502000000
+    },
+    {
+      "question": "What was IBM's operating income in fiscal 2023?",
+      "issuer": "IBM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was IBM's total assets in fiscal 2024?",
+      "issuer": "IBM",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "IBM-2024-Assets",
+      "expected_value": 137175000000
+    },
+    {
+      "question": "What was IBM's net income in fiscal 2024?",
+      "issuer": "IBM",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "IBM-2024-NetIncomeLoss",
+      "expected_value": 6023000000
+    },
+    {
+      "question": "What was IBM's operating income in fiscal 2024?",
+      "issuer": "IBM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was DIS's total assets in fiscal 2022?",
+      "issuer": "DIS",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "DIS-2022-Assets",
+      "expected_value": 203631000000
+    },
+    {
+      "question": "What was DIS's net income in fiscal 2022?",
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "DIS-2022-NetIncomeLoss",
+      "expected_value": 3145000000
+    },
+    {
+      "question": "What was DIS's operating income in fiscal 2022?",
+      "issuer": "DIS",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was DIS's total assets in fiscal 2023?",
+      "issuer": "DIS",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "DIS-2023-Assets",
+      "expected_value": 205579000000
+    },
+    {
+      "question": "What was DIS's net income in fiscal 2023?",
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "DIS-2023-NetIncomeLoss",
+      "expected_value": 2354000000
+    },
+    {
+      "question": "What was DIS's operating income in fiscal 2023?",
+      "issuer": "DIS",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was DIS's total assets in fiscal 2024?",
+      "issuer": "DIS",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "DIS-2024-Assets",
+      "expected_value": 196219000000
+    },
+    {
+      "question": "What was DIS's net income in fiscal 2024?",
+      "issuer": "DIS",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "DIS-2024-NetIncomeLoss",
+      "expected_value": 4972000000
+    },
+    {
+      "question": "What was DIS's operating income in fiscal 2024?",
+      "issuer": "DIS",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ORCL's total assets in fiscal 2022?",
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "ORCL-2022-Assets",
+      "expected_value": 109297000000
+    },
+    {
+      "question": "What was ORCL's net income in fiscal 2022?",
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "ORCL-2022-NetIncomeLoss",
+      "expected_value": 6717000000
+    },
+    {
+      "question": "What was ORCL's operating income in fiscal 2022?",
+      "issuer": "ORCL",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ORCL's total assets in fiscal 2023?",
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "ORCL-2023-Assets",
+      "expected_value": 134384000000
+    },
+    {
+      "question": "What was ORCL's net income in fiscal 2023?",
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "ORCL-2023-NetIncomeLoss",
+      "expected_value": 8503000000
+    },
+    {
+      "question": "What was ORCL's operating income in fiscal 2023?",
+      "issuer": "ORCL",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ORCL's total assets in fiscal 2024?",
+      "issuer": "ORCL",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "ORCL-2024-Assets",
+      "expected_value": 140976000000
+    },
+    {
+      "question": "What was ORCL's net income in fiscal 2024?",
+      "issuer": "ORCL",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "ORCL-2024-NetIncomeLoss",
+      "expected_value": 10467000000
+    },
+    {
+      "question": "What was ORCL's operating income in fiscal 2024?",
+      "issuer": "ORCL",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    }
+  ]
+}

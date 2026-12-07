@@ -59,7 +59,7 @@ python run_evals.py --backend ollama    # regenerate the results table, now incl
 
 ## Structured numeric validation
 
-The [validation case study](validation/README.md) tests 150 SEC-backed claim and citation fixtures and replays 95 paired saved-model traces. Run `python validation/run.py` to reproduce both comparisons.
+The [validation case study](validation/README.md) tests 150 SEC-backed claim and citation fixtures and replays 95 paired saved-model traces. Run `python validation/run.py` to reproduce both comparisons. The [fresh model evaluation](validation/LIVE_EVAL.md) compares Qwen generation with and without the numeric citation gate on 45 questions from five additional issuers.
 
 ## Evaluation design
 
