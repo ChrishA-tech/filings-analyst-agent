@@ -57,6 +57,10 @@ python run_evals.py --backend ollama    # regenerate the results table, now incl
 | Deterministic finance tool: XBRL → ratios, YoY growth, multi-year trends, cross-company comparison, as an agent tool | `analyst/finance.py`, `analyst/agents.py` |
 | Interactive demo: Streamlit app (answer + citations + verdicts + trace + cost; financial comparison & trend tabs) | `analyst/app_ui.py` |
 
+## Structured numeric validation
+
+The [validation case study](validation/README.md) tests 150 SEC-backed claim and citation fixtures and replays 95 paired saved-model traces. Run `python validation/run.py` to reproduce both comparisons.
+
 ## Evaluation design
 
 Questions are generated from the filings (ten companies by default — Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta, Tesla, AMD, Intel, Salesforce):

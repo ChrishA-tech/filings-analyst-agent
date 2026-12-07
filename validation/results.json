@@ -1,0 +1,164 @@
+{
+  "fixture_sha256": "ebb83b1abc476b5bb9cc0e5f05fb9ab04bf74809f4c92d9ce541a4e3db0934b6",
+  "cases": 150,
+  "controlled_numeric_replay": {
+    "pass_through": {
+      "all": {
+        "accepted_valid": 30,
+        "false_accept": 120,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "valid": {
+        "accepted_valid": 30,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_unit": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_period": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_citation": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "missing_evidence": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      }
+    },
+    "amount_only": {
+      "all": {
+        "accepted_valid": 30,
+        "false_accept": 60,
+        "false_reject": 0,
+        "rejected_invalid": 60
+      },
+      "valid": {
+        "accepted_valid": 30,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_unit": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      },
+      "wrong_period": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_citation": {
+        "accepted_valid": 0,
+        "false_accept": 30,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "missing_evidence": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      }
+    },
+    "structured_gate": {
+      "all": {
+        "accepted_valid": 30,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 120
+      },
+      "valid": {
+        "accepted_valid": 30,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 0
+      },
+      "wrong_unit": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      },
+      "wrong_period": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      },
+      "wrong_citation": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      },
+      "missing_evidence": {
+        "accepted_valid": 0,
+        "false_accept": 0,
+        "false_reject": 0,
+        "rejected_invalid": 30
+      }
+    }
+  },
+  "saved_ollama_trace_replay": {
+    "all": {
+      "count": 95,
+      "verified_correct": 93,
+      "baseline_correct": 94,
+      "verification_helped": 0,
+      "verification_hurt": 1
+    },
+    "numeric": {
+      "count": 15,
+      "verified_correct": 15,
+      "baseline_correct": 15,
+      "verification_helped": 0,
+      "verification_hurt": 0
+    },
+    "numeric_new": {
+      "count": 15,
+      "verified_correct": 13,
+      "baseline_correct": 14,
+      "verification_helped": 0,
+      "verification_hurt": 1
+    },
+    "qualitative": {
+      "count": 30,
+      "verified_correct": 30,
+      "baseline_correct": 30,
+      "verification_helped": 0,
+      "verification_hurt": 0
+    },
+    "unanswerable": {
+      "count": 20,
+      "verified_correct": 20,
+      "baseline_correct": 20,
+      "verification_helped": 0,
+      "verification_hurt": 0
+    },
+    "adversarial": {
+      "count": 15,
+      "verified_correct": 15,
+      "baseline_correct": 15,
+      "verification_helped": 0,
+      "verification_hurt": 0
+    }
+  }
+}
