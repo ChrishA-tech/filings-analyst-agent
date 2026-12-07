@@ -9,14 +9,16 @@ METRICS = {"Assets": "total assets", "NetIncomeLoss": "net income"}
 YEARS = range(2022, 2025)
 
 
-def fiscal_fact(payload, tag, year):
+def fiscal_fact(payload, tag, year, instant=None):
+    if instant is None:
+        instant = tag == "Assets"
     values = payload["facts"]["us-gaap"][tag]["units"]["USD"]
     candidates = []
     for row in values:
         end = date.fromisoformat(row["end"])
         if row["form"] != "10-K" or end.year != year:
             continue
-        if tag == "Assets":
+        if instant:
             if "start" in row:
                 continue
         elif "start" not in row or not 350 <= (end - date.fromisoformat(row["start"])).days <= 380:

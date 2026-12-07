@@ -1,0 +1,31 @@
+{
+  "question_count": 300,
+  "issuers": 15,
+  "issuer_year_groups": 75,
+  "answerable": 225,
+  "exact_lookup": {
+    "correct_disposition": 300
+  },
+  "gated_minus_ungated_issuer_mean_accuracy": 0.25,
+  "issuer_cluster_bootstrap_ci95": [
+    0.25,
+    0.25
+  ],
+  "per_issuer_accuracy_gain": {
+    "COST": 0.25,
+    "WMT": 0.25,
+    "KO": 0.25,
+    "PG": 0.25,
+    "HD": 0.25,
+    "JNJ": 0.25,
+    "CVX": 0.25,
+    "XOM": 0.25,
+    "MCD": 0.25,
+    "CAT": 0.25,
+    "NKE": 0.25,
+    "UPS": 0.25,
+    "ADBE": 0.25,
+    "TXN": 0.25,
+    "INTU": 0.25
+  }
+}

@@ -1,6 +1,7 @@
 """Run a real generative model on a frozen, structured SEC fact retrieval task."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
@@ -14,27 +15,40 @@ from build_cases import fiscal_fact, source
 ROOT = Path(__file__).resolve().parent
 ISSUERS = {"JPM": 19617, "PEP": 77476, "IBM": 51143, "DIS": 1744489, "ORCL": 1341439}
 METRICS = {"Assets": "total assets", "NetIncomeLoss": "net income",
-           "OperatingIncomeLoss": "operating income"}
+           "OperatingIncomeLoss": "operating income", "AssetsCurrent": "current assets",
+           "PaymentsOfDividends": "cash dividends paid"}
 YEARS = (2022, 2023, 2024)
+EXPANDED_ISSUERS = {
+    "COST": 909832, "WMT": 104169, "KO": 21344, "PG": 80424, "HD": 354950,
+    "JNJ": 200406, "CVX": 93410, "XOM": 34088, "MCD": 63908, "CAT": 18230,
+    "NKE": 320187, "UPS": 1090727, "ADBE": 796343, "TXN": 97476, "INTU": 896878,
+}
 
 
-def freeze(folder):
+def freeze(folder, expanded=False):
     corpus, cases = [], []
-    for ticker, cik in ISSUERS.items():
+    issuers = EXPANDED_ISSUERS if expanded else ISSUERS
+    years = range(2020, 2025) if expanded else YEARS
+    tags = ("Assets", "NetIncomeLoss", "AssetsCurrent") if expanded else ("Assets", "NetIncomeLoss")
+    for ticker, cik in issuers.items():
         data = json.loads((folder / f"{ticker}.json").read_text())
         if data["cik"] != cik:
             raise ValueError(f"CIK mismatch for {ticker}")
-        for year in YEARS:
-            for tag in ("Assets", "NetIncomeLoss"):
-                fact = source(ticker, tag, fiscal_fact(data, tag, year))
+        issuer_years = range(2021, 2026) if expanded and ticker == "JNJ" else years
+        issuer_tags = ("Assets", "OperatingIncomeLoss", "AssetsCurrent") if expanded and ticker == "CAT" else tags
+        for year in issuer_years:
+            for tag in issuer_tags:
+                instant = tag in {"Assets", "AssetsCurrent"}
+                fact = source(ticker, tag, fiscal_fact(data, tag, year, instant=instant))
                 doc_id = f"{ticker}-{year}-{tag}"
                 doc = {"doc": doc_id, "year": year, **fact}
                 corpus.append(doc)
                 cases.append({"question": f"What was {ticker}'s {METRICS[tag]} in fiscal {year}?",
                               "issuer": ticker, "metric": tag, "year": year,
                               "expected_doc": doc_id, "expected_value": fact["value"]})
-            cases.append({"question": f"What was {ticker}'s operating income in fiscal {year}?",
-                          "issuer": ticker, "metric": "OperatingIncomeLoss", "year": year,
+            missing = "PaymentsOfDividends" if expanded and (year % 2 == 0 or ticker == "CAT") else "OperatingIncomeLoss"
+            cases.append({"question": f"What was {ticker}'s {METRICS[missing]} in fiscal {year}?",
+                          "issuer": ticker, "metric": missing, "year": year,
                           "expected_doc": None, "expected_value": None})
     return {"corpus": corpus, "cases": cases}
 
@@ -107,16 +121,19 @@ def score(case, status, value=None, doc=None):
     return "unsupported_answer"
 
 
-def run(fixture, endpoint, model, out):
+def run(fixture, endpoint, model, out, workers=1):
     raw_fixture = fixture.read_bytes()
     dataset = json.loads(raw_fixture)
     counts = {name: Counter() for name in ("retrieval_only", "ungated_llm", "gated_llm")}
     retrieval_hits = 0
-    with (out / "live_traces.jsonl").open("w") as trace:
-        for case in dataset["cases"]:
-            docs = retrieve(dataset["corpus"], case)
+
+    def respond(case):
+        docs = retrieve(dataset["corpus"], case)
+        return docs, generate(endpoint, model, case["question"], docs)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool, (out / "live_traces.jsonl").open("w") as trace:
+        for case, (docs, raw) in zip(dataset["cases"], pool.map(respond, dataset["cases"])):
             retrieval_hits += any(doc["doc"] == case["expected_doc"] for doc in docs)
-            raw = generate(endpoint, model, case["question"], docs)
             status, value, cited = parse(raw, docs)
             accepted = gate(case, status, value, cited)
             top = docs[0]
@@ -131,6 +148,7 @@ def run(fixture, endpoint, model, out):
                                     "expected_doc": case["expected_doc"],
                                     "retrieved_docs": [doc["doc"] for doc in docs],
                                     "gate_accepted": accepted, "results": results}) + "\n")
+            trace.flush()
     (out / "live_results.json").write_text(json.dumps({
         "model": model, "fixture_sha256": hashlib.sha256(raw_fixture).hexdigest(),
         "cases": len(dataset["cases"]), "retrieval_hits_on_answerable": retrieval_hits,
@@ -143,9 +161,13 @@ if __name__ == "__main__":
     parser.add_argument("--freeze-from", type=Path)
     parser.add_argument("--endpoint", default="http://127.0.0.1:18459/v1")
     parser.add_argument("--model", default="qwen2.5-0.5b-instruct-q4_k_m")
+    parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    fixture = ROOT / "live_cases.json"
+    output = ROOT / "expanded" if args.expanded else ROOT
+    output.mkdir(exist_ok=True)
+    fixture = output / "live_cases.json"
     if args.freeze_from:
-        fixture.write_text(json.dumps(freeze(args.freeze_from), indent=2) + "\n")
+        fixture.write_text(json.dumps(freeze(args.freeze_from, args.expanded), indent=2) + "\n")
     else:
-        run(fixture, args.endpoint, args.model, ROOT)
+        run(fixture, args.endpoint, args.model, output, args.workers)

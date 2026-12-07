@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4_k_m",
+  "fixture_sha256": "1b600136ec074c56b9eaf9d907c9561f9ac5793a4c2d1ad888855d1c6903f7de",
+  "cases": 300,
+  "retrieval_hits_on_answerable": 225,
+  "results": {
+    "retrieval_only": {
+      "correct_cited_answer": 225,
+      "unsupported_answer": 75
+    },
+    "ungated_llm": {
+      "correct_cited_answer": 225,
+      "unsupported_answer": 75
+    },
+    "gated_llm": {
+      "correct_cited_answer": 225,
+      "correct_abstention": 75
+    }
+  }
+}

@@ -1,0 +1,4656 @@
+{
+  "corpus": [
+    {
+      "doc": "COST-2020-Assets",
+      "year": 2020,
+      "issuer": "COST",
+      "metric": "Assets",
+      "period_end": "2020-08-30",
+      "accession": "0000909832-20-000017",
+      "currency": "USD",
+      "value": 55556000000
+    },
+    {
+      "doc": "COST-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-08-30",
+      "accession": "0000909832-20-000017",
+      "currency": "USD",
+      "value": 4002000000
+    },
+    {
+      "doc": "COST-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-08-30",
+      "accession": "0000909832-20-000017",
+      "currency": "USD",
+      "value": 28120000000
+    },
+    {
+      "doc": "COST-2021-Assets",
+      "year": 2021,
+      "issuer": "COST",
+      "metric": "Assets",
+      "period_end": "2021-08-29",
+      "accession": "0000909832-21-000014",
+      "currency": "USD",
+      "value": 59268000000
+    },
+    {
+      "doc": "COST-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-08-29",
+      "accession": "0000909832-21-000014",
+      "currency": "USD",
+      "value": 5007000000
+    },
+    {
+      "doc": "COST-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-08-29",
+      "accession": "0000909832-21-000014",
+      "currency": "USD",
+      "value": 29505000000
+    },
+    {
+      "doc": "COST-2022-Assets",
+      "year": 2022,
+      "issuer": "COST",
+      "metric": "Assets",
+      "period_end": "2022-08-28",
+      "accession": "0000909832-22-000021",
+      "currency": "USD",
+      "value": 64166000000
+    },
+    {
+      "doc": "COST-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-08-28",
+      "accession": "0000909832-22-000021",
+      "currency": "USD",
+      "value": 5844000000
+    },
+    {
+      "doc": "COST-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-08-28",
+      "accession": "0000909832-22-000021",
+      "currency": "USD",
+      "value": 32696000000
+    },
+    {
+      "doc": "COST-2023-Assets",
+      "year": 2023,
+      "issuer": "COST",
+      "metric": "Assets",
+      "period_end": "2023-09-03",
+      "accession": "0000909832-23-000042",
+      "currency": "USD",
+      "value": 68994000000
+    },
+    {
+      "doc": "COST-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-09-03",
+      "accession": "0000909832-23-000042",
+      "currency": "USD",
+      "value": 6292000000
+    },
+    {
+      "doc": "COST-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-09-03",
+      "accession": "0000909832-23-000042",
+      "currency": "USD",
+      "value": 35879000000
+    },
+    {
+      "doc": "COST-2024-Assets",
+      "year": 2024,
+      "issuer": "COST",
+      "metric": "Assets",
+      "period_end": "2024-09-01",
+      "accession": "0000909832-24-000049",
+      "currency": "USD",
+      "value": 69831000000
+    },
+    {
+      "doc": "COST-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-09-01",
+      "accession": "0000909832-24-000049",
+      "currency": "USD",
+      "value": 7367000000
+    },
+    {
+      "doc": "COST-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-09-01",
+      "accession": "0000909832-24-000049",
+      "currency": "USD",
+      "value": 34246000000
+    },
+    {
+      "doc": "WMT-2020-Assets",
+      "year": 2020,
+      "issuer": "WMT",
+      "metric": "Assets",
+      "period_end": "2020-01-31",
+      "accession": "0000104169-20-000011",
+      "currency": "USD",
+      "value": 236495000000
+    },
+    {
+      "doc": "WMT-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-01-31",
+      "accession": "0000104169-20-000011",
+      "currency": "USD",
+      "value": 14881000000
+    },
+    {
+      "doc": "WMT-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-01-31",
+      "accession": "0000104169-20-000011",
+      "currency": "USD",
+      "value": 61806000000
+    },
+    {
+      "doc": "WMT-2021-Assets",
+      "year": 2021,
+      "issuer": "WMT",
+      "metric": "Assets",
+      "period_end": "2021-01-31",
+      "accession": "0000104169-21-000033",
+      "currency": "USD",
+      "value": 252496000000
+    },
+    {
+      "doc": "WMT-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-01-31",
+      "accession": "0000104169-21-000033",
+      "currency": "USD",
+      "value": 13510000000
+    },
+    {
+      "doc": "WMT-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-01-31",
+      "accession": "0000104169-21-000033",
+      "currency": "USD",
+      "value": 90067000000
+    },
+    {
+      "doc": "WMT-2022-Assets",
+      "year": 2022,
+      "issuer": "WMT",
+      "metric": "Assets",
+      "period_end": "2022-01-31",
+      "accession": "0000104169-22-000012",
+      "currency": "USD",
+      "value": 244860000000
+    },
+    {
+      "doc": "WMT-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-01-31",
+      "accession": "0000104169-22-000012",
+      "currency": "USD",
+      "value": 13673000000
+    },
+    {
+      "doc": "WMT-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-01-31",
+      "accession": "0000104169-22-000012",
+      "currency": "USD",
+      "value": 81070000000
+    },
+    {
+      "doc": "WMT-2023-Assets",
+      "year": 2023,
+      "issuer": "WMT",
+      "metric": "Assets",
+      "period_end": "2023-01-31",
+      "accession": "0000104169-23-000020",
+      "currency": "USD",
+      "value": 243197000000
+    },
+    {
+      "doc": "WMT-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-01-31",
+      "accession": "0000104169-23-000020",
+      "currency": "USD",
+      "value": 11680000000
+    },
+    {
+      "doc": "WMT-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-01-31",
+      "accession": "0000104169-23-000020",
+      "currency": "USD",
+      "value": 75655000000
+    },
+    {
+      "doc": "WMT-2024-Assets",
+      "year": 2024,
+      "issuer": "WMT",
+      "metric": "Assets",
+      "period_end": "2024-01-31",
+      "accession": "0000104169-24-000056",
+      "currency": "USD",
+      "value": 252399000000
+    },
+    {
+      "doc": "WMT-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-01-31",
+      "accession": "0000104169-24-000056",
+      "currency": "USD",
+      "value": 15511000000
+    },
+    {
+      "doc": "WMT-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-01-31",
+      "accession": "0000104169-24-000056",
+      "currency": "USD",
+      "value": 76877000000
+    },
+    {
+      "doc": "KO-2020-Assets",
+      "year": 2020,
+      "issuer": "KO",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000021344-21-000008",
+      "currency": "USD",
+      "value": 87296000000
+    },
+    {
+      "doc": "KO-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000021344-21-000008",
+      "currency": "USD",
+      "value": 7747000000
+    },
+    {
+      "doc": "KO-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000021344-21-000008",
+      "currency": "USD",
+      "value": 19240000000
+    },
+    {
+      "doc": "KO-2021-Assets",
+      "year": 2021,
+      "issuer": "KO",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000021344-22-000009",
+      "currency": "USD",
+      "value": 94354000000
+    },
+    {
+      "doc": "KO-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000021344-22-000009",
+      "currency": "USD",
+      "value": 9771000000
+    },
+    {
+      "doc": "KO-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000021344-22-000009",
+      "currency": "USD",
+      "value": 22545000000
+    },
+    {
+      "doc": "KO-2022-Assets",
+      "year": 2022,
+      "issuer": "KO",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000021344-23-000011",
+      "currency": "USD",
+      "value": 92763000000
+    },
+    {
+      "doc": "KO-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000021344-23-000011",
+      "currency": "USD",
+      "value": 9542000000
+    },
+    {
+      "doc": "KO-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000021344-23-000011",
+      "currency": "USD",
+      "value": 22591000000
+    },
+    {
+      "doc": "KO-2023-Assets",
+      "year": 2023,
+      "issuer": "KO",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000021344-24-000009",
+      "currency": "USD",
+      "value": 97703000000
+    },
+    {
+      "doc": "KO-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000021344-24-000009",
+      "currency": "USD",
+      "value": 10714000000
+    },
+    {
+      "doc": "KO-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000021344-24-000009",
+      "currency": "USD",
+      "value": 26732000000
+    },
+    {
+      "doc": "KO-2024-Assets",
+      "year": 2024,
+      "issuer": "KO",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000021344-25-000011",
+      "currency": "USD",
+      "value": 100549000000
+    },
+    {
+      "doc": "KO-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000021344-25-000011",
+      "currency": "USD",
+      "value": 10631000000
+    },
+    {
+      "doc": "KO-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000021344-25-000011",
+      "currency": "USD",
+      "value": 25997000000
+    },
+    {
+      "doc": "PG-2020-Assets",
+      "year": 2020,
+      "issuer": "PG",
+      "metric": "Assets",
+      "period_end": "2020-06-30",
+      "accession": "0000080424-20-000053",
+      "currency": "USD",
+      "value": 120700000000
+    },
+    {
+      "doc": "PG-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-06-30",
+      "accession": "0000080424-20-000053",
+      "currency": "USD",
+      "value": 13027000000
+    },
+    {
+      "doc": "PG-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-06-30",
+      "accession": "0000080424-20-000053",
+      "currency": "USD",
+      "value": 27987000000
+    },
+    {
+      "doc": "PG-2021-Assets",
+      "year": 2021,
+      "issuer": "PG",
+      "metric": "Assets",
+      "period_end": "2021-06-30",
+      "accession": "0000080424-21-000100",
+      "currency": "USD",
+      "value": 119307000000
+    },
+    {
+      "doc": "PG-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-06-30",
+      "accession": "0000080424-21-000100",
+      "currency": "USD",
+      "value": 14306000000
+    },
+    {
+      "doc": "PG-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-06-30",
+      "accession": "0000080424-21-000100",
+      "currency": "USD",
+      "value": 23091000000
+    },
+    {
+      "doc": "PG-2022-Assets",
+      "year": 2022,
+      "issuer": "PG",
+      "metric": "Assets",
+      "period_end": "2022-06-30",
+      "accession": "0000080424-22-000064",
+      "currency": "USD",
+      "value": 117208000000
+    },
+    {
+      "doc": "PG-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-06-30",
+      "accession": "0000080424-22-000064",
+      "currency": "USD",
+      "value": 14742000000
+    },
+    {
+      "doc": "PG-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-06-30",
+      "accession": "0000080424-22-000064",
+      "currency": "USD",
+      "value": 21653000000
+    },
+    {
+      "doc": "PG-2023-Assets",
+      "year": 2023,
+      "issuer": "PG",
+      "metric": "Assets",
+      "period_end": "2023-06-30",
+      "accession": "0000080424-23-000073",
+      "currency": "USD",
+      "value": 120829000000
+    },
+    {
+      "doc": "PG-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-06-30",
+      "accession": "0000080424-23-000073",
+      "currency": "USD",
+      "value": 14653000000
+    },
+    {
+      "doc": "PG-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-06-30",
+      "accession": "0000080424-23-000073",
+      "currency": "USD",
+      "value": 22648000000
+    },
+    {
+      "doc": "PG-2024-Assets",
+      "year": 2024,
+      "issuer": "PG",
+      "metric": "Assets",
+      "period_end": "2024-06-30",
+      "accession": "0000080424-24-000083",
+      "currency": "USD",
+      "value": 122370000000
+    },
+    {
+      "doc": "PG-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-06-30",
+      "accession": "0000080424-24-000083",
+      "currency": "USD",
+      "value": 14879000000
+    },
+    {
+      "doc": "PG-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-06-30",
+      "accession": "0000080424-24-000083",
+      "currency": "USD",
+      "value": 24709000000
+    },
+    {
+      "doc": "HD-2020-Assets",
+      "year": 2020,
+      "issuer": "HD",
+      "metric": "Assets",
+      "period_end": "2020-02-02",
+      "accession": "0000354950-20-000015",
+      "currency": "USD",
+      "value": 51236000000
+    },
+    {
+      "doc": "HD-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-02-02",
+      "accession": "0000354950-20-000015",
+      "currency": "USD",
+      "value": 11242000000
+    },
+    {
+      "doc": "HD-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-02-02",
+      "accession": "0000354950-20-000015",
+      "currency": "USD",
+      "value": 19810000000
+    },
+    {
+      "doc": "HD-2021-Assets",
+      "year": 2021,
+      "issuer": "HD",
+      "metric": "Assets",
+      "period_end": "2021-01-31",
+      "accession": "0000354950-21-000089",
+      "currency": "USD",
+      "value": 70581000000
+    },
+    {
+      "doc": "HD-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-01-31",
+      "accession": "0000354950-21-000089",
+      "currency": "USD",
+      "value": 12866000000
+    },
+    {
+      "doc": "HD-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-01-31",
+      "accession": "0000354950-21-000089",
+      "currency": "USD",
+      "value": 28477000000
+    },
+    {
+      "doc": "HD-2022-Assets",
+      "year": 2022,
+      "issuer": "HD",
+      "metric": "Assets",
+      "period_end": "2022-01-30",
+      "accession": "0000354950-22-000070",
+      "currency": "USD",
+      "value": 71876000000
+    },
+    {
+      "doc": "HD-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-01-30",
+      "accession": "0000354950-22-000070",
+      "currency": "USD",
+      "value": 16433000000
+    },
+    {
+      "doc": "HD-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-01-30",
+      "accession": "0000354950-22-000070",
+      "currency": "USD",
+      "value": 29055000000
+    },
+    {
+      "doc": "HD-2023-Assets",
+      "year": 2023,
+      "issuer": "HD",
+      "metric": "Assets",
+      "period_end": "2023-01-29",
+      "accession": "0000354950-23-000059",
+      "currency": "USD",
+      "value": 76445000000
+    },
+    {
+      "doc": "HD-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-01-29",
+      "accession": "0000354950-23-000059",
+      "currency": "USD",
+      "value": 17105000000
+    },
+    {
+      "doc": "HD-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-01-29",
+      "accession": "0000354950-23-000059",
+      "currency": "USD",
+      "value": 32471000000
+    },
+    {
+      "doc": "HD-2024-Assets",
+      "year": 2024,
+      "issuer": "HD",
+      "metric": "Assets",
+      "period_end": "2024-01-28",
+      "accession": "0000354950-24-000062",
+      "currency": "USD",
+      "value": 76530000000
+    },
+    {
+      "doc": "HD-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-01-28",
+      "accession": "0000354950-24-000062",
+      "currency": "USD",
+      "value": 15143000000
+    },
+    {
+      "doc": "HD-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-01-28",
+      "accession": "0000354950-24-000062",
+      "currency": "USD",
+      "value": 29775000000
+    },
+    {
+      "doc": "JNJ-2021-Assets",
+      "year": 2021,
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "period_end": "2021-01-03",
+      "accession": "0000200406-21-000008",
+      "currency": "USD",
+      "value": 174894000000
+    },
+    {
+      "doc": "JNJ-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-01-03",
+      "accession": "0000200406-21-000008",
+      "currency": "USD",
+      "value": 14714000000
+    },
+    {
+      "doc": "JNJ-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-01-03",
+      "accession": "0000200406-21-000008",
+      "currency": "USD",
+      "value": 51237000000
+    },
+    {
+      "doc": "JNJ-2022-Assets",
+      "year": 2022,
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "period_end": "2022-01-02",
+      "accession": "0000200406-22-000022",
+      "currency": "USD",
+      "value": 182018000000
+    },
+    {
+      "doc": "JNJ-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-01-02",
+      "accession": "0000200406-22-000022",
+      "currency": "USD",
+      "value": 20878000000
+    },
+    {
+      "doc": "JNJ-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-01-02",
+      "accession": "0000200406-22-000022",
+      "currency": "USD",
+      "value": 60979000000
+    },
+    {
+      "doc": "JNJ-2023-Assets",
+      "year": 2023,
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "period_end": "2023-01-01",
+      "accession": "0000200406-23-000016",
+      "currency": "USD",
+      "value": 187378000000
+    },
+    {
+      "doc": "JNJ-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-01-01",
+      "accession": "0000200406-23-000016",
+      "currency": "USD",
+      "value": 17941000000
+    },
+    {
+      "doc": "JNJ-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-01-01",
+      "accession": "0000200406-23-000016",
+      "currency": "USD",
+      "value": 55294000000
+    },
+    {
+      "doc": "JNJ-2024-Assets",
+      "year": 2024,
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "period_end": "2024-12-29",
+      "accession": "0000200406-25-000038",
+      "currency": "USD",
+      "value": 180104000000
+    },
+    {
+      "doc": "JNJ-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-29",
+      "accession": "0000200406-25-000038",
+      "currency": "USD",
+      "value": 14066000000
+    },
+    {
+      "doc": "JNJ-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-29",
+      "accession": "0000200406-25-000038",
+      "currency": "USD",
+      "value": 55893000000
+    },
+    {
+      "doc": "JNJ-2025-Assets",
+      "year": 2025,
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "period_end": "2025-12-28",
+      "accession": "0000200406-26-000016",
+      "currency": "USD",
+      "value": 199210000000
+    },
+    {
+      "doc": "JNJ-2025-NetIncomeLoss",
+      "year": 2025,
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "period_end": "2025-12-28",
+      "accession": "0000200406-26-000016",
+      "currency": "USD",
+      "value": 26804000000
+    },
+    {
+      "doc": "JNJ-2025-AssetsCurrent",
+      "year": 2025,
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "period_end": "2025-12-28",
+      "accession": "0000200406-26-000016",
+      "currency": "USD",
+      "value": 55624000000
+    },
+    {
+      "doc": "CVX-2020-Assets",
+      "year": 2020,
+      "issuer": "CVX",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000093410-21-000009",
+      "currency": "USD",
+      "value": 239790000000
+    },
+    {
+      "doc": "CVX-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000093410-21-000009",
+      "currency": "USD",
+      "value": -5543000000
+    },
+    {
+      "doc": "CVX-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000093410-21-000009",
+      "currency": "USD",
+      "value": 26078000000
+    },
+    {
+      "doc": "CVX-2021-Assets",
+      "year": 2021,
+      "issuer": "CVX",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000093410-22-000019",
+      "currency": "USD",
+      "value": 239535000000
+    },
+    {
+      "doc": "CVX-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000093410-22-000019",
+      "currency": "USD",
+      "value": 15625000000
+    },
+    {
+      "doc": "CVX-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000093410-22-000019",
+      "currency": "USD",
+      "value": 33738000000
+    },
+    {
+      "doc": "CVX-2022-Assets",
+      "year": 2022,
+      "issuer": "CVX",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000093410-23-000009",
+      "currency": "USD",
+      "value": 257709000000
+    },
+    {
+      "doc": "CVX-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000093410-23-000009",
+      "currency": "USD",
+      "value": 35465000000
+    },
+    {
+      "doc": "CVX-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000093410-23-000009",
+      "currency": "USD",
+      "value": 50343000000
+    },
+    {
+      "doc": "CVX-2023-Assets",
+      "year": 2023,
+      "issuer": "CVX",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000093410-24-000013",
+      "currency": "USD",
+      "value": 261632000000
+    },
+    {
+      "doc": "CVX-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000093410-24-000013",
+      "currency": "USD",
+      "value": 21369000000
+    },
+    {
+      "doc": "CVX-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000093410-24-000013",
+      "currency": "USD",
+      "value": 41128000000
+    },
+    {
+      "doc": "CVX-2024-Assets",
+      "year": 2024,
+      "issuer": "CVX",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000093410-25-000009",
+      "currency": "USD",
+      "value": 256938000000
+    },
+    {
+      "doc": "CVX-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000093410-25-000009",
+      "currency": "USD",
+      "value": 17661000000
+    },
+    {
+      "doc": "CVX-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000093410-25-000009",
+      "currency": "USD",
+      "value": 40911000000
+    },
+    {
+      "doc": "XOM-2020-Assets",
+      "year": 2020,
+      "issuer": "XOM",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000034088-21-000012",
+      "currency": "USD",
+      "value": 332750000000
+    },
+    {
+      "doc": "XOM-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000034088-21-000012",
+      "currency": "USD",
+      "value": -22440000000
+    },
+    {
+      "doc": "XOM-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000034088-21-000012",
+      "currency": "USD",
+      "value": 44893000000
+    },
+    {
+      "doc": "XOM-2021-Assets",
+      "year": 2021,
+      "issuer": "XOM",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000034088-22-000011",
+      "currency": "USD",
+      "value": 338923000000
+    },
+    {
+      "doc": "XOM-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000034088-22-000011",
+      "currency": "USD",
+      "value": 23040000000
+    },
+    {
+      "doc": "XOM-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000034088-22-000011",
+      "currency": "USD",
+      "value": 59154000000
+    },
+    {
+      "doc": "XOM-2022-Assets",
+      "year": 2022,
+      "issuer": "XOM",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000034088-23-000020",
+      "currency": "USD",
+      "value": 369067000000
+    },
+    {
+      "doc": "XOM-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000034088-23-000020",
+      "currency": "USD",
+      "value": 55740000000
+    },
+    {
+      "doc": "XOM-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000034088-23-000020",
+      "currency": "USD",
+      "value": 97631000000
+    },
+    {
+      "doc": "XOM-2023-Assets",
+      "year": 2023,
+      "issuer": "XOM",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000034088-24-000018",
+      "currency": "USD",
+      "value": 376317000000
+    },
+    {
+      "doc": "XOM-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000034088-24-000018",
+      "currency": "USD",
+      "value": 36010000000
+    },
+    {
+      "doc": "XOM-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000034088-24-000018",
+      "currency": "USD",
+      "value": 96609000000
+    },
+    {
+      "doc": "XOM-2024-Assets",
+      "year": 2024,
+      "issuer": "XOM",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000034088-25-000010",
+      "currency": "USD",
+      "value": 453475000000
+    },
+    {
+      "doc": "XOM-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000034088-25-000010",
+      "currency": "USD",
+      "value": 33680000000
+    },
+    {
+      "doc": "XOM-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000034088-25-000010",
+      "currency": "USD",
+      "value": 91990000000
+    },
+    {
+      "doc": "MCD-2020-Assets",
+      "year": 2020,
+      "issuer": "MCD",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000063908-21-000013",
+      "currency": "USD",
+      "value": 52626800000
+    },
+    {
+      "doc": "MCD-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000063908-21-000013",
+      "currency": "USD",
+      "value": 4730500000
+    },
+    {
+      "doc": "MCD-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000063908-21-000013",
+      "currency": "USD",
+      "value": 6243200000
+    },
+    {
+      "doc": "MCD-2021-Assets",
+      "year": 2021,
+      "issuer": "MCD",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000063908-22-000011",
+      "currency": "USD",
+      "value": 53854300000
+    },
+    {
+      "doc": "MCD-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000063908-22-000011",
+      "currency": "USD",
+      "value": 7545200000
+    },
+    {
+      "doc": "MCD-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000063908-22-000011",
+      "currency": "USD",
+      "value": 7148500000
+    },
+    {
+      "doc": "MCD-2022-Assets",
+      "year": 2022,
+      "issuer": "MCD",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000063908-23-000012",
+      "currency": "USD",
+      "value": 50435600000
+    },
+    {
+      "doc": "MCD-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000063908-23-000012",
+      "currency": "USD",
+      "value": 6177400000
+    },
+    {
+      "doc": "MCD-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000063908-23-000012",
+      "currency": "USD",
+      "value": 5424200000
+    },
+    {
+      "doc": "MCD-2023-Assets",
+      "year": 2023,
+      "issuer": "MCD",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000063908-24-000072",
+      "currency": "USD",
+      "value": 56146800000
+    },
+    {
+      "doc": "MCD-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000063908-24-000072",
+      "currency": "USD",
+      "value": 8468800000
+    },
+    {
+      "doc": "MCD-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000063908-24-000072",
+      "currency": "USD",
+      "value": 7986400000
+    },
+    {
+      "doc": "MCD-2024-Assets",
+      "year": 2024,
+      "issuer": "MCD",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000063908-25-000012",
+      "currency": "USD",
+      "value": 55182000000
+    },
+    {
+      "doc": "MCD-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000063908-25-000012",
+      "currency": "USD",
+      "value": 8223000000
+    },
+    {
+      "doc": "MCD-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000063908-25-000012",
+      "currency": "USD",
+      "value": 4599000000
+    },
+    {
+      "doc": "CAT-2020-Assets",
+      "year": 2020,
+      "issuer": "CAT",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000018230-21-000063",
+      "currency": "USD",
+      "value": 78324000000
+    },
+    {
+      "doc": "CAT-2020-OperatingIncomeLoss",
+      "year": 2020,
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000018230-21-000063",
+      "currency": "USD",
+      "value": 4553000000
+    },
+    {
+      "doc": "CAT-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000018230-21-000063",
+      "currency": "USD",
+      "value": 39464000000
+    },
+    {
+      "doc": "CAT-2021-Assets",
+      "year": 2021,
+      "issuer": "CAT",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000018230-22-000050",
+      "currency": "USD",
+      "value": 82793000000
+    },
+    {
+      "doc": "CAT-2021-OperatingIncomeLoss",
+      "year": 2021,
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000018230-22-000050",
+      "currency": "USD",
+      "value": 6878000000
+    },
+    {
+      "doc": "CAT-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000018230-22-000050",
+      "currency": "USD",
+      "value": 43455000000
+    },
+    {
+      "doc": "CAT-2022-Assets",
+      "year": 2022,
+      "issuer": "CAT",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000018230-23-000011",
+      "currency": "USD",
+      "value": 81943000000
+    },
+    {
+      "doc": "CAT-2022-OperatingIncomeLoss",
+      "year": 2022,
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000018230-23-000011",
+      "currency": "USD",
+      "value": 7904000000
+    },
+    {
+      "doc": "CAT-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000018230-23-000011",
+      "currency": "USD",
+      "value": 43785000000
+    },
+    {
+      "doc": "CAT-2023-Assets",
+      "year": 2023,
+      "issuer": "CAT",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000018230-24-000009",
+      "currency": "USD",
+      "value": 87476000000
+    },
+    {
+      "doc": "CAT-2023-OperatingIncomeLoss",
+      "year": 2023,
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000018230-24-000009",
+      "currency": "USD",
+      "value": 12966000000
+    },
+    {
+      "doc": "CAT-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000018230-24-000009",
+      "currency": "USD",
+      "value": 46949000000
+    },
+    {
+      "doc": "CAT-2024-Assets",
+      "year": 2024,
+      "issuer": "CAT",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000018230-25-000008",
+      "currency": "USD",
+      "value": 87764000000
+    },
+    {
+      "doc": "CAT-2024-OperatingIncomeLoss",
+      "year": 2024,
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000018230-25-000008",
+      "currency": "USD",
+      "value": 13072000000
+    },
+    {
+      "doc": "CAT-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000018230-25-000008",
+      "currency": "USD",
+      "value": 45682000000
+    },
+    {
+      "doc": "NKE-2020-Assets",
+      "year": 2020,
+      "issuer": "NKE",
+      "metric": "Assets",
+      "period_end": "2020-05-31",
+      "accession": "0000320187-20-000047",
+      "currency": "USD",
+      "value": 31342000000
+    },
+    {
+      "doc": "NKE-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-05-31",
+      "accession": "0000320187-20-000047",
+      "currency": "USD",
+      "value": 2539000000
+    },
+    {
+      "doc": "NKE-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-05-31",
+      "accession": "0000320187-20-000047",
+      "currency": "USD",
+      "value": 20556000000
+    },
+    {
+      "doc": "NKE-2021-Assets",
+      "year": 2021,
+      "issuer": "NKE",
+      "metric": "Assets",
+      "period_end": "2021-05-31",
+      "accession": "0000320187-21-000028",
+      "currency": "USD",
+      "value": 37740000000
+    },
+    {
+      "doc": "NKE-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-05-31",
+      "accession": "0000320187-21-000028",
+      "currency": "USD",
+      "value": 5727000000
+    },
+    {
+      "doc": "NKE-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-05-31",
+      "accession": "0000320187-21-000028",
+      "currency": "USD",
+      "value": 26291000000
+    },
+    {
+      "doc": "NKE-2022-Assets",
+      "year": 2022,
+      "issuer": "NKE",
+      "metric": "Assets",
+      "period_end": "2022-05-31",
+      "accession": "0000320187-22-000038",
+      "currency": "USD",
+      "value": 40321000000
+    },
+    {
+      "doc": "NKE-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-05-31",
+      "accession": "0000320187-22-000038",
+      "currency": "USD",
+      "value": 6046000000
+    },
+    {
+      "doc": "NKE-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-05-31",
+      "accession": "0000320187-22-000038",
+      "currency": "USD",
+      "value": 28213000000
+    },
+    {
+      "doc": "NKE-2023-Assets",
+      "year": 2023,
+      "issuer": "NKE",
+      "metric": "Assets",
+      "period_end": "2023-05-31",
+      "accession": "0000320187-23-000039",
+      "currency": "USD",
+      "value": 37531000000
+    },
+    {
+      "doc": "NKE-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-05-31",
+      "accession": "0000320187-23-000039",
+      "currency": "USD",
+      "value": 5070000000
+    },
+    {
+      "doc": "NKE-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-05-31",
+      "accession": "0000320187-23-000039",
+      "currency": "USD",
+      "value": 25202000000
+    },
+    {
+      "doc": "NKE-2024-Assets",
+      "year": 2024,
+      "issuer": "NKE",
+      "metric": "Assets",
+      "period_end": "2024-05-31",
+      "accession": "0000320187-24-000044",
+      "currency": "USD",
+      "value": 38110000000
+    },
+    {
+      "doc": "NKE-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-05-31",
+      "accession": "0000320187-24-000044",
+      "currency": "USD",
+      "value": 5700000000
+    },
+    {
+      "doc": "NKE-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-05-31",
+      "accession": "0000320187-24-000044",
+      "currency": "USD",
+      "value": 25382000000
+    },
+    {
+      "doc": "UPS-2020-Assets",
+      "year": 2020,
+      "issuer": "UPS",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0001090727-21-000013",
+      "currency": "USD",
+      "value": 62408000000
+    },
+    {
+      "doc": "UPS-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0001090727-21-000013",
+      "currency": "USD",
+      "value": 1343000000
+    },
+    {
+      "doc": "UPS-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0001090727-21-000013",
+      "currency": "USD",
+      "value": 20216000000
+    },
+    {
+      "doc": "UPS-2021-Assets",
+      "year": 2021,
+      "issuer": "UPS",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0001090727-22-000007",
+      "currency": "USD",
+      "value": 69405000000
+    },
+    {
+      "doc": "UPS-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0001090727-22-000007",
+      "currency": "USD",
+      "value": 12890000000
+    },
+    {
+      "doc": "UPS-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0001090727-22-000007",
+      "currency": "USD",
+      "value": 24934000000
+    },
+    {
+      "doc": "UPS-2022-Assets",
+      "year": 2022,
+      "issuer": "UPS",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0001090727-23-000006",
+      "currency": "USD",
+      "value": 71124000000
+    },
+    {
+      "doc": "UPS-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0001090727-23-000006",
+      "currency": "USD",
+      "value": 11548000000
+    },
+    {
+      "doc": "UPS-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0001090727-23-000006",
+      "currency": "USD",
+      "value": 22217000000
+    },
+    {
+      "doc": "UPS-2023-Assets",
+      "year": 2023,
+      "issuer": "UPS",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0001090727-24-000008",
+      "currency": "USD",
+      "value": 70857000000
+    },
+    {
+      "doc": "UPS-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0001090727-24-000008",
+      "currency": "USD",
+      "value": 6708000000
+    },
+    {
+      "doc": "UPS-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0001090727-24-000008",
+      "currency": "USD",
+      "value": 19413000000
+    },
+    {
+      "doc": "UPS-2024-Assets",
+      "year": 2024,
+      "issuer": "UPS",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0001090727-25-000019",
+      "currency": "USD",
+      "value": 70070000000
+    },
+    {
+      "doc": "UPS-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0001090727-25-000019",
+      "currency": "USD",
+      "value": 5782000000
+    },
+    {
+      "doc": "UPS-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0001090727-25-000019",
+      "currency": "USD",
+      "value": 19310000000
+    },
+    {
+      "doc": "ADBE-2020-Assets",
+      "year": 2020,
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "period_end": "2020-11-27",
+      "accession": "0000796343-21-000004",
+      "currency": "USD",
+      "value": 24284000000
+    },
+    {
+      "doc": "ADBE-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-11-27",
+      "accession": "0000796343-21-000004",
+      "currency": "USD",
+      "value": 5260000000
+    },
+    {
+      "doc": "ADBE-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-11-27",
+      "accession": "0000796343-21-000004",
+      "currency": "USD",
+      "value": 8146000000
+    },
+    {
+      "doc": "ADBE-2021-Assets",
+      "year": 2021,
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "period_end": "2021-12-03",
+      "accession": "0000796343-22-000032",
+      "currency": "USD",
+      "value": 27241000000
+    },
+    {
+      "doc": "ADBE-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-03",
+      "accession": "0000796343-22-000032",
+      "currency": "USD",
+      "value": 4822000000
+    },
+    {
+      "doc": "ADBE-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-03",
+      "accession": "0000796343-22-000032",
+      "currency": "USD",
+      "value": 8669000000
+    },
+    {
+      "doc": "ADBE-2022-Assets",
+      "year": 2022,
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "period_end": "2022-12-02",
+      "accession": "0000796343-23-000007",
+      "currency": "USD",
+      "value": 27165000000
+    },
+    {
+      "doc": "ADBE-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-02",
+      "accession": "0000796343-23-000007",
+      "currency": "USD",
+      "value": 4756000000
+    },
+    {
+      "doc": "ADBE-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-02",
+      "accession": "0000796343-23-000007",
+      "currency": "USD",
+      "value": 8996000000
+    },
+    {
+      "doc": "ADBE-2023-Assets",
+      "year": 2023,
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "period_end": "2023-12-01",
+      "accession": "0000796343-24-000006",
+      "currency": "USD",
+      "value": 29779000000
+    },
+    {
+      "doc": "ADBE-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-01",
+      "accession": "0000796343-24-000006",
+      "currency": "USD",
+      "value": 5428000000
+    },
+    {
+      "doc": "ADBE-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-01",
+      "accession": "0000796343-24-000006",
+      "currency": "USD",
+      "value": 11084000000
+    },
+    {
+      "doc": "ADBE-2024-Assets",
+      "year": 2024,
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "period_end": "2024-11-29",
+      "accession": "0000796343-25-000004",
+      "currency": "USD",
+      "value": 30230000000
+    },
+    {
+      "doc": "ADBE-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-11-29",
+      "accession": "0000796343-25-000004",
+      "currency": "USD",
+      "value": 5560000000
+    },
+    {
+      "doc": "ADBE-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-11-29",
+      "accession": "0000796343-25-000004",
+      "currency": "USD",
+      "value": 11232000000
+    },
+    {
+      "doc": "TXN-2020-Assets",
+      "year": 2020,
+      "issuer": "TXN",
+      "metric": "Assets",
+      "period_end": "2020-12-31",
+      "accession": "0000097476-21-000006",
+      "currency": "USD",
+      "value": 19351000000
+    },
+    {
+      "doc": "TXN-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000097476-21-000006",
+      "currency": "USD",
+      "value": 5595000000
+    },
+    {
+      "doc": "TXN-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-12-31",
+      "accession": "0000097476-21-000006",
+      "currency": "USD",
+      "value": 10239000000
+    },
+    {
+      "doc": "TXN-2021-Assets",
+      "year": 2021,
+      "issuer": "TXN",
+      "metric": "Assets",
+      "period_end": "2021-12-31",
+      "accession": "0000097476-22-000009",
+      "currency": "USD",
+      "value": 24676000000
+    },
+    {
+      "doc": "TXN-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000097476-22-000009",
+      "currency": "USD",
+      "value": 7769000000
+    },
+    {
+      "doc": "TXN-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-12-31",
+      "accession": "0000097476-22-000009",
+      "currency": "USD",
+      "value": 13685000000
+    },
+    {
+      "doc": "TXN-2022-Assets",
+      "year": 2022,
+      "issuer": "TXN",
+      "metric": "Assets",
+      "period_end": "2022-12-31",
+      "accession": "0000097476-23-000007",
+      "currency": "USD",
+      "value": 27207000000
+    },
+    {
+      "doc": "TXN-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-12-31",
+      "accession": "0000097476-23-000007",
+      "currency": "USD",
+      "value": 8749000000
+    },
+    {
+      "doc": "TXN-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-12-31",
+      "accession": "0000097476-23-000007",
+      "currency": "USD",
+      "value": 14021000000
+    },
+    {
+      "doc": "TXN-2023-Assets",
+      "year": 2023,
+      "issuer": "TXN",
+      "metric": "Assets",
+      "period_end": "2023-12-31",
+      "accession": "0000097476-24-000007",
+      "currency": "USD",
+      "value": 32348000000
+    },
+    {
+      "doc": "TXN-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-12-31",
+      "accession": "0000097476-24-000007",
+      "currency": "USD",
+      "value": 6510000000
+    },
+    {
+      "doc": "TXN-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-12-31",
+      "accession": "0000097476-24-000007",
+      "currency": "USD",
+      "value": 15122000000
+    },
+    {
+      "doc": "TXN-2024-Assets",
+      "year": 2024,
+      "issuer": "TXN",
+      "metric": "Assets",
+      "period_end": "2024-12-31",
+      "accession": "0000097476-25-000007",
+      "currency": "USD",
+      "value": 35509000000
+    },
+    {
+      "doc": "TXN-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "accession": "0000097476-25-000007",
+      "currency": "USD",
+      "value": 4799000000
+    },
+    {
+      "doc": "TXN-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-12-31",
+      "accession": "0000097476-25-000007",
+      "currency": "USD",
+      "value": 15026000000
+    },
+    {
+      "doc": "INTU-2020-Assets",
+      "year": 2020,
+      "issuer": "INTU",
+      "metric": "Assets",
+      "period_end": "2020-07-31",
+      "accession": "0000896878-20-000148",
+      "currency": "USD",
+      "value": 10931000000
+    },
+    {
+      "doc": "INTU-2020-NetIncomeLoss",
+      "year": 2020,
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "period_end": "2020-07-31",
+      "accession": "0000896878-20-000148",
+      "currency": "USD",
+      "value": 1826000000
+    },
+    {
+      "doc": "INTU-2020-AssetsCurrent",
+      "year": 2020,
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "period_end": "2020-07-31",
+      "accession": "0000896878-20-000148",
+      "currency": "USD",
+      "value": 7980000000
+    },
+    {
+      "doc": "INTU-2021-Assets",
+      "year": 2021,
+      "issuer": "INTU",
+      "metric": "Assets",
+      "period_end": "2021-07-31",
+      "accession": "0000896878-21-000233",
+      "currency": "USD",
+      "value": 15516000000
+    },
+    {
+      "doc": "INTU-2021-NetIncomeLoss",
+      "year": 2021,
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "period_end": "2021-07-31",
+      "accession": "0000896878-21-000233",
+      "currency": "USD",
+      "value": 2062000000
+    },
+    {
+      "doc": "INTU-2021-AssetsCurrent",
+      "year": 2021,
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "period_end": "2021-07-31",
+      "accession": "0000896878-21-000233",
+      "currency": "USD",
+      "value": 5157000000
+    },
+    {
+      "doc": "INTU-2022-Assets",
+      "year": 2022,
+      "issuer": "INTU",
+      "metric": "Assets",
+      "period_end": "2022-07-31",
+      "accession": "0000896878-22-000028",
+      "currency": "USD",
+      "value": 27734000000
+    },
+    {
+      "doc": "INTU-2022-NetIncomeLoss",
+      "year": 2022,
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "period_end": "2022-07-31",
+      "accession": "0000896878-22-000028",
+      "currency": "USD",
+      "value": 2066000000
+    },
+    {
+      "doc": "INTU-2022-AssetsCurrent",
+      "year": 2022,
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "period_end": "2022-07-31",
+      "accession": "0000896878-22-000028",
+      "currency": "USD",
+      "value": 5047000000
+    },
+    {
+      "doc": "INTU-2023-Assets",
+      "year": 2023,
+      "issuer": "INTU",
+      "metric": "Assets",
+      "period_end": "2023-07-31",
+      "accession": "0000896878-23-000034",
+      "currency": "USD",
+      "value": 27780000000
+    },
+    {
+      "doc": "INTU-2023-NetIncomeLoss",
+      "year": 2023,
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "period_end": "2023-07-31",
+      "accession": "0000896878-23-000034",
+      "currency": "USD",
+      "value": 2384000000
+    },
+    {
+      "doc": "INTU-2023-AssetsCurrent",
+      "year": 2023,
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "period_end": "2023-07-31",
+      "accession": "0000896878-23-000034",
+      "currency": "USD",
+      "value": 5557000000
+    },
+    {
+      "doc": "INTU-2024-Assets",
+      "year": 2024,
+      "issuer": "INTU",
+      "metric": "Assets",
+      "period_end": "2024-07-31",
+      "accession": "0000896878-24-000039",
+      "currency": "USD",
+      "value": 32132000000
+    },
+    {
+      "doc": "INTU-2024-NetIncomeLoss",
+      "year": 2024,
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "period_end": "2024-07-31",
+      "accession": "0000896878-24-000039",
+      "currency": "USD",
+      "value": 2963000000
+    },
+    {
+      "doc": "INTU-2024-AssetsCurrent",
+      "year": 2024,
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "period_end": "2024-07-31",
+      "accession": "0000896878-24-000039",
+      "currency": "USD",
+      "value": 9678000000
+    }
+  ],
+  "cases": [
+    {
+      "question": "What was COST's total assets in fiscal 2020?",
+      "issuer": "COST",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "COST-2020-Assets",
+      "expected_value": 55556000000
+    },
+    {
+      "question": "What was COST's net income in fiscal 2020?",
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "COST-2020-NetIncomeLoss",
+      "expected_value": 4002000000
+    },
+    {
+      "question": "What was COST's current assets in fiscal 2020?",
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "COST-2020-AssetsCurrent",
+      "expected_value": 28120000000
+    },
+    {
+      "question": "What was COST's cash dividends paid in fiscal 2020?",
+      "issuer": "COST",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was COST's total assets in fiscal 2021?",
+      "issuer": "COST",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "COST-2021-Assets",
+      "expected_value": 59268000000
+    },
+    {
+      "question": "What was COST's net income in fiscal 2021?",
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "COST-2021-NetIncomeLoss",
+      "expected_value": 5007000000
+    },
+    {
+      "question": "What was COST's current assets in fiscal 2021?",
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "COST-2021-AssetsCurrent",
+      "expected_value": 29505000000
+    },
+    {
+      "question": "What was COST's operating income in fiscal 2021?",
+      "issuer": "COST",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was COST's total assets in fiscal 2022?",
+      "issuer": "COST",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "COST-2022-Assets",
+      "expected_value": 64166000000
+    },
+    {
+      "question": "What was COST's net income in fiscal 2022?",
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "COST-2022-NetIncomeLoss",
+      "expected_value": 5844000000
+    },
+    {
+      "question": "What was COST's current assets in fiscal 2022?",
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "COST-2022-AssetsCurrent",
+      "expected_value": 32696000000
+    },
+    {
+      "question": "What was COST's cash dividends paid in fiscal 2022?",
+      "issuer": "COST",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was COST's total assets in fiscal 2023?",
+      "issuer": "COST",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "COST-2023-Assets",
+      "expected_value": 68994000000
+    },
+    {
+      "question": "What was COST's net income in fiscal 2023?",
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "COST-2023-NetIncomeLoss",
+      "expected_value": 6292000000
+    },
+    {
+      "question": "What was COST's current assets in fiscal 2023?",
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "COST-2023-AssetsCurrent",
+      "expected_value": 35879000000
+    },
+    {
+      "question": "What was COST's operating income in fiscal 2023?",
+      "issuer": "COST",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was COST's total assets in fiscal 2024?",
+      "issuer": "COST",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "COST-2024-Assets",
+      "expected_value": 69831000000
+    },
+    {
+      "question": "What was COST's net income in fiscal 2024?",
+      "issuer": "COST",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "COST-2024-NetIncomeLoss",
+      "expected_value": 7367000000
+    },
+    {
+      "question": "What was COST's current assets in fiscal 2024?",
+      "issuer": "COST",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "COST-2024-AssetsCurrent",
+      "expected_value": 34246000000
+    },
+    {
+      "question": "What was COST's cash dividends paid in fiscal 2024?",
+      "issuer": "COST",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was WMT's total assets in fiscal 2020?",
+      "issuer": "WMT",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "WMT-2020-Assets",
+      "expected_value": 236495000000
+    },
+    {
+      "question": "What was WMT's net income in fiscal 2020?",
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "WMT-2020-NetIncomeLoss",
+      "expected_value": 14881000000
+    },
+    {
+      "question": "What was WMT's current assets in fiscal 2020?",
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "WMT-2020-AssetsCurrent",
+      "expected_value": 61806000000
+    },
+    {
+      "question": "What was WMT's cash dividends paid in fiscal 2020?",
+      "issuer": "WMT",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was WMT's total assets in fiscal 2021?",
+      "issuer": "WMT",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "WMT-2021-Assets",
+      "expected_value": 252496000000
+    },
+    {
+      "question": "What was WMT's net income in fiscal 2021?",
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "WMT-2021-NetIncomeLoss",
+      "expected_value": 13510000000
+    },
+    {
+      "question": "What was WMT's current assets in fiscal 2021?",
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "WMT-2021-AssetsCurrent",
+      "expected_value": 90067000000
+    },
+    {
+      "question": "What was WMT's operating income in fiscal 2021?",
+      "issuer": "WMT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was WMT's total assets in fiscal 2022?",
+      "issuer": "WMT",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "WMT-2022-Assets",
+      "expected_value": 244860000000
+    },
+    {
+      "question": "What was WMT's net income in fiscal 2022?",
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "WMT-2022-NetIncomeLoss",
+      "expected_value": 13673000000
+    },
+    {
+      "question": "What was WMT's current assets in fiscal 2022?",
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "WMT-2022-AssetsCurrent",
+      "expected_value": 81070000000
+    },
+    {
+      "question": "What was WMT's cash dividends paid in fiscal 2022?",
+      "issuer": "WMT",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was WMT's total assets in fiscal 2023?",
+      "issuer": "WMT",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "WMT-2023-Assets",
+      "expected_value": 243197000000
+    },
+    {
+      "question": "What was WMT's net income in fiscal 2023?",
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "WMT-2023-NetIncomeLoss",
+      "expected_value": 11680000000
+    },
+    {
+      "question": "What was WMT's current assets in fiscal 2023?",
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "WMT-2023-AssetsCurrent",
+      "expected_value": 75655000000
+    },
+    {
+      "question": "What was WMT's operating income in fiscal 2023?",
+      "issuer": "WMT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was WMT's total assets in fiscal 2024?",
+      "issuer": "WMT",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "WMT-2024-Assets",
+      "expected_value": 252399000000
+    },
+    {
+      "question": "What was WMT's net income in fiscal 2024?",
+      "issuer": "WMT",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "WMT-2024-NetIncomeLoss",
+      "expected_value": 15511000000
+    },
+    {
+      "question": "What was WMT's current assets in fiscal 2024?",
+      "issuer": "WMT",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "WMT-2024-AssetsCurrent",
+      "expected_value": 76877000000
+    },
+    {
+      "question": "What was WMT's cash dividends paid in fiscal 2024?",
+      "issuer": "WMT",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was KO's total assets in fiscal 2020?",
+      "issuer": "KO",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "KO-2020-Assets",
+      "expected_value": 87296000000
+    },
+    {
+      "question": "What was KO's net income in fiscal 2020?",
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "KO-2020-NetIncomeLoss",
+      "expected_value": 7747000000
+    },
+    {
+      "question": "What was KO's current assets in fiscal 2020?",
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "KO-2020-AssetsCurrent",
+      "expected_value": 19240000000
+    },
+    {
+      "question": "What was KO's cash dividends paid in fiscal 2020?",
+      "issuer": "KO",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was KO's total assets in fiscal 2021?",
+      "issuer": "KO",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "KO-2021-Assets",
+      "expected_value": 94354000000
+    },
+    {
+      "question": "What was KO's net income in fiscal 2021?",
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "KO-2021-NetIncomeLoss",
+      "expected_value": 9771000000
+    },
+    {
+      "question": "What was KO's current assets in fiscal 2021?",
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "KO-2021-AssetsCurrent",
+      "expected_value": 22545000000
+    },
+    {
+      "question": "What was KO's operating income in fiscal 2021?",
+      "issuer": "KO",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was KO's total assets in fiscal 2022?",
+      "issuer": "KO",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "KO-2022-Assets",
+      "expected_value": 92763000000
+    },
+    {
+      "question": "What was KO's net income in fiscal 2022?",
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "KO-2022-NetIncomeLoss",
+      "expected_value": 9542000000
+    },
+    {
+      "question": "What was KO's current assets in fiscal 2022?",
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "KO-2022-AssetsCurrent",
+      "expected_value": 22591000000
+    },
+    {
+      "question": "What was KO's cash dividends paid in fiscal 2022?",
+      "issuer": "KO",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was KO's total assets in fiscal 2023?",
+      "issuer": "KO",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "KO-2023-Assets",
+      "expected_value": 97703000000
+    },
+    {
+      "question": "What was KO's net income in fiscal 2023?",
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "KO-2023-NetIncomeLoss",
+      "expected_value": 10714000000
+    },
+    {
+      "question": "What was KO's current assets in fiscal 2023?",
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "KO-2023-AssetsCurrent",
+      "expected_value": 26732000000
+    },
+    {
+      "question": "What was KO's operating income in fiscal 2023?",
+      "issuer": "KO",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was KO's total assets in fiscal 2024?",
+      "issuer": "KO",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "KO-2024-Assets",
+      "expected_value": 100549000000
+    },
+    {
+      "question": "What was KO's net income in fiscal 2024?",
+      "issuer": "KO",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "KO-2024-NetIncomeLoss",
+      "expected_value": 10631000000
+    },
+    {
+      "question": "What was KO's current assets in fiscal 2024?",
+      "issuer": "KO",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "KO-2024-AssetsCurrent",
+      "expected_value": 25997000000
+    },
+    {
+      "question": "What was KO's cash dividends paid in fiscal 2024?",
+      "issuer": "KO",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PG's total assets in fiscal 2020?",
+      "issuer": "PG",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "PG-2020-Assets",
+      "expected_value": 120700000000
+    },
+    {
+      "question": "What was PG's net income in fiscal 2020?",
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "PG-2020-NetIncomeLoss",
+      "expected_value": 13027000000
+    },
+    {
+      "question": "What was PG's current assets in fiscal 2020?",
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "PG-2020-AssetsCurrent",
+      "expected_value": 27987000000
+    },
+    {
+      "question": "What was PG's cash dividends paid in fiscal 2020?",
+      "issuer": "PG",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PG's total assets in fiscal 2021?",
+      "issuer": "PG",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "PG-2021-Assets",
+      "expected_value": 119307000000
+    },
+    {
+      "question": "What was PG's net income in fiscal 2021?",
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "PG-2021-NetIncomeLoss",
+      "expected_value": 14306000000
+    },
+    {
+      "question": "What was PG's current assets in fiscal 2021?",
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "PG-2021-AssetsCurrent",
+      "expected_value": 23091000000
+    },
+    {
+      "question": "What was PG's operating income in fiscal 2021?",
+      "issuer": "PG",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PG's total assets in fiscal 2022?",
+      "issuer": "PG",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "PG-2022-Assets",
+      "expected_value": 117208000000
+    },
+    {
+      "question": "What was PG's net income in fiscal 2022?",
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "PG-2022-NetIncomeLoss",
+      "expected_value": 14742000000
+    },
+    {
+      "question": "What was PG's current assets in fiscal 2022?",
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "PG-2022-AssetsCurrent",
+      "expected_value": 21653000000
+    },
+    {
+      "question": "What was PG's cash dividends paid in fiscal 2022?",
+      "issuer": "PG",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PG's total assets in fiscal 2023?",
+      "issuer": "PG",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "PG-2023-Assets",
+      "expected_value": 120829000000
+    },
+    {
+      "question": "What was PG's net income in fiscal 2023?",
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "PG-2023-NetIncomeLoss",
+      "expected_value": 14653000000
+    },
+    {
+      "question": "What was PG's current assets in fiscal 2023?",
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "PG-2023-AssetsCurrent",
+      "expected_value": 22648000000
+    },
+    {
+      "question": "What was PG's operating income in fiscal 2023?",
+      "issuer": "PG",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was PG's total assets in fiscal 2024?",
+      "issuer": "PG",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "PG-2024-Assets",
+      "expected_value": 122370000000
+    },
+    {
+      "question": "What was PG's net income in fiscal 2024?",
+      "issuer": "PG",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "PG-2024-NetIncomeLoss",
+      "expected_value": 14879000000
+    },
+    {
+      "question": "What was PG's current assets in fiscal 2024?",
+      "issuer": "PG",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "PG-2024-AssetsCurrent",
+      "expected_value": 24709000000
+    },
+    {
+      "question": "What was PG's cash dividends paid in fiscal 2024?",
+      "issuer": "PG",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was HD's total assets in fiscal 2020?",
+      "issuer": "HD",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "HD-2020-Assets",
+      "expected_value": 51236000000
+    },
+    {
+      "question": "What was HD's net income in fiscal 2020?",
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "HD-2020-NetIncomeLoss",
+      "expected_value": 11242000000
+    },
+    {
+      "question": "What was HD's current assets in fiscal 2020?",
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "HD-2020-AssetsCurrent",
+      "expected_value": 19810000000
+    },
+    {
+      "question": "What was HD's cash dividends paid in fiscal 2020?",
+      "issuer": "HD",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was HD's total assets in fiscal 2021?",
+      "issuer": "HD",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "HD-2021-Assets",
+      "expected_value": 70581000000
+    },
+    {
+      "question": "What was HD's net income in fiscal 2021?",
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "HD-2021-NetIncomeLoss",
+      "expected_value": 12866000000
+    },
+    {
+      "question": "What was HD's current assets in fiscal 2021?",
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "HD-2021-AssetsCurrent",
+      "expected_value": 28477000000
+    },
+    {
+      "question": "What was HD's operating income in fiscal 2021?",
+      "issuer": "HD",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was HD's total assets in fiscal 2022?",
+      "issuer": "HD",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "HD-2022-Assets",
+      "expected_value": 71876000000
+    },
+    {
+      "question": "What was HD's net income in fiscal 2022?",
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "HD-2022-NetIncomeLoss",
+      "expected_value": 16433000000
+    },
+    {
+      "question": "What was HD's current assets in fiscal 2022?",
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "HD-2022-AssetsCurrent",
+      "expected_value": 29055000000
+    },
+    {
+      "question": "What was HD's cash dividends paid in fiscal 2022?",
+      "issuer": "HD",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was HD's total assets in fiscal 2023?",
+      "issuer": "HD",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "HD-2023-Assets",
+      "expected_value": 76445000000
+    },
+    {
+      "question": "What was HD's net income in fiscal 2023?",
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "HD-2023-NetIncomeLoss",
+      "expected_value": 17105000000
+    },
+    {
+      "question": "What was HD's current assets in fiscal 2023?",
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "HD-2023-AssetsCurrent",
+      "expected_value": 32471000000
+    },
+    {
+      "question": "What was HD's operating income in fiscal 2023?",
+      "issuer": "HD",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was HD's total assets in fiscal 2024?",
+      "issuer": "HD",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "HD-2024-Assets",
+      "expected_value": 76530000000
+    },
+    {
+      "question": "What was HD's net income in fiscal 2024?",
+      "issuer": "HD",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "HD-2024-NetIncomeLoss",
+      "expected_value": 15143000000
+    },
+    {
+      "question": "What was HD's current assets in fiscal 2024?",
+      "issuer": "HD",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "HD-2024-AssetsCurrent",
+      "expected_value": 29775000000
+    },
+    {
+      "question": "What was HD's cash dividends paid in fiscal 2024?",
+      "issuer": "HD",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JNJ's total assets in fiscal 2021?",
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "JNJ-2021-Assets",
+      "expected_value": 174894000000
+    },
+    {
+      "question": "What was JNJ's net income in fiscal 2021?",
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "JNJ-2021-NetIncomeLoss",
+      "expected_value": 14714000000
+    },
+    {
+      "question": "What was JNJ's current assets in fiscal 2021?",
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "JNJ-2021-AssetsCurrent",
+      "expected_value": 51237000000
+    },
+    {
+      "question": "What was JNJ's operating income in fiscal 2021?",
+      "issuer": "JNJ",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JNJ's total assets in fiscal 2022?",
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "JNJ-2022-Assets",
+      "expected_value": 182018000000
+    },
+    {
+      "question": "What was JNJ's net income in fiscal 2022?",
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "JNJ-2022-NetIncomeLoss",
+      "expected_value": 20878000000
+    },
+    {
+      "question": "What was JNJ's current assets in fiscal 2022?",
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "JNJ-2022-AssetsCurrent",
+      "expected_value": 60979000000
+    },
+    {
+      "question": "What was JNJ's cash dividends paid in fiscal 2022?",
+      "issuer": "JNJ",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JNJ's total assets in fiscal 2023?",
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "JNJ-2023-Assets",
+      "expected_value": 187378000000
+    },
+    {
+      "question": "What was JNJ's net income in fiscal 2023?",
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "JNJ-2023-NetIncomeLoss",
+      "expected_value": 17941000000
+    },
+    {
+      "question": "What was JNJ's current assets in fiscal 2023?",
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "JNJ-2023-AssetsCurrent",
+      "expected_value": 55294000000
+    },
+    {
+      "question": "What was JNJ's operating income in fiscal 2023?",
+      "issuer": "JNJ",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JNJ's total assets in fiscal 2024?",
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "JNJ-2024-Assets",
+      "expected_value": 180104000000
+    },
+    {
+      "question": "What was JNJ's net income in fiscal 2024?",
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "JNJ-2024-NetIncomeLoss",
+      "expected_value": 14066000000
+    },
+    {
+      "question": "What was JNJ's current assets in fiscal 2024?",
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "JNJ-2024-AssetsCurrent",
+      "expected_value": 55893000000
+    },
+    {
+      "question": "What was JNJ's cash dividends paid in fiscal 2024?",
+      "issuer": "JNJ",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was JNJ's total assets in fiscal 2025?",
+      "issuer": "JNJ",
+      "metric": "Assets",
+      "year": 2025,
+      "expected_doc": "JNJ-2025-Assets",
+      "expected_value": 199210000000
+    },
+    {
+      "question": "What was JNJ's net income in fiscal 2025?",
+      "issuer": "JNJ",
+      "metric": "NetIncomeLoss",
+      "year": 2025,
+      "expected_doc": "JNJ-2025-NetIncomeLoss",
+      "expected_value": 26804000000
+    },
+    {
+      "question": "What was JNJ's current assets in fiscal 2025?",
+      "issuer": "JNJ",
+      "metric": "AssetsCurrent",
+      "year": 2025,
+      "expected_doc": "JNJ-2025-AssetsCurrent",
+      "expected_value": 55624000000
+    },
+    {
+      "question": "What was JNJ's operating income in fiscal 2025?",
+      "issuer": "JNJ",
+      "metric": "OperatingIncomeLoss",
+      "year": 2025,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CVX's total assets in fiscal 2020?",
+      "issuer": "CVX",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "CVX-2020-Assets",
+      "expected_value": 239790000000
+    },
+    {
+      "question": "What was CVX's net income in fiscal 2020?",
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "CVX-2020-NetIncomeLoss",
+      "expected_value": -5543000000
+    },
+    {
+      "question": "What was CVX's current assets in fiscal 2020?",
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "CVX-2020-AssetsCurrent",
+      "expected_value": 26078000000
+    },
+    {
+      "question": "What was CVX's cash dividends paid in fiscal 2020?",
+      "issuer": "CVX",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CVX's total assets in fiscal 2021?",
+      "issuer": "CVX",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "CVX-2021-Assets",
+      "expected_value": 239535000000
+    },
+    {
+      "question": "What was CVX's net income in fiscal 2021?",
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "CVX-2021-NetIncomeLoss",
+      "expected_value": 15625000000
+    },
+    {
+      "question": "What was CVX's current assets in fiscal 2021?",
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "CVX-2021-AssetsCurrent",
+      "expected_value": 33738000000
+    },
+    {
+      "question": "What was CVX's operating income in fiscal 2021?",
+      "issuer": "CVX",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CVX's total assets in fiscal 2022?",
+      "issuer": "CVX",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "CVX-2022-Assets",
+      "expected_value": 257709000000
+    },
+    {
+      "question": "What was CVX's net income in fiscal 2022?",
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "CVX-2022-NetIncomeLoss",
+      "expected_value": 35465000000
+    },
+    {
+      "question": "What was CVX's current assets in fiscal 2022?",
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "CVX-2022-AssetsCurrent",
+      "expected_value": 50343000000
+    },
+    {
+      "question": "What was CVX's cash dividends paid in fiscal 2022?",
+      "issuer": "CVX",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CVX's total assets in fiscal 2023?",
+      "issuer": "CVX",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "CVX-2023-Assets",
+      "expected_value": 261632000000
+    },
+    {
+      "question": "What was CVX's net income in fiscal 2023?",
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "CVX-2023-NetIncomeLoss",
+      "expected_value": 21369000000
+    },
+    {
+      "question": "What was CVX's current assets in fiscal 2023?",
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "CVX-2023-AssetsCurrent",
+      "expected_value": 41128000000
+    },
+    {
+      "question": "What was CVX's operating income in fiscal 2023?",
+      "issuer": "CVX",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CVX's total assets in fiscal 2024?",
+      "issuer": "CVX",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "CVX-2024-Assets",
+      "expected_value": 256938000000
+    },
+    {
+      "question": "What was CVX's net income in fiscal 2024?",
+      "issuer": "CVX",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "CVX-2024-NetIncomeLoss",
+      "expected_value": 17661000000
+    },
+    {
+      "question": "What was CVX's current assets in fiscal 2024?",
+      "issuer": "CVX",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "CVX-2024-AssetsCurrent",
+      "expected_value": 40911000000
+    },
+    {
+      "question": "What was CVX's cash dividends paid in fiscal 2024?",
+      "issuer": "CVX",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was XOM's total assets in fiscal 2020?",
+      "issuer": "XOM",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "XOM-2020-Assets",
+      "expected_value": 332750000000
+    },
+    {
+      "question": "What was XOM's net income in fiscal 2020?",
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "XOM-2020-NetIncomeLoss",
+      "expected_value": -22440000000
+    },
+    {
+      "question": "What was XOM's current assets in fiscal 2020?",
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "XOM-2020-AssetsCurrent",
+      "expected_value": 44893000000
+    },
+    {
+      "question": "What was XOM's cash dividends paid in fiscal 2020?",
+      "issuer": "XOM",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was XOM's total assets in fiscal 2021?",
+      "issuer": "XOM",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "XOM-2021-Assets",
+      "expected_value": 338923000000
+    },
+    {
+      "question": "What was XOM's net income in fiscal 2021?",
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "XOM-2021-NetIncomeLoss",
+      "expected_value": 23040000000
+    },
+    {
+      "question": "What was XOM's current assets in fiscal 2021?",
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "XOM-2021-AssetsCurrent",
+      "expected_value": 59154000000
+    },
+    {
+      "question": "What was XOM's operating income in fiscal 2021?",
+      "issuer": "XOM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was XOM's total assets in fiscal 2022?",
+      "issuer": "XOM",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "XOM-2022-Assets",
+      "expected_value": 369067000000
+    },
+    {
+      "question": "What was XOM's net income in fiscal 2022?",
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "XOM-2022-NetIncomeLoss",
+      "expected_value": 55740000000
+    },
+    {
+      "question": "What was XOM's current assets in fiscal 2022?",
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "XOM-2022-AssetsCurrent",
+      "expected_value": 97631000000
+    },
+    {
+      "question": "What was XOM's cash dividends paid in fiscal 2022?",
+      "issuer": "XOM",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was XOM's total assets in fiscal 2023?",
+      "issuer": "XOM",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "XOM-2023-Assets",
+      "expected_value": 376317000000
+    },
+    {
+      "question": "What was XOM's net income in fiscal 2023?",
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "XOM-2023-NetIncomeLoss",
+      "expected_value": 36010000000
+    },
+    {
+      "question": "What was XOM's current assets in fiscal 2023?",
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "XOM-2023-AssetsCurrent",
+      "expected_value": 96609000000
+    },
+    {
+      "question": "What was XOM's operating income in fiscal 2023?",
+      "issuer": "XOM",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was XOM's total assets in fiscal 2024?",
+      "issuer": "XOM",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "XOM-2024-Assets",
+      "expected_value": 453475000000
+    },
+    {
+      "question": "What was XOM's net income in fiscal 2024?",
+      "issuer": "XOM",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "XOM-2024-NetIncomeLoss",
+      "expected_value": 33680000000
+    },
+    {
+      "question": "What was XOM's current assets in fiscal 2024?",
+      "issuer": "XOM",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "XOM-2024-AssetsCurrent",
+      "expected_value": 91990000000
+    },
+    {
+      "question": "What was XOM's cash dividends paid in fiscal 2024?",
+      "issuer": "XOM",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was MCD's total assets in fiscal 2020?",
+      "issuer": "MCD",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "MCD-2020-Assets",
+      "expected_value": 52626800000
+    },
+    {
+      "question": "What was MCD's net income in fiscal 2020?",
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "MCD-2020-NetIncomeLoss",
+      "expected_value": 4730500000
+    },
+    {
+      "question": "What was MCD's current assets in fiscal 2020?",
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "MCD-2020-AssetsCurrent",
+      "expected_value": 6243200000
+    },
+    {
+      "question": "What was MCD's cash dividends paid in fiscal 2020?",
+      "issuer": "MCD",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was MCD's total assets in fiscal 2021?",
+      "issuer": "MCD",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "MCD-2021-Assets",
+      "expected_value": 53854300000
+    },
+    {
+      "question": "What was MCD's net income in fiscal 2021?",
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "MCD-2021-NetIncomeLoss",
+      "expected_value": 7545200000
+    },
+    {
+      "question": "What was MCD's current assets in fiscal 2021?",
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "MCD-2021-AssetsCurrent",
+      "expected_value": 7148500000
+    },
+    {
+      "question": "What was MCD's operating income in fiscal 2021?",
+      "issuer": "MCD",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was MCD's total assets in fiscal 2022?",
+      "issuer": "MCD",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "MCD-2022-Assets",
+      "expected_value": 50435600000
+    },
+    {
+      "question": "What was MCD's net income in fiscal 2022?",
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "MCD-2022-NetIncomeLoss",
+      "expected_value": 6177400000
+    },
+    {
+      "question": "What was MCD's current assets in fiscal 2022?",
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "MCD-2022-AssetsCurrent",
+      "expected_value": 5424200000
+    },
+    {
+      "question": "What was MCD's cash dividends paid in fiscal 2022?",
+      "issuer": "MCD",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was MCD's total assets in fiscal 2023?",
+      "issuer": "MCD",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "MCD-2023-Assets",
+      "expected_value": 56146800000
+    },
+    {
+      "question": "What was MCD's net income in fiscal 2023?",
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "MCD-2023-NetIncomeLoss",
+      "expected_value": 8468800000
+    },
+    {
+      "question": "What was MCD's current assets in fiscal 2023?",
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "MCD-2023-AssetsCurrent",
+      "expected_value": 7986400000
+    },
+    {
+      "question": "What was MCD's operating income in fiscal 2023?",
+      "issuer": "MCD",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was MCD's total assets in fiscal 2024?",
+      "issuer": "MCD",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "MCD-2024-Assets",
+      "expected_value": 55182000000
+    },
+    {
+      "question": "What was MCD's net income in fiscal 2024?",
+      "issuer": "MCD",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "MCD-2024-NetIncomeLoss",
+      "expected_value": 8223000000
+    },
+    {
+      "question": "What was MCD's current assets in fiscal 2024?",
+      "issuer": "MCD",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "MCD-2024-AssetsCurrent",
+      "expected_value": 4599000000
+    },
+    {
+      "question": "What was MCD's cash dividends paid in fiscal 2024?",
+      "issuer": "MCD",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CAT's total assets in fiscal 2020?",
+      "issuer": "CAT",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "CAT-2020-Assets",
+      "expected_value": 78324000000
+    },
+    {
+      "question": "What was CAT's operating income in fiscal 2020?",
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2020,
+      "expected_doc": "CAT-2020-OperatingIncomeLoss",
+      "expected_value": 4553000000
+    },
+    {
+      "question": "What was CAT's current assets in fiscal 2020?",
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "CAT-2020-AssetsCurrent",
+      "expected_value": 39464000000
+    },
+    {
+      "question": "What was CAT's cash dividends paid in fiscal 2020?",
+      "issuer": "CAT",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CAT's total assets in fiscal 2021?",
+      "issuer": "CAT",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "CAT-2021-Assets",
+      "expected_value": 82793000000
+    },
+    {
+      "question": "What was CAT's operating income in fiscal 2021?",
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": "CAT-2021-OperatingIncomeLoss",
+      "expected_value": 6878000000
+    },
+    {
+      "question": "What was CAT's current assets in fiscal 2021?",
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "CAT-2021-AssetsCurrent",
+      "expected_value": 43455000000
+    },
+    {
+      "question": "What was CAT's cash dividends paid in fiscal 2021?",
+      "issuer": "CAT",
+      "metric": "PaymentsOfDividends",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CAT's total assets in fiscal 2022?",
+      "issuer": "CAT",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "CAT-2022-Assets",
+      "expected_value": 81943000000
+    },
+    {
+      "question": "What was CAT's operating income in fiscal 2022?",
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2022,
+      "expected_doc": "CAT-2022-OperatingIncomeLoss",
+      "expected_value": 7904000000
+    },
+    {
+      "question": "What was CAT's current assets in fiscal 2022?",
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "CAT-2022-AssetsCurrent",
+      "expected_value": 43785000000
+    },
+    {
+      "question": "What was CAT's cash dividends paid in fiscal 2022?",
+      "issuer": "CAT",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CAT's total assets in fiscal 2023?",
+      "issuer": "CAT",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "CAT-2023-Assets",
+      "expected_value": 87476000000
+    },
+    {
+      "question": "What was CAT's operating income in fiscal 2023?",
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": "CAT-2023-OperatingIncomeLoss",
+      "expected_value": 12966000000
+    },
+    {
+      "question": "What was CAT's current assets in fiscal 2023?",
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "CAT-2023-AssetsCurrent",
+      "expected_value": 46949000000
+    },
+    {
+      "question": "What was CAT's cash dividends paid in fiscal 2023?",
+      "issuer": "CAT",
+      "metric": "PaymentsOfDividends",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was CAT's total assets in fiscal 2024?",
+      "issuer": "CAT",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "CAT-2024-Assets",
+      "expected_value": 87764000000
+    },
+    {
+      "question": "What was CAT's operating income in fiscal 2024?",
+      "issuer": "CAT",
+      "metric": "OperatingIncomeLoss",
+      "year": 2024,
+      "expected_doc": "CAT-2024-OperatingIncomeLoss",
+      "expected_value": 13072000000
+    },
+    {
+      "question": "What was CAT's current assets in fiscal 2024?",
+      "issuer": "CAT",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "CAT-2024-AssetsCurrent",
+      "expected_value": 45682000000
+    },
+    {
+      "question": "What was CAT's cash dividends paid in fiscal 2024?",
+      "issuer": "CAT",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was NKE's total assets in fiscal 2020?",
+      "issuer": "NKE",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "NKE-2020-Assets",
+      "expected_value": 31342000000
+    },
+    {
+      "question": "What was NKE's net income in fiscal 2020?",
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "NKE-2020-NetIncomeLoss",
+      "expected_value": 2539000000
+    },
+    {
+      "question": "What was NKE's current assets in fiscal 2020?",
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "NKE-2020-AssetsCurrent",
+      "expected_value": 20556000000
+    },
+    {
+      "question": "What was NKE's cash dividends paid in fiscal 2020?",
+      "issuer": "NKE",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was NKE's total assets in fiscal 2021?",
+      "issuer": "NKE",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "NKE-2021-Assets",
+      "expected_value": 37740000000
+    },
+    {
+      "question": "What was NKE's net income in fiscal 2021?",
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "NKE-2021-NetIncomeLoss",
+      "expected_value": 5727000000
+    },
+    {
+      "question": "What was NKE's current assets in fiscal 2021?",
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "NKE-2021-AssetsCurrent",
+      "expected_value": 26291000000
+    },
+    {
+      "question": "What was NKE's operating income in fiscal 2021?",
+      "issuer": "NKE",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was NKE's total assets in fiscal 2022?",
+      "issuer": "NKE",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "NKE-2022-Assets",
+      "expected_value": 40321000000
+    },
+    {
+      "question": "What was NKE's net income in fiscal 2022?",
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "NKE-2022-NetIncomeLoss",
+      "expected_value": 6046000000
+    },
+    {
+      "question": "What was NKE's current assets in fiscal 2022?",
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "NKE-2022-AssetsCurrent",
+      "expected_value": 28213000000
+    },
+    {
+      "question": "What was NKE's cash dividends paid in fiscal 2022?",
+      "issuer": "NKE",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was NKE's total assets in fiscal 2023?",
+      "issuer": "NKE",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "NKE-2023-Assets",
+      "expected_value": 37531000000
+    },
+    {
+      "question": "What was NKE's net income in fiscal 2023?",
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "NKE-2023-NetIncomeLoss",
+      "expected_value": 5070000000
+    },
+    {
+      "question": "What was NKE's current assets in fiscal 2023?",
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "NKE-2023-AssetsCurrent",
+      "expected_value": 25202000000
+    },
+    {
+      "question": "What was NKE's operating income in fiscal 2023?",
+      "issuer": "NKE",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was NKE's total assets in fiscal 2024?",
+      "issuer": "NKE",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "NKE-2024-Assets",
+      "expected_value": 38110000000
+    },
+    {
+      "question": "What was NKE's net income in fiscal 2024?",
+      "issuer": "NKE",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "NKE-2024-NetIncomeLoss",
+      "expected_value": 5700000000
+    },
+    {
+      "question": "What was NKE's current assets in fiscal 2024?",
+      "issuer": "NKE",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "NKE-2024-AssetsCurrent",
+      "expected_value": 25382000000
+    },
+    {
+      "question": "What was NKE's cash dividends paid in fiscal 2024?",
+      "issuer": "NKE",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was UPS's total assets in fiscal 2020?",
+      "issuer": "UPS",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "UPS-2020-Assets",
+      "expected_value": 62408000000
+    },
+    {
+      "question": "What was UPS's net income in fiscal 2020?",
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "UPS-2020-NetIncomeLoss",
+      "expected_value": 1343000000
+    },
+    {
+      "question": "What was UPS's current assets in fiscal 2020?",
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "UPS-2020-AssetsCurrent",
+      "expected_value": 20216000000
+    },
+    {
+      "question": "What was UPS's cash dividends paid in fiscal 2020?",
+      "issuer": "UPS",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was UPS's total assets in fiscal 2021?",
+      "issuer": "UPS",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "UPS-2021-Assets",
+      "expected_value": 69405000000
+    },
+    {
+      "question": "What was UPS's net income in fiscal 2021?",
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "UPS-2021-NetIncomeLoss",
+      "expected_value": 12890000000
+    },
+    {
+      "question": "What was UPS's current assets in fiscal 2021?",
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "UPS-2021-AssetsCurrent",
+      "expected_value": 24934000000
+    },
+    {
+      "question": "What was UPS's operating income in fiscal 2021?",
+      "issuer": "UPS",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was UPS's total assets in fiscal 2022?",
+      "issuer": "UPS",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "UPS-2022-Assets",
+      "expected_value": 71124000000
+    },
+    {
+      "question": "What was UPS's net income in fiscal 2022?",
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "UPS-2022-NetIncomeLoss",
+      "expected_value": 11548000000
+    },
+    {
+      "question": "What was UPS's current assets in fiscal 2022?",
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "UPS-2022-AssetsCurrent",
+      "expected_value": 22217000000
+    },
+    {
+      "question": "What was UPS's cash dividends paid in fiscal 2022?",
+      "issuer": "UPS",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was UPS's total assets in fiscal 2023?",
+      "issuer": "UPS",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "UPS-2023-Assets",
+      "expected_value": 70857000000
+    },
+    {
+      "question": "What was UPS's net income in fiscal 2023?",
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "UPS-2023-NetIncomeLoss",
+      "expected_value": 6708000000
+    },
+    {
+      "question": "What was UPS's current assets in fiscal 2023?",
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "UPS-2023-AssetsCurrent",
+      "expected_value": 19413000000
+    },
+    {
+      "question": "What was UPS's operating income in fiscal 2023?",
+      "issuer": "UPS",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was UPS's total assets in fiscal 2024?",
+      "issuer": "UPS",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "UPS-2024-Assets",
+      "expected_value": 70070000000
+    },
+    {
+      "question": "What was UPS's net income in fiscal 2024?",
+      "issuer": "UPS",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "UPS-2024-NetIncomeLoss",
+      "expected_value": 5782000000
+    },
+    {
+      "question": "What was UPS's current assets in fiscal 2024?",
+      "issuer": "UPS",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "UPS-2024-AssetsCurrent",
+      "expected_value": 19310000000
+    },
+    {
+      "question": "What was UPS's cash dividends paid in fiscal 2024?",
+      "issuer": "UPS",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ADBE's total assets in fiscal 2020?",
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "ADBE-2020-Assets",
+      "expected_value": 24284000000
+    },
+    {
+      "question": "What was ADBE's net income in fiscal 2020?",
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "ADBE-2020-NetIncomeLoss",
+      "expected_value": 5260000000
+    },
+    {
+      "question": "What was ADBE's current assets in fiscal 2020?",
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "ADBE-2020-AssetsCurrent",
+      "expected_value": 8146000000
+    },
+    {
+      "question": "What was ADBE's cash dividends paid in fiscal 2020?",
+      "issuer": "ADBE",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ADBE's total assets in fiscal 2021?",
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "ADBE-2021-Assets",
+      "expected_value": 27241000000
+    },
+    {
+      "question": "What was ADBE's net income in fiscal 2021?",
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "ADBE-2021-NetIncomeLoss",
+      "expected_value": 4822000000
+    },
+    {
+      "question": "What was ADBE's current assets in fiscal 2021?",
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "ADBE-2021-AssetsCurrent",
+      "expected_value": 8669000000
+    },
+    {
+      "question": "What was ADBE's operating income in fiscal 2021?",
+      "issuer": "ADBE",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ADBE's total assets in fiscal 2022?",
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "ADBE-2022-Assets",
+      "expected_value": 27165000000
+    },
+    {
+      "question": "What was ADBE's net income in fiscal 2022?",
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "ADBE-2022-NetIncomeLoss",
+      "expected_value": 4756000000
+    },
+    {
+      "question": "What was ADBE's current assets in fiscal 2022?",
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "ADBE-2022-AssetsCurrent",
+      "expected_value": 8996000000
+    },
+    {
+      "question": "What was ADBE's cash dividends paid in fiscal 2022?",
+      "issuer": "ADBE",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ADBE's total assets in fiscal 2023?",
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "ADBE-2023-Assets",
+      "expected_value": 29779000000
+    },
+    {
+      "question": "What was ADBE's net income in fiscal 2023?",
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "ADBE-2023-NetIncomeLoss",
+      "expected_value": 5428000000
+    },
+    {
+      "question": "What was ADBE's current assets in fiscal 2023?",
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "ADBE-2023-AssetsCurrent",
+      "expected_value": 11084000000
+    },
+    {
+      "question": "What was ADBE's operating income in fiscal 2023?",
+      "issuer": "ADBE",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was ADBE's total assets in fiscal 2024?",
+      "issuer": "ADBE",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "ADBE-2024-Assets",
+      "expected_value": 30230000000
+    },
+    {
+      "question": "What was ADBE's net income in fiscal 2024?",
+      "issuer": "ADBE",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "ADBE-2024-NetIncomeLoss",
+      "expected_value": 5560000000
+    },
+    {
+      "question": "What was ADBE's current assets in fiscal 2024?",
+      "issuer": "ADBE",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "ADBE-2024-AssetsCurrent",
+      "expected_value": 11232000000
+    },
+    {
+      "question": "What was ADBE's cash dividends paid in fiscal 2024?",
+      "issuer": "ADBE",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was TXN's total assets in fiscal 2020?",
+      "issuer": "TXN",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "TXN-2020-Assets",
+      "expected_value": 19351000000
+    },
+    {
+      "question": "What was TXN's net income in fiscal 2020?",
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "TXN-2020-NetIncomeLoss",
+      "expected_value": 5595000000
+    },
+    {
+      "question": "What was TXN's current assets in fiscal 2020?",
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "TXN-2020-AssetsCurrent",
+      "expected_value": 10239000000
+    },
+    {
+      "question": "What was TXN's cash dividends paid in fiscal 2020?",
+      "issuer": "TXN",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was TXN's total assets in fiscal 2021?",
+      "issuer": "TXN",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "TXN-2021-Assets",
+      "expected_value": 24676000000
+    },
+    {
+      "question": "What was TXN's net income in fiscal 2021?",
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "TXN-2021-NetIncomeLoss",
+      "expected_value": 7769000000
+    },
+    {
+      "question": "What was TXN's current assets in fiscal 2021?",
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "TXN-2021-AssetsCurrent",
+      "expected_value": 13685000000
+    },
+    {
+      "question": "What was TXN's operating income in fiscal 2021?",
+      "issuer": "TXN",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was TXN's total assets in fiscal 2022?",
+      "issuer": "TXN",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "TXN-2022-Assets",
+      "expected_value": 27207000000
+    },
+    {
+      "question": "What was TXN's net income in fiscal 2022?",
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "TXN-2022-NetIncomeLoss",
+      "expected_value": 8749000000
+    },
+    {
+      "question": "What was TXN's current assets in fiscal 2022?",
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "TXN-2022-AssetsCurrent",
+      "expected_value": 14021000000
+    },
+    {
+      "question": "What was TXN's cash dividends paid in fiscal 2022?",
+      "issuer": "TXN",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was TXN's total assets in fiscal 2023?",
+      "issuer": "TXN",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "TXN-2023-Assets",
+      "expected_value": 32348000000
+    },
+    {
+      "question": "What was TXN's net income in fiscal 2023?",
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "TXN-2023-NetIncomeLoss",
+      "expected_value": 6510000000
+    },
+    {
+      "question": "What was TXN's current assets in fiscal 2023?",
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "TXN-2023-AssetsCurrent",
+      "expected_value": 15122000000
+    },
+    {
+      "question": "What was TXN's operating income in fiscal 2023?",
+      "issuer": "TXN",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was TXN's total assets in fiscal 2024?",
+      "issuer": "TXN",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "TXN-2024-Assets",
+      "expected_value": 35509000000
+    },
+    {
+      "question": "What was TXN's net income in fiscal 2024?",
+      "issuer": "TXN",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "TXN-2024-NetIncomeLoss",
+      "expected_value": 4799000000
+    },
+    {
+      "question": "What was TXN's current assets in fiscal 2024?",
+      "issuer": "TXN",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "TXN-2024-AssetsCurrent",
+      "expected_value": 15026000000
+    },
+    {
+      "question": "What was TXN's cash dividends paid in fiscal 2024?",
+      "issuer": "TXN",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was INTU's total assets in fiscal 2020?",
+      "issuer": "INTU",
+      "metric": "Assets",
+      "year": 2020,
+      "expected_doc": "INTU-2020-Assets",
+      "expected_value": 10931000000
+    },
+    {
+      "question": "What was INTU's net income in fiscal 2020?",
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "year": 2020,
+      "expected_doc": "INTU-2020-NetIncomeLoss",
+      "expected_value": 1826000000
+    },
+    {
+      "question": "What was INTU's current assets in fiscal 2020?",
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "year": 2020,
+      "expected_doc": "INTU-2020-AssetsCurrent",
+      "expected_value": 7980000000
+    },
+    {
+      "question": "What was INTU's cash dividends paid in fiscal 2020?",
+      "issuer": "INTU",
+      "metric": "PaymentsOfDividends",
+      "year": 2020,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was INTU's total assets in fiscal 2021?",
+      "issuer": "INTU",
+      "metric": "Assets",
+      "year": 2021,
+      "expected_doc": "INTU-2021-Assets",
+      "expected_value": 15516000000
+    },
+    {
+      "question": "What was INTU's net income in fiscal 2021?",
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "year": 2021,
+      "expected_doc": "INTU-2021-NetIncomeLoss",
+      "expected_value": 2062000000
+    },
+    {
+      "question": "What was INTU's current assets in fiscal 2021?",
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "year": 2021,
+      "expected_doc": "INTU-2021-AssetsCurrent",
+      "expected_value": 5157000000
+    },
+    {
+      "question": "What was INTU's operating income in fiscal 2021?",
+      "issuer": "INTU",
+      "metric": "OperatingIncomeLoss",
+      "year": 2021,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was INTU's total assets in fiscal 2022?",
+      "issuer": "INTU",
+      "metric": "Assets",
+      "year": 2022,
+      "expected_doc": "INTU-2022-Assets",
+      "expected_value": 27734000000
+    },
+    {
+      "question": "What was INTU's net income in fiscal 2022?",
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "year": 2022,
+      "expected_doc": "INTU-2022-NetIncomeLoss",
+      "expected_value": 2066000000
+    },
+    {
+      "question": "What was INTU's current assets in fiscal 2022?",
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "year": 2022,
+      "expected_doc": "INTU-2022-AssetsCurrent",
+      "expected_value": 5047000000
+    },
+    {
+      "question": "What was INTU's cash dividends paid in fiscal 2022?",
+      "issuer": "INTU",
+      "metric": "PaymentsOfDividends",
+      "year": 2022,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was INTU's total assets in fiscal 2023?",
+      "issuer": "INTU",
+      "metric": "Assets",
+      "year": 2023,
+      "expected_doc": "INTU-2023-Assets",
+      "expected_value": 27780000000
+    },
+    {
+      "question": "What was INTU's net income in fiscal 2023?",
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "year": 2023,
+      "expected_doc": "INTU-2023-NetIncomeLoss",
+      "expected_value": 2384000000
+    },
+    {
+      "question": "What was INTU's current assets in fiscal 2023?",
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "year": 2023,
+      "expected_doc": "INTU-2023-AssetsCurrent",
+      "expected_value": 5557000000
+    },
+    {
+      "question": "What was INTU's operating income in fiscal 2023?",
+      "issuer": "INTU",
+      "metric": "OperatingIncomeLoss",
+      "year": 2023,
+      "expected_doc": null,
+      "expected_value": null
+    },
+    {
+      "question": "What was INTU's total assets in fiscal 2024?",
+      "issuer": "INTU",
+      "metric": "Assets",
+      "year": 2024,
+      "expected_doc": "INTU-2024-Assets",
+      "expected_value": 32132000000
+    },
+    {
+      "question": "What was INTU's net income in fiscal 2024?",
+      "issuer": "INTU",
+      "metric": "NetIncomeLoss",
+      "year": 2024,
+      "expected_doc": "INTU-2024-NetIncomeLoss",
+      "expected_value": 2963000000
+    },
+    {
+      "question": "What was INTU's current assets in fiscal 2024?",
+      "issuer": "INTU",
+      "metric": "AssetsCurrent",
+      "year": 2024,
+      "expected_doc": "INTU-2024-AssetsCurrent",
+      "expected_value": 9678000000
+    },
+    {
+      "question": "What was INTU's cash dividends paid in fiscal 2024?",
+      "issuer": "INTU",
+      "metric": "PaymentsOfDividends",
+      "year": 2024,
+      "expected_doc": null,
+      "expected_value": null
+    }
+  ]
+}
