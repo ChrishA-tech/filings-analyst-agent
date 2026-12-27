@@ -1,4 +1,5 @@
 """Download the latest 10-K of each company from SEC EDGAR, and XBRL facts used as evaluation ground truth."""
+
 from __future__ import annotations
 
 import json
@@ -6,7 +7,6 @@ import time
 import urllib.request
 from datetime import date
 from pathlib import Path
-from typing import Dict, Optional
 
 from . import config as C
 
@@ -31,8 +31,14 @@ def recent_10ks(cik: int, n: int = 1) -> list:
     out = []
     for i, form in enumerate(r["form"]):
         if form == "10-K":
-            out.append({"accession": r["accessionNumber"][i], "primary": r["primaryDocument"][i],
-                        "report_date": r["reportDate"][i], "filing_date": r["filingDate"][i]})
+            out.append(
+                {
+                    "accession": r["accessionNumber"][i],
+                    "primary": r["primaryDocument"][i],
+                    "report_date": r["reportDate"][i],
+                    "filing_date": r["filingDate"][i],
+                }
+            )
             if len(out) >= n:
                 break
     if not out:
@@ -40,11 +46,11 @@ def recent_10ks(cik: int, n: int = 1) -> list:
     return out
 
 
-def latest_10k(cik: int) -> Dict:
+def latest_10k(cik: int) -> dict:
     return recent_10ks(cik, 1)[0]
 
 
-def download(out: Path = None, years: int = None) -> Dict[str, Dict]:
+def download(out: Path | None = None, years: int | None = None) -> dict[str, dict]:
     """Download the last `years` 10-Ks per company (default C.YEARS). The latest is always written as
     {ticker}_10k.html (legacy name); earlier years as {ticker}_{fiscal_year}_10k.html. One companyfacts file
     per company holds every year's XBRL. meta[ticker]['filings'] lists all downloaded years, newest first."""
@@ -59,8 +65,8 @@ def download(out: Path = None, years: int = None) -> Dict[str, Dict]:
             html = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{f['primary']}")
             (out / f"{ticker}_{f['report_date'][:4]}_10k.html").write_bytes(html)
             if j == 0:
-                (out / f"{ticker}_10k.html").write_bytes(html)      # latest, legacy name
-            time.sleep(0.5)                      # stay well under SEC's 10 requests/second limit
+                (out / f"{ticker}_10k.html").write_bytes(html)  # latest, legacy name
+            time.sleep(0.5)  # stay well under SEC's 10 requests/second limit
         facts = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
         (out / f"{ticker}_facts.json").write_bytes(facts)
         meta[ticker] = {"name": name, "cik": cik, **fils[0], "filings": fils}
@@ -69,11 +75,15 @@ def download(out: Path = None, years: int = None) -> Dict[str, Dict]:
     return meta
 
 
-REVENUE_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
-                "RevenuesNetOfInterestExpense")
+REVENUE_TAGS = (
+    "Revenues",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "SalesRevenueNet",
+    "RevenuesNetOfInterestExpense",
+)
 
 
-def fy_fact(facts: Dict, tags, accession: str, report_date: str, instant: bool = False) -> Optional[float]:
+def fy_fact(facts: dict, tags, accession: str, report_date: str, instant: bool = False) -> float | None:
     """Value reported in THIS 10-K for the fiscal year ending report_date (12-month duration, or instant)."""
     end = date.fromisoformat(report_date)
     for tag in tags:

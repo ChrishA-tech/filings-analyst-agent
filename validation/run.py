@@ -1,4 +1,5 @@
 """Replay structured SEC numeric claims through three verification controls."""
+
 import hashlib
 import json
 from collections import defaultdict
@@ -33,17 +34,18 @@ def structured_gate(case):
     if not accession or value is None:
         return False
     matches = {
-        fact["value"] for fact in case["evidence"]
+        fact["value"]
+        for fact in case["evidence"]
         if fact["accession"] == accession and all(fact[key] == expected[key] for key in KEYS)
     }
     return matches == {value}
 
 
 def evaluate(cases):
-    policies = {"pass_through": lambda _: True, "amount_only": amount_only,
-                "structured_gate": structured_gate}
-    results = defaultdict(lambda: defaultdict(lambda: {"accepted_valid": 0, "false_accept": 0,
-                                                         "false_reject": 0, "rejected_invalid": 0}))
+    policies = {"pass_through": lambda _: True, "amount_only": amount_only, "structured_gate": structured_gate}
+    results = defaultdict(
+        lambda: defaultdict(lambda: {"accepted_valid": 0, "false_accept": 0, "false_reject": 0, "rejected_invalid": 0})
+    )
     for case in cases:
         for policy, check in policies.items():
             accepted = check(case)
@@ -64,8 +66,15 @@ def replay_saved_traces(results):
     baseline = read(results / "eval_ollama_no_verifier.jsonl")
     if verified.keys() != baseline.keys():
         raise ValueError("Unpaired saved evaluations")
-    slices = defaultdict(lambda: {"count": 0, "verified_correct": 0, "baseline_correct": 0,
-                                  "verification_helped": 0, "verification_hurt": 0})
+    slices = defaultdict(
+        lambda: {
+            "count": 0,
+            "verified_correct": 0,
+            "baseline_correct": 0,
+            "verification_helped": 0,
+            "verification_hurt": 0,
+        }
+    )
     for key, a in verified.items():
         b = baseline[key]
         if a["category"] != b["category"]:
@@ -85,7 +94,10 @@ if __name__ == "__main__":
     cases = list(map(json.loads, raw.splitlines()))
     if len({row["id"] for row in cases}) != len(cases):
         raise ValueError("Duplicate case identifier")
-    payload = {"fixture_sha256": hashlib.sha256(raw).hexdigest(), "cases": len(cases),
-               "controlled_numeric_replay": evaluate(cases),
-               "saved_ollama_trace_replay": replay_saved_traces(ROOT.parent / "results")}
+    payload = {
+        "fixture_sha256": hashlib.sha256(raw).hexdigest(),
+        "cases": len(cases),
+        "controlled_numeric_replay": evaluate(cases),
+        "saved_ollama_trace_replay": replay_saved_traces(ROOT.parent / "results"),
+    }
     (ROOT / "results.json").write_text(json.dumps(payload, indent=2) + "\n")

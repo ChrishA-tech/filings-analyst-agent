@@ -1,6 +1,6 @@
 """FastAPI service: POST /ask {"question": ..., "ticker": "AAPL"} -> cited, verified answer."""
+
 import os
-from typing import Optional
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -9,12 +9,12 @@ from .agents import ask
 from .pipeline import make
 
 app = FastAPI(title="filings-analyst")
-_STATE = {}
+_STATE: dict = {}
 
 
 class Q(BaseModel):
     question: str
-    ticker: Optional[str] = None
+    ticker: str | None = None
 
 
 def _app():

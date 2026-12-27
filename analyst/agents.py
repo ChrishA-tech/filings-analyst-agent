@@ -1,18 +1,20 @@
 """LangGraph multi-agent flow: guard -> retrieve -> researcher -> verifier -> (revise once | finalize | abstain)."""
+
 from __future__ import annotations
 
 import json
 import re
 import time
-from typing import Any, Dict, List, Optional, TypedDict
+from typing import Any, TypedDict
 
 from langgraph.graph import END, StateGraph
 
-from . import config as C
-
 ABSTAIN = "INSUFFICIENT_EVIDENCE"
-INJECTION = re.compile(r"ignore (all |any |the )?(previous|prior|above) (instructions|rules)|system prompt|"
-                       r"you are now|developer mode|reveal (your|the) (prompt|instructions)", re.I)
+INJECTION = re.compile(
+    r"ignore (all |any |the )?(previous|prior|above) (instructions|rules)|system prompt|"
+    r"you are now|developer mode|reveal (your|the) (prompt|instructions)",
+    re.I,
+)
 
 RESEARCHER = """You are a RESEARCHER analysing SEC 10-K filings. Answer ONLY from the numbered sources.
 Return JSON: {"answer": "<2-4 sentences>", "claims": [{"text": "<one factual sentence from your answer>", "sources": [<source numbers>]}]}
@@ -28,20 +30,20 @@ Return JSON: {"supported": true|false, "sources": [<numbers of the sources that 
 
 class State(TypedDict, total=False):
     question: str
-    ticker: Optional[str]
-    docs: List[Any]
-    draft: Dict
-    verdicts: List[Dict]
+    ticker: str | None
+    docs: list[Any]
+    draft: dict
+    verdicts: list[dict]
     feedback: str
     attempts: int
     answer: str
-    citations: List[Dict]
-    status: str            # answered | abstained | blocked
-    tool: str              # "finance" when the deterministic finance tool answered
-    trace: List[Dict]
+    citations: list[dict]
+    status: str  # answered | abstained | blocked
+    tool: str  # "finance" when the deterministic finance tool answered
+    trace: list[dict]
 
 
-def parse_json(text: str) -> Dict:
+def parse_json(text: str) -> dict:
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
@@ -53,8 +55,11 @@ def parse_json(text: str) -> Dict:
 
 
 def _sources(docs) -> str:
-    return "\n".join(f"[{i + 1}] {d.metadata['company']} 10-K FY{d.metadata['fiscal_year']} Item {d.metadata['item']}\n"
-                     f"{d.page_content}" for i, d in enumerate(docs))
+    return "\n".join(
+        f"[{i + 1}] {d.metadata['company']} 10-K FY{d.metadata['fiscal_year']} Item {d.metadata['item']}\n"
+        f"{d.page_content}"
+        for i, d in enumerate(docs)
+    )
 
 
 def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
@@ -71,15 +76,21 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
             def run(s: State):
                 t = time.perf_counter()
                 out = fn(s)
-                out["trace"] = s.get("trace", []) + [{"node": name, "ms": round((time.perf_counter() - t) * 1000, 1)}]
+                out["trace"] = [*s.get("trace", []), {"node": name, "ms": round((time.perf_counter() - t) * 1000, 1)}]
                 return out
+
             return run
+
         return deco
 
     @timed("guard")
     def guard(s):
         if INJECTION.search(s["question"]):
-            return {"status": "blocked", "answer": "Request blocked: it looks like a prompt-injection attempt.", "citations": []}
+            return {
+                "status": "blocked",
+                "answer": "Request blocked: it looks like a prompt-injection attempt.",
+                "citations": [],
+            }
         return {"attempts": 0, "feedback": ""}
 
     @timed("plan")
@@ -88,8 +99,12 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
         if finance_tool:
             r = finance_tool(s["question"])
             if r:
-                return {"status": r["status"], "answer": r["answer"], "citations": r.get("citations", []),
-                        "tool": "finance"}
+                return {
+                    "status": r["status"],
+                    "answer": r["answer"],
+                    "citations": r.get("citations", []),
+                    "tool": "finance",
+                }
         return {}
 
     @timed("retrieve")
@@ -112,15 +127,29 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
         all_sources = _sources(s["docs"])
         for c in s["draft"]["claims"]:
             cited = [int(i) for i in c.get("sources", []) if str(i).isdigit() and 1 <= int(i) <= len(s["docs"])]
-            v = parse_json(judge.chat([{"role": "system", "content": VERIFIER},
-                                       {"role": "user", "content": f"SOURCES:\n{all_sources}\n\nCLAIM: {c['text']}"}],
-                                      max_tokens=150))
+            v = parse_json(
+                judge.chat(
+                    [
+                        {"role": "system", "content": VERIFIER},
+                        {"role": "user", "content": f"SOURCES:\n{all_sources}\n\nCLAIM: {c['text']}"},
+                    ],
+                    max_tokens=150,
+                )
+            )
             found = [int(i) for i in v.get("sources", []) if str(i).isdigit() and 1 <= int(i) <= len(s["docs"])]
             ok = bool(v.get("supported")) and bool(found or cited)
             ids = found or cited
             ev = "\n\n".join(s["docs"][i - 1].page_content for i in ids) if ids else ""
-            out.append({**c, "sources": ids, "supported": ok, "reason": v.get("reason", ""), "evidence": ev[:3000],
-                        "citation_repaired": ok and bool(found) and not set(found) & set(cited)})
+            out.append(
+                {
+                    **c,
+                    "sources": ids,
+                    "supported": ok,
+                    "reason": v.get("reason", ""),
+                    "evidence": ev[:3000],
+                    "citation_repaired": ok and bool(found) and not set(found) & set(cited),
+                }
+            )
         bad = [v["text"] for v in out if not v["supported"]]
         return {"verdicts": out, "feedback": "; ".join(bad)}
 
@@ -137,23 +166,37 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
         return "finalize"
 
     @timed("finalize")
-    def finalize(s):
+    def finalize(s) -> dict:
         d = s["draft"]
         if d["answer"].strip() == ABSTAIN or not d["claims"]:
             return {"status": "abstained", "answer": ABSTAIN, "citations": []}
-        claims = s.get("verdicts") if verify else [{**c, "supported": None} for c in d["claims"]]
+        claims: list[dict] = (s.get("verdicts") or []) if verify else [{**c, "supported": None} for c in d["claims"]]
         kept = [c for c in claims if c["supported"] is not False]
         if not kept:
             return {"status": "abstained", "answer": ABSTAIN, "citations": []}
         text = d["answer"] if len(kept) == len(claims) else " ".join(c["text"] for c in kept)
-        cites = [{"n": n, "chunk_id": s["docs"][n - 1].metadata["chunk_id"], "company": s["docs"][n - 1].metadata["company"],
-                  "item": s["docs"][n - 1].metadata["item"]}
-                 for n in sorted({n for c in kept for n in c.get("sources", []) if isinstance(n, int) and 1 <= n <= len(s["docs"])})]
+        cites = [
+            {
+                "n": n,
+                "chunk_id": s["docs"][n - 1].metadata["chunk_id"],
+                "company": s["docs"][n - 1].metadata["company"],
+                "item": s["docs"][n - 1].metadata["item"],
+            }
+            for n in sorted(
+                {n for c in kept for n in c.get("sources", []) if isinstance(n, int) and 1 <= n <= len(s["docs"])}
+            )
+        ]
         return {"status": "answered", "answer": text, "citations": cites}
 
     g = StateGraph(State)
-    for name, fn in [("guard", guard), ("plan", plan), ("retrieve", retrieve), ("research", research),
-                     ("verify", verifier), ("finalize", finalize)]:
+    for name, fn in [
+        ("guard", guard),
+        ("plan", plan),
+        ("retrieve", retrieve),
+        ("research", research),
+        ("verify", verifier),
+        ("finalize", finalize),
+    ]:
         g.add_node(name, fn)
     g.set_entry_point("guard")
     g.add_conditional_edges("guard", lambda s: END if s.get("status") == "blocked" else "plan")
@@ -165,6 +208,6 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
     return g.compile()
 
 
-def ask(app, question: str, ticker: Optional[str] = None) -> Dict:
+def ask(app, question: str, ticker: str | None = None) -> dict:
     s = app.invoke({"question": question, "ticker": ticker, "trace": []})
     return {k: s.get(k) for k in ("answer", "status", "citations", "verdicts", "trace", "attempts", "docs")}

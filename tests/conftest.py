@@ -23,22 +23,38 @@ def facts(acc, end, rev, ni, assets):
         if start:
             d["start"] = "2024-01-01"
         return {"units": {"USD": [d]}}
-    return {"facts": {"us-gaap": {"Revenues": u(rev * 1_000_000), "NetIncomeLoss": u(ni * 1_000_000),
-                                  "Assets": u(assets, start=False)}}}
+
+    return {
+        "facts": {
+            "us-gaap": {
+                "Revenues": u(rev * 1_000_000),
+                "NetIncomeLoss": u(ni * 1_000_000),
+                "Assets": u(assets, start=False),
+            }
+        }
+    }
 
 
 @pytest.fixture()
 def corpus(tmp_path, monkeypatch):
     from analyst import config as C
+
     sec = tmp_path / "sec"
     sec.mkdir()
     meta = {}
     for t, name, rev, ni in [("AAA", "Acme", 5_000, 700), ("BBB", "Bolt", 9_100, 1_200)]:
         (sec / f"{t}_10k.html").write_text(HTML.format(name=name, rev=rev, ni=ni))
         (sec / f"{t}_facts.json").write_text(json.dumps(facts(f"acc-{t}", "2024-12-31", rev, ni, 42_000_000)))
-        meta[t] = {"name": name, "cik": 1, "accession": f"acc-{t}", "primary": "x.htm", "report_date": "2024-12-31",
-                   "filing_date": "2025-02-01"}
+        meta[t] = {
+            "name": name,
+            "cik": 1,
+            "accession": f"acc-{t}",
+            "primary": "x.htm",
+            "report_date": "2024-12-31",
+            "filing_date": "2025-02-01",
+        }
     (sec / "meta.json").write_text(json.dumps(meta))
     monkeypatch.setattr(C, "DATA", tmp_path)
     from analyst.pipeline import build_corpus
+
     return sec, build_corpus(sec, tmp_path / "chunks.jsonl")

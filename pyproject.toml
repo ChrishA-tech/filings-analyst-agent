@@ -1,0 +1,28 @@
+[project]
+name = "filings-analyst-agent"
+version = "4.0.0"
+description = "A cited question-answering agent for SEC 10-K filings that checks its own figures"
+requires-python = ">=3.12"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["databricks", "agent-trace-eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "S310", "S311", "S603", "S607", "E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"validation/*" = ["E402"]
+"tests/*" = ["S", "E402"]
+
+[tool.mypy]
+files = ["analyst"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.coverage.run]
+source = ["analyst"]
+omit = ["analyst/app_ui.py"]

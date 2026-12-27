@@ -7,33 +7,40 @@ questions with exact figures and a citation to the filing, instead of letting th
 
 No third-party dependencies: it operates on the companyfacts JSON (facts["facts"]["us-gaap"][tag]["units"]["USD"]).
 """
+
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any
 
 from . import config as C
 from .sec import REVENUE_TAGS
 
 # metric -> candidate us-gaap tags, first that resolves wins. Flow metrics (income statement, cash flow) are
 # 12-month durations; stock metrics (balance sheet) are instant.
-DURATION_TAGS: Dict[str, Tuple[str, ...]] = {
+DURATION_TAGS: dict[str, tuple[str, ...]] = {
     "revenue": REVENUE_TAGS,
     "cost_of_revenue": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"),
     "gross_profit": ("GrossProfit",),
     "operating_income": ("OperatingIncomeLoss",),
     "net_income": ("NetIncomeLoss", "ProfitLoss"),
     "rnd_expense": ("ResearchAndDevelopmentExpense",),
-    "cash_from_operations": ("NetCashProvidedByUsedInOperatingActivities",
-                             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"),
+    "cash_from_operations": (
+        "NetCashProvidedByUsedInOperatingActivities",
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    ),
     "capital_expenditure": ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"),
 }
-INSTANT_TAGS: Dict[str, Tuple[str, ...]] = {
+INSTANT_TAGS: dict[str, tuple[str, ...]] = {
     "total_assets": ("Assets",),
     "total_liabilities": ("Liabilities",),
-    "stockholders_equity": ("StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"),
+    "stockholders_equity": (
+        "StockholdersEquity",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    ),
     "cash_and_equivalents": ("CashAndCashEquivalentsAtCarryingValue",),
     "current_assets": ("AssetsCurrent",),
     "current_liabilities": ("LiabilitiesCurrent",),
@@ -54,7 +61,7 @@ RATIOS = {
 }
 
 
-def _annual_series(facts: Dict, tags: Tuple[str, ...], instant: bool) -> Dict[str, Tuple[float, Dict]]:
+def _annual_series(facts: dict, tags: tuple[str, ...], instant: bool) -> dict[str, tuple[float, dict]]:
     """{fiscal_year_end (YYYY-MM-DD): (value, provenance)} for 10-K annual figures, from the first tag that resolves.
 
     A fiscal year's figure is reported in its own 10-K and again as a comparative in the next year's; we keep one
@@ -63,7 +70,7 @@ def _annual_series(facts: Dict, tags: Tuple[str, ...], instant: bool) -> Dict[st
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
     for tag in tags:
         units = us_gaap.get(tag, {}).get("units", {}).get("USD", [])
-        chosen: Dict[str, Tuple[float, Dict]] = {}
+        chosen: dict[str, tuple[float, dict]] = {}
         for u in units:
             if u.get("form") not in ("10-K", "10-K/A"):
                 continue
@@ -77,7 +84,7 @@ def _annual_series(facts: Dict, tags: Tuple[str, ...], instant: bool) -> Dict[st
                 if "start" not in u:
                     continue
                 days = (date.fromisoformat(end) - date.fromisoformat(u["start"])).days
-                if not (350 <= days <= 380):          # 12-month duration only (skip quarters, half-years)
+                if not (350 <= days <= 380):  # 12-month duration only (skip quarters, half-years)
                     continue
             prov = {"tag": tag, "end": end, "accn": u.get("accn"), "fy": u.get("fy"), "form": u.get("form")}
             prior = chosen.get(end)
@@ -89,10 +96,10 @@ def _annual_series(facts: Dict, tags: Tuple[str, ...], instant: bool) -> Dict[st
     return {}
 
 
-def metrics(facts: Dict) -> Dict[str, Dict[str, float]]:
+def metrics(facts: dict) -> dict[str, dict[str, Any]]:
     """{fiscal_year (YYYY): {metric: value}} across every annual period in the facts."""
-    out: Dict[str, Dict[str, float]] = {}
-    prov: Dict[str, Dict[str, Dict]] = {}
+    out: dict[str, dict[str, Any]] = {}
+    prov: dict[str, dict[str, dict]] = {}
     for name, tags in {**DURATION_TAGS, **INSTANT_TAGS}.items():
         instant = name in INSTANT_TAGS
         for end, (val, p) in _annual_series(facts, tags, instant).items():
@@ -106,23 +113,24 @@ def metrics(facts: Dict) -> Dict[str, Dict[str, float]]:
     return out
 
 
-def _period_end(prov, fy) -> Optional[str]:
+def _period_end(prov, fy) -> str | None:
     ends = {p["end"] for p in prov.get(fy, {}).values()}
     return sorted(ends)[-1] if ends else None
 
 
-def _safe(n, d) -> Optional[float]:
+def _safe(n, d) -> float | None:
     if n is None or d in (None, 0):
         return None
     return n / d
 
 
-def ratios(year: Dict[str, float]) -> Dict[str, Optional[float]]:
+def ratios(year: dict[str, Any]) -> dict[str, float | None]:
     """Ratios for one fiscal year's metric dict. Missing inputs -> None (never a fabricated number)."""
     g = year.get
     fcf = None
-    if g("cash_from_operations") is not None and g("capital_expenditure") is not None:
-        fcf = g("cash_from_operations") - abs(g("capital_expenditure"))
+    operating, capex = g("cash_from_operations"), g("capital_expenditure")
+    if operating is not None and capex is not None:
+        fcf = operating - abs(capex)
     return {
         "gross_margin": _safe(g("gross_profit"), g("revenue")),
         "operating_margin": _safe(g("operating_income"), g("revenue")),
@@ -136,17 +144,17 @@ def ratios(year: Dict[str, float]) -> Dict[str, Optional[float]]:
     }
 
 
-def yoy_growth(series: Dict[str, float]) -> Dict[str, Optional[float]]:
+def yoy_growth(series: dict[str, float]) -> dict[str, float | None]:
     """{fy: growth vs previous available year} for a single metric's year->value series."""
     years = sorted(series)
-    out: Dict[str, Optional[float]] = {}
+    out: dict[str, float | None] = {}
     for i, fy in enumerate(years):
         prev = series.get(years[i - 1]) if i else None
         out[fy] = _safe(series[fy] - prev, abs(prev)) if (i and prev not in (None, 0)) else None
     return out
 
 
-def trend(facts: Dict, metric: str = "revenue") -> Dict[str, Dict[str, Optional[float]]]:
+def trend(facts: dict, metric: str = "revenue") -> dict[str, dict[str, float | None]]:
     """For one metric: {fy: {"value":, "yoy":}} across all annual periods, oldest first."""
     m = metrics(facts)
     series = {fy: m[fy][metric] for fy in m if metric in m[fy]}
@@ -154,18 +162,18 @@ def trend(facts: Dict, metric: str = "revenue") -> Dict[str, Dict[str, Optional[
     return {fy: {"value": series[fy], "yoy": growth[fy]} for fy in sorted(series)}
 
 
-def latest_year(facts: Dict) -> Optional[str]:
+def latest_year(facts: dict) -> str | None:
     m = metrics(facts)
     return sorted(m)[-1] if m else None
 
 
-def compare(companies: Dict[str, Dict], fiscal_year: Optional[str] = None) -> Dict:
+def compare(companies: dict[str, dict], fiscal_year: str | None = None) -> dict:
     """Cross-company table of metrics + ratios for one fiscal year (default: the latest each company has).
 
     companies: {ticker: facts}. Returns {"fiscal_year_by": {ticker: fy}, "rows": {metric: {ticker: val}}}.
     """
-    rows: Dict[str, Dict[str, Optional[float]]] = {}
-    fy_by: Dict[str, Optional[str]] = {}
+    rows: dict[str, dict[str, float | None]] = {}
+    fy_by: dict[str, str | None] = {}
     for ticker, facts in companies.items():
         m = metrics(facts)
         fy = fiscal_year if (fiscal_year and fiscal_year in m) else (sorted(m)[-1] if m else None)
@@ -180,7 +188,7 @@ def compare(companies: Dict[str, Dict], fiscal_year: Optional[str] = None) -> Di
 
 
 # ----------------------------------------------------------------- formatting & provenance
-def fmt_usd(v: Optional[float]) -> str:
+def fmt_usd(v: float | None) -> str:
     if v is None:
         return "n/a"
     a = abs(v)
@@ -190,17 +198,17 @@ def fmt_usd(v: Optional[float]) -> str:
     return f"${v:,.0f}"
 
 
-def fmt_ratio(name: str, v: Optional[float]) -> str:
+def fmt_ratio(name: str, v: float | None) -> str:
     if v is None:
         return "n/a"
     if name == "free_cash_flow":
         return fmt_usd(v)
     if name in ("current_ratio", "debt_to_equity"):
         return f"{v:.2f}x"
-    return f"{v * 100:.1f}%"          # margins and returns are percentages
+    return f"{v * 100:.1f}%"  # margins and returns are percentages
 
 
-def provenance(facts: Dict, metric: str, fiscal_year: str) -> Optional[Dict]:
+def provenance(facts: dict, metric: str, fiscal_year: str) -> dict | None:
     """The XBRL tag, period end and accession that back a metric value -- the citation for a computed answer."""
     m = metrics(facts)
     return m.get(fiscal_year, {}).get("_provenance", {}).get(metric)
@@ -208,28 +216,48 @@ def provenance(facts: Dict, metric: str, fiscal_year: str) -> Optional[Dict]:
 
 # ----------------------------------------------------------------- a deterministic tool for the agent
 _METRIC_WORDS = {
-    "revenue": "revenue", "sales": "revenue", "turnover": "revenue",
-    "net income": "net_income", "profit": "net_income", "earnings": "net_income",
-    "operating income": "operating_income", "operating profit": "operating_income",
+    "revenue": "revenue",
+    "sales": "revenue",
+    "turnover": "revenue",
+    "net income": "net_income",
+    "profit": "net_income",
+    "earnings": "net_income",
+    "operating income": "operating_income",
+    "operating profit": "operating_income",
     "gross profit": "gross_profit",
-    "total assets": "total_assets", "assets": "total_assets",
-    "total liabilities": "total_liabilities", "liabilities": "total_liabilities",
-    "equity": "stockholders_equity", "stockholders equity": "stockholders_equity", "shareholders equity": "stockholders_equity",
+    "total assets": "total_assets",
+    "assets": "total_assets",
+    "total liabilities": "total_liabilities",
+    "liabilities": "total_liabilities",
+    "equity": "stockholders_equity",
+    "stockholders equity": "stockholders_equity",
+    "shareholders equity": "stockholders_equity",
     "cash": "cash_and_equivalents",
-    "r&d": "rnd_expense", "research and development": "rnd_expense",
-    "free cash flow": "free_cash_flow", "fcf": "free_cash_flow",
-    "gross margin": "gross_margin", "operating margin": "operating_margin", "net margin": "net_margin",
-    "profit margin": "net_margin", "margin": "net_margin",
-    "roa": "return_on_assets", "return on assets": "return_on_assets",
-    "roe": "return_on_equity", "return on equity": "return_on_equity",
-    "current ratio": "current_ratio", "debt to equity": "debt_to_equity", "debt-to-equity": "debt_to_equity",
-    "capital expenditure": "capital_expenditure", "capex": "capital_expenditure",
-    "cash from operations": "cash_from_operations", "operating cash flow": "cash_from_operations",
+    "r&d": "rnd_expense",
+    "research and development": "rnd_expense",
+    "free cash flow": "free_cash_flow",
+    "fcf": "free_cash_flow",
+    "gross margin": "gross_margin",
+    "operating margin": "operating_margin",
+    "net margin": "net_margin",
+    "profit margin": "net_margin",
+    "margin": "net_margin",
+    "roa": "return_on_assets",
+    "return on assets": "return_on_assets",
+    "roe": "return_on_equity",
+    "return on equity": "return_on_equity",
+    "current ratio": "current_ratio",
+    "debt to equity": "debt_to_equity",
+    "debt-to-equity": "debt_to_equity",
+    "capital expenditure": "capital_expenditure",
+    "capex": "capital_expenditure",
+    "cash from operations": "cash_from_operations",
+    "operating cash flow": "cash_from_operations",
 }
 _RATIO_SET = set(RATIOS)
 
 
-def detect_metric(question: str) -> Optional[str]:
+def detect_metric(question: str) -> str | None:
     q = question.lower()
     # longest phrase first so "operating margin" wins over "margin"
     for phrase in sorted(_METRIC_WORDS, key=len, reverse=True):
@@ -238,7 +266,7 @@ def detect_metric(question: str) -> Optional[str]:
     return None
 
 
-def value_for(facts: Dict, metric: str, fiscal_year: str) -> Optional[float]:
+def value_for(facts: dict, metric: str, fiscal_year: str) -> float | None:
     m = metrics(facts)
     y = m.get(fiscal_year)
     if not y:
@@ -248,21 +276,53 @@ def value_for(facts: Dict, metric: str, fiscal_year: str) -> Optional[float]:
     return y.get(metric)
 
 
-def load_facts(ticker: str, sec_dir: Optional[Path] = None) -> Optional[Dict]:
+def load_facts(ticker: str, sec_dir: Path | None = None) -> dict | None:
     p = (sec_dir or C.DATA / "sec") / f"{ticker}_facts.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
-import re
-
-_COMPARE_WORDS = ("compare", " vs ", " vs.", "versus", "which company", "which has", "highest", "higher",
-                  "lowest", "lower", "most", "least", "rank", "biggest", "largest", "smallest", "between")
-_TREND_WORDS = ("trend", "grow", "grew", "growth", "change", "increase", "decrease", "declined", "rose",
-                "fell", "year over year", "year-over-year", "yoy", "over the", "since", "each year", "annually")
+_COMPARE_WORDS = (
+    "compare",
+    " vs ",
+    " vs.",
+    "versus",
+    "which company",
+    "which has",
+    "highest",
+    "higher",
+    "lowest",
+    "lower",
+    "most",
+    "least",
+    "rank",
+    "biggest",
+    "largest",
+    "smallest",
+    "between",
+)
+_TREND_WORDS = (
+    "trend",
+    "grow",
+    "grew",
+    "growth",
+    "change",
+    "increase",
+    "decrease",
+    "declined",
+    "rose",
+    "fell",
+    "year over year",
+    "year-over-year",
+    "yoy",
+    "over the",
+    "since",
+    "each year",
+    "annually",
+)
 _FROM_TO = re.compile(r"from\s+(?:fy\s*)?(\d{4})\D+to\s+(?:fy\s*)?(\d{4})")
 
 
-def _mentioned(question: str, names: Dict[str, str]) -> List[str]:
+def _mentioned(question: str, names: dict[str, str]) -> list[str]:
     q = question.lower()
     out = []
     for t, name in names.items():
@@ -271,7 +331,7 @@ def _mentioned(question: str, names: Dict[str, str]) -> List[str]:
     return out
 
 
-def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
+def make_tool(facts_by: dict[str, dict], names: dict[str, str]):
     """Build a deterministic finance tool for the agent.
 
     Returns a callable(question) -> {"status","answer","citations"} for comparison and trend questions it can
@@ -280,11 +340,21 @@ def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
     """
     metrics_cache = {t: metrics(f) for t, f in facts_by.items()}
 
-    def _cite(ticker: str, metric: str, fy: str) -> Dict:
-        base = metric if metric in RATIOS else metric
-        p = metrics_cache[ticker].get(fy, {}).get("_provenance", {}).get(base if base in ALL_METRICS else "revenue", {})
-        return {"company": names.get(ticker, ticker), "item": "Financial statements (XBRL)", "fiscal_year": fy,
-                "metric": metric, "xbrl_tag": p.get("tag"), "accession": p.get("accn")}
+    def _cite(ticker: str, metric: str, fy: str) -> dict:
+        p = (
+            metrics_cache[ticker]
+            .get(fy, {})
+            .get("_provenance", {})
+            .get(metric if metric in ALL_METRICS else "revenue", {})
+        )
+        return {
+            "company": names.get(ticker, ticker),
+            "item": "Financial statements (XBRL)",
+            "fiscal_year": fy,
+            "metric": metric,
+            "xbrl_tag": p.get("tag"),
+            "accession": p.get("accn"),
+        }
 
     def _val(ticker: str, metric: str, fy: str):
         y = metrics_cache[ticker].get(fy)
@@ -292,7 +362,7 @@ def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
             return None
         return ratios(y).get(metric) if metric in RATIOS else y.get(metric)
 
-    def tool(question: str) -> Optional[Dict]:
+    def tool(question: str) -> dict | None:
         metric = detect_metric(question)
         if not metric:
             return None
@@ -303,7 +373,7 @@ def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
         label = RATIOS.get(metric, metric.replace("_", " "))
 
         if is_trend and not is_compare:
-            ticker = mentioned[0] if mentioned else (list(facts_by)[0] if len(facts_by) == 1 else None)
+            ticker = mentioned[0] if mentioned else (next(iter(facts_by)) if len(facts_by) == 1 else None)
             if ticker is None:
                 return None
             series = {fy: _val(ticker, metric, fy) for fy in metrics_cache[ticker]}
@@ -322,30 +392,41 @@ def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
             pct = f" ({change * 100:+.1f}%)" if change is not None and metric not in RATIOS else ""
             ans = f"{names.get(ticker, ticker)}'s {label} {arrow} from {fa} in FY{a} to {fb} in FY{b}{pct}."
             if len(years) > 2 or (not m and len(series) > 2):
-                path = " -> ".join(f"FY{fy} {fmt_ratio(metric, series[fy]) if metric in RATIOS else fmt_usd(series[fy])}"
-                                   for fy in sorted(series))
+                path = " -> ".join(
+                    f"FY{fy} {fmt_ratio(metric, series[fy]) if metric in RATIOS else fmt_usd(series[fy])}"
+                    for fy in sorted(series)
+                )
                 ans += f" Full series: {path}."
-            return {"status": "answered", "answer": ans,
-                    "citations": [_cite(ticker, metric, a), _cite(ticker, metric, b)]}
+            return {
+                "status": "answered",
+                "answer": ans,
+                "citations": [_cite(ticker, metric, a), _cite(ticker, metric, b)],
+            }
 
         if is_compare:
             tickers = mentioned if len(mentioned) >= 2 else list(facts_by)
             rows = []
             for t in tickers:
-                fy = sorted(metrics_cache[t])[-1] if metrics_cache[t] else None
-                v = _val(t, metric, fy) if fy else None
+                if not metrics_cache[t]:
+                    continue
+                fy = max(metrics_cache[t])
+                v = _val(t, metric, fy)
                 if v is not None:
                     rows.append((t, fy, v))
             if len(rows) < 2:
                 return {"status": "abstained", "answer": ABSTAIN_FIN, "citations": []}
             higher_is_better = metric not in ("debt_to_equity",)
             rows.sort(key=lambda r: r[2], reverse=higher_is_better)
-            parts = [f"{names.get(t, t)} {fmt_ratio(metric, v) if metric in RATIOS else fmt_usd(v)} (FY{fy})"
-                     for t, fy, v in rows]
+            parts = [
+                f"{names.get(t, t)} {fmt_ratio(metric, v) if metric in RATIOS else fmt_usd(v)} (FY{fy})"
+                for t, fy, v in rows
+            ]
             lead = rows[0]
-            ans = (f"On {label}, {names.get(lead[0], lead[0])} leads at "
-                   f"{fmt_ratio(metric, lead[2]) if metric in RATIOS else fmt_usd(lead[2])}. "
-                   f"Ranked: {', '.join(parts)}.")
+            ans = (
+                f"On {label}, {names.get(lead[0], lead[0])} leads at "
+                f"{fmt_ratio(metric, lead[2]) if metric in RATIOS else fmt_usd(lead[2])}. "
+                f"Ranked: {', '.join(parts)}."
+            )
             return {"status": "answered", "answer": ans, "citations": [_cite(t, metric, fy) for t, fy, _ in rows]}
 
         return None
@@ -356,7 +437,7 @@ def make_tool(facts_by: Dict[str, Dict], names: Dict[str, str]):
 ABSTAIN_FIN = "INSUFFICIENT_EVIDENCE"
 
 
-if __name__ == "__main__":                                    # pragma: no cover
+if __name__ == "__main__":  # pragma: no cover
     sec = C.DATA / "sec"
     if not (sec / "meta.json").exists():
         raise SystemExit("No filings downloaded yet: run `python -m analyst.sec` first.")

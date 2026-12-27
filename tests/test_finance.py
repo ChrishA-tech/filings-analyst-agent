@@ -1,30 +1,63 @@
 """Finance analytics on a synthetic XBRL companyfacts fixture (no network, no LLM)."""
+
 import math
 
 from analyst import finance as F
 
 
 def _dur(tag, rows):
-    return {tag: {"units": {"USD": [
-        {"start": f"{fy}-01-01", "end": f"{fy}-12-31", "val": val, "accn": f"acc-{fy}", "fy": fy, "fp": "FY", "form": "10-K"}
-        for fy, val in rows]}}}
+    return {
+        tag: {
+            "units": {
+                "USD": [
+                    {
+                        "start": f"{fy}-01-01",
+                        "end": f"{fy}-12-31",
+                        "val": val,
+                        "accn": f"acc-{fy}",
+                        "fy": fy,
+                        "fp": "FY",
+                        "form": "10-K",
+                    }
+                    for fy, val in rows
+                ]
+            }
+        }
+    }
 
 
 def _inst(tag, rows):
-    return {tag: {"units": {"USD": [
-        {"end": f"{fy}-12-31", "val": val, "accn": f"acc-{fy}", "fy": fy, "fp": "FY", "form": "10-K"}
-        for fy, val in rows]}}}
+    return {
+        tag: {
+            "units": {
+                "USD": [
+                    {"end": f"{fy}-12-31", "val": val, "accn": f"acc-{fy}", "fy": fy, "fp": "FY", "form": "10-K"}
+                    for fy, val in rows
+                ]
+            }
+        }
+    }
 
 
 def make_facts(rev, ni, oi, gp, assets, equity, liab, ca, cl, cfo, capex, rnd):
     g = {}
-    for tag, series in [("Revenues", rev), ("NetIncomeLoss", ni), ("OperatingIncomeLoss", oi), ("GrossProfit", gp),
-                        ("ResearchAndDevelopmentExpense", rnd),
-                        ("NetCashProvidedByUsedInOperatingActivities", cfo),
-                        ("PaymentsToAcquirePropertyPlantAndEquipment", capex)]:
+    for tag, series in [
+        ("Revenues", rev),
+        ("NetIncomeLoss", ni),
+        ("OperatingIncomeLoss", oi),
+        ("GrossProfit", gp),
+        ("ResearchAndDevelopmentExpense", rnd),
+        ("NetCashProvidedByUsedInOperatingActivities", cfo),
+        ("PaymentsToAcquirePropertyPlantAndEquipment", capex),
+    ]:
         g.update(_dur(tag, series))
-    for tag, series in [("Assets", assets), ("StockholdersEquity", equity), ("Liabilities", liab),
-                        ("AssetsCurrent", ca), ("LiabilitiesCurrent", cl)]:
+    for tag, series in [
+        ("Assets", assets),
+        ("StockholdersEquity", equity),
+        ("Liabilities", liab),
+        ("AssetsCurrent", ca),
+        ("LiabilitiesCurrent", cl),
+    ]:
         g.update(_inst(tag, series))
     return {"facts": {"us-gaap": g}}
 
@@ -45,9 +78,18 @@ A = make_facts(
     rnd=[(2024, 12), (2025, 14), (2026, 20)],
 )
 B = make_facts(
-    rev=[(2026, 500)], ni=[(2026, 50)], oi=[(2026, 70)], gp=[(2026, 200)],
-    assets=[(2026, 1000)], equity=[(2026, 400)], liab=[(2026, 600)],
-    ca=[(2026, 300)], cl=[(2026, 150)], cfo=[(2026, 80)], capex=[(2026, 20)], rnd=[(2026, 60)],
+    rev=[(2026, 500)],
+    ni=[(2026, 50)],
+    oi=[(2026, 70)],
+    gp=[(2026, 200)],
+    assets=[(2026, 1000)],
+    equity=[(2026, 400)],
+    liab=[(2026, 600)],
+    ca=[(2026, 300)],
+    cl=[(2026, 150)],
+    cfo=[(2026, 80)],
+    capex=[(2026, 20)],
+    rnd=[(2026, 60)],
 )
 
 
@@ -73,7 +115,7 @@ def test_ratios_are_exact():
 
 
 def test_missing_input_is_none_not_fabricated():
-    facts = {"facts": {"us-gaap": _dur("Revenues", [(2026, 100)])}}   # revenue only
+    facts = {"facts": {"us-gaap": _dur("Revenues", [(2026, 100)])}}  # revenue only
     r = F.ratios(F.metrics(facts)["2026"])
     assert r["net_margin"] is None and r["current_ratio"] is None
 
@@ -122,7 +164,7 @@ TOOL = F.make_tool({"A": A, "B": B}, NAMES)
 def test_tool_compare_ranks_and_cites():
     r = TOOL("Compare the net margin of Acme and Bolt")
     assert r["status"] == "answered"
-    assert "Acme" in r["answer"] and "leads" in r["answer"]   # 20% vs 10%
+    assert "Acme" in r["answer"] and "leads" in r["answer"]  # 20% vs 10%
     assert r["citations"] and all(c["company"] in ("Acme", "Bolt") for c in r["citations"])
 
 
@@ -133,12 +175,13 @@ def test_tool_trend_series():
 
 
 def test_tool_declines_single_lookup_and_offtopic():
-    assert TOOL("What was Acme's net income in 2026?") is None     # single fact -> RAG path
+    assert TOOL("What was Acme's net income in 2026?") is None  # single fact -> RAG path
     assert TOOL("What colour is the Acme logo?") is None
 
 
 def test_eval_scoring_compare_and_trend():
     from analyst.evals import score
+
     comp = {"id": "c", "category": "compare", "truth_leader": "Bolt"}
     assert score(comp, {"status": "answered", "answer": "Bolt leads at $9B", "citations": []}, [])["correct"]
     assert not score(comp, {"status": "answered", "answer": "Acme leads", "citations": []}, [])["correct"]

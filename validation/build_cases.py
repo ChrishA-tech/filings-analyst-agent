@@ -1,4 +1,5 @@
 """Freeze numeric control cases from fiscal-year facts for unseen issuers."""
+
 import argparse
 import json
 from datetime import date
@@ -28,8 +29,14 @@ def fiscal_fact(payload, tag, year, instant=None):
 
 
 def source(ticker, tag, row):
-    return {"issuer": ticker, "metric": tag, "period_end": row["end"],
-            "accession": row["accn"], "currency": "USD", "value": row["val"]}
+    return {
+        "issuer": ticker,
+        "metric": tag,
+        "period_end": row["end"],
+        "accession": row["accn"],
+        "currency": "USD",
+        "value": row["val"],
+    }
 
 
 def build(folder):
@@ -54,9 +61,15 @@ def build(folder):
                     ("missing_evidence", claim, [prior], False),
                 ]
                 for kind, candidate, evidence, accept in variants:
-                    yield {"id": f"{ticker}-{tag}-{year}-{kind}", "kind": kind,
-                           "question": f"What was {ticker}'s {name} for the fiscal year ended {current['period_end']}?",
-                           "expected": expected, "claim": candidate, "evidence": evidence, "accept": accept}
+                    yield {
+                        "id": f"{ticker}-{tag}-{year}-{kind}",
+                        "kind": kind,
+                        "question": f"What was {ticker}'s {name} for the fiscal year ended {current['period_end']}?",
+                        "expected": expected,
+                        "claim": candidate,
+                        "evidence": evidence,
+                        "accept": accept,
+                    }
 
 
 if __name__ == "__main__":

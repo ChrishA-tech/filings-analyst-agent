@@ -1,27 +1,44 @@
 """Run a real generative model on a frozen, structured SEC fact retrieval task."""
+
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
-from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 from build_cases import fiscal_fact, source
 
 ROOT = Path(__file__).resolve().parent
 ISSUERS = {"JPM": 19617, "PEP": 77476, "IBM": 51143, "DIS": 1744489, "ORCL": 1341439}
-METRICS = {"Assets": "total assets", "NetIncomeLoss": "net income",
-           "OperatingIncomeLoss": "operating income", "AssetsCurrent": "current assets",
-           "PaymentsOfDividends": "cash dividends paid"}
+METRICS = {
+    "Assets": "total assets",
+    "NetIncomeLoss": "net income",
+    "OperatingIncomeLoss": "operating income",
+    "AssetsCurrent": "current assets",
+    "PaymentsOfDividends": "cash dividends paid",
+}
 YEARS = (2022, 2023, 2024)
 EXPANDED_ISSUERS = {
-    "COST": 909832, "WMT": 104169, "KO": 21344, "PG": 80424, "HD": 354950,
-    "JNJ": 200406, "CVX": 93410, "XOM": 34088, "MCD": 63908, "CAT": 18230,
-    "NKE": 320187, "UPS": 1090727, "ADBE": 796343, "TXN": 97476, "INTU": 896878,
+    "COST": 909832,
+    "WMT": 104169,
+    "KO": 21344,
+    "PG": 80424,
+    "HD": 354950,
+    "JNJ": 200406,
+    "CVX": 93410,
+    "XOM": 34088,
+    "MCD": 63908,
+    "CAT": 18230,
+    "NKE": 320187,
+    "UPS": 1090727,
+    "ADBE": 796343,
+    "TXN": 97476,
+    "INTU": 896878,
 }
 
 
@@ -43,13 +60,29 @@ def freeze(folder, expanded=False):
                 doc_id = f"{ticker}-{year}-{tag}"
                 doc = {"doc": doc_id, "year": year, **fact}
                 corpus.append(doc)
-                cases.append({"question": f"What was {ticker}'s {METRICS[tag]} in fiscal {year}?",
-                              "issuer": ticker, "metric": tag, "year": year,
-                              "expected_doc": doc_id, "expected_value": fact["value"]})
-            missing = "PaymentsOfDividends" if expanded and (year % 2 == 0 or ticker == "CAT") else "OperatingIncomeLoss"
-            cases.append({"question": f"What was {ticker}'s {METRICS[missing]} in fiscal {year}?",
-                          "issuer": ticker, "metric": missing, "year": year,
-                          "expected_doc": None, "expected_value": None})
+                cases.append(
+                    {
+                        "question": f"What was {ticker}'s {METRICS[tag]} in fiscal {year}?",
+                        "issuer": ticker,
+                        "metric": tag,
+                        "year": year,
+                        "expected_doc": doc_id,
+                        "expected_value": fact["value"],
+                    }
+                )
+            missing = (
+                "PaymentsOfDividends" if expanded and (year % 2 == 0 or ticker == "CAT") else "OperatingIncomeLoss"
+            )
+            cases.append(
+                {
+                    "question": f"What was {ticker}'s {METRICS[missing]} in fiscal {year}?",
+                    "issuer": ticker,
+                    "metric": missing,
+                    "year": year,
+                    "expected_doc": None,
+                    "expected_value": None,
+                }
+            )
     return {"corpus": corpus, "cases": cases}
 
 
@@ -69,16 +102,22 @@ def retrieve(corpus, case):
 
 def generate(endpoint, model, question, docs):
     evidence = "\n".join(
-        f"{idx}. {describe(doc)}: {Decimal(doc['value']) / 1000000} USD million"
-        for idx, doc in enumerate(docs, 1)
+        f"{idx}. {describe(doc)}: {Decimal(doc['value']) / 1000000} USD million" for idx, doc in enumerate(docs, 1)
     )
-    prompt = ("Answer using only the numbered evidence. Match company, metric and fiscal year exactly. "
-              'Return JSON only: {"amount": <number in USD million>, "source": <evidence number>}. '
-              'If the evidence is insufficient return {"abstain": true}.\n'
-              f"Evidence:\n{evidence}\nQuestion: {question}")
-    payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
-               "temperature": 0, "seed": 42, "max_tokens": 96,
-               "response_format": {"type": "json_object"}}
+    prompt = (
+        "Answer using only the numbered evidence. Match company, metric and fiscal year exactly. "
+        'Return JSON only: {"amount": <number in USD million>, "source": <evidence number>}. '
+        'If the evidence is insufficient return {"abstain": true}.\n'
+        f"Evidence:\n{evidence}\nQuestion: {question}"
+    )
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "response_format": {"type": "json_object"},
+    }
     headers = {"Content-Type": "application/json"}
     if os.environ.get("SEC_EVAL_API_KEY"):
         headers["Authorization"] = "Bearer " + os.environ["SEC_EVAL_API_KEY"]
@@ -105,13 +144,20 @@ def gate(case, status, value, doc):
     if status != "answer":
         return False
     return (doc["issuer"], doc["metric"], doc["year"], doc["value"]) == (
-        case["issuer"], case["metric"], case["year"], value)
+        case["issuer"],
+        case["metric"],
+        case["year"],
+        value,
+    )
 
 
 def score(case, status, value=None, doc=None):
     if case["expected_doc"] is None:
-        return "correct_abstention" if status == "abstain" else (
-            "unsupported_answer" if status == "answer" else "invalid_response")
+        return (
+            "correct_abstention"
+            if status == "abstain"
+            else ("unsupported_answer" if status == "answer" else "invalid_response")
+        )
     if status == "abstain":
         return "false_abstention"
     if status != "answer":
@@ -132,7 +178,7 @@ def run(fixture, endpoint, model, out, workers=1):
         return docs, generate(endpoint, model, case["question"], docs)
 
     with ThreadPoolExecutor(max_workers=workers) as pool, (out / "live_traces.jsonl").open("w") as trace:
-        for case, (docs, raw) in zip(dataset["cases"], pool.map(respond, dataset["cases"])):
+        for case, (docs, raw) in zip(dataset["cases"], pool.map(respond, dataset["cases"]), strict=True):
             retrieval_hits += any(doc["doc"] == case["expected_doc"] for doc in docs)
             status, value, cited = parse(raw, docs)
             accepted = gate(case, status, value, cited)
@@ -144,16 +190,33 @@ def run(fixture, endpoint, model, out, workers=1):
             }
             for name, verdict in results.items():
                 counts[name][verdict] += 1
-            trace.write(json.dumps({"question": case["question"], "raw_response": raw,
-                                    "expected_doc": case["expected_doc"],
-                                    "retrieved_docs": [doc["doc"] for doc in docs],
-                                    "gate_accepted": accepted, "results": results}) + "\n")
+            trace.write(
+                json.dumps(
+                    {
+                        "question": case["question"],
+                        "raw_response": raw,
+                        "expected_doc": case["expected_doc"],
+                        "retrieved_docs": [doc["doc"] for doc in docs],
+                        "gate_accepted": accepted,
+                        "results": results,
+                    }
+                )
+                + "\n"
+            )
             trace.flush()
-    (out / "live_results.json").write_text(json.dumps({
-        "model": model, "fixture_sha256": hashlib.sha256(raw_fixture).hexdigest(),
-        "cases": len(dataset["cases"]), "retrieval_hits_on_answerable": retrieval_hits,
-        "results": counts,
-    }, indent=2) + "\n")
+    (out / "live_results.json").write_text(
+        json.dumps(
+            {
+                "model": model,
+                "fixture_sha256": hashlib.sha256(raw_fixture).hexdigest(),
+                "cases": len(dataset["cases"]),
+                "retrieval_hits_on_answerable": retrieval_hits,
+                "results": counts,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 if __name__ == "__main__":

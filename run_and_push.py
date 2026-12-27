@@ -7,6 +7,7 @@
 
 Needs: Ollama app running (https://ollama.com). Everything is free and local.
 """
+
 import argparse
 import base64
 import getpass
@@ -52,9 +53,12 @@ def ollama():
 
 
 def api(path, token, method="GET", body=None):
-    req = urllib.request.Request("https://api.github.com" + path, method=method,
-                                 data=json.dumps(body).encode() if body else None,
-                                 headers={"Authorization": f"token {token}", "Accept": "application/vnd.github+json"})
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        method=method,
+        data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": f"token {token}", "Accept": "application/vnd.github+json"},
+    )
     try:
         with urllib.request.urlopen(req) as r:
             return r.status, json.loads(r.read() or b"{}")
@@ -63,26 +67,74 @@ def api(path, token, method="GET", body=None):
 
 
 def push():
-    token = os.environ.get("GITHUB_TOKEN") or getpass.getpass("GitHub token (classic, repo scope; input hidden): ").strip()
+    token = (
+        os.environ.get("GITHUB_TOKEN") or getpass.getpass("GitHub token (classic, repo scope; input hidden): ").strip()
+    )
     st, me = api("/user", token)
     if st != 200 or me.get("login") != OWNER:
         sys.exit(f"Token belongs to {me.get('login')!r}, expected {OWNER}. Stopping.")
     if api(f"/repos/{OWNER}/{REPO}", token)[0] == 404:
-        api("/user/repos", token, "POST", {"name": REPO, "private": False,
-            "description": "Multi-agent (researcher + verifier) RAG over SEC 10-K filings: LangGraph, hybrid BM25+vector search, "
-                           "measured evals, local Ollama / Azure OpenAI / Databricks backends"})
-        api(f"/repos/{OWNER}/{REPO}/topics", token, "PUT", {"names": ["rag", "langgraph", "multi-agent", "llm-evaluation",
-            "azure-openai", "databricks", "ollama", "sec-filings", "mcp", "fastapi"]})
+        api(
+            "/user/repos",
+            token,
+            "POST",
+            {
+                "name": REPO,
+                "private": False,
+                "description": "Multi-agent (researcher + verifier) RAG over SEC 10-K filings: LangGraph, hybrid BM25+vector search, "
+                "measured evals, local Ollama / Azure OpenAI / Databricks backends",
+            },
+        )
+        api(
+            f"/repos/{OWNER}/{REPO}/topics",
+            token,
+            "PUT",
+            {
+                "names": [
+                    "rag",
+                    "langgraph",
+                    "multi-agent",
+                    "llm-evaluation",
+                    "azure-openai",
+                    "databricks",
+                    "ollama",
+                    "sec-filings",
+                    "mcp",
+                    "fastapi",
+                ]
+            },
+        )
     if not (ROOT / ".git").exists():
         sh(["git", "init", "-b", "main"])
     sh(["git", "add", "-A"])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
         name, email = AUTHOR[:-1].split(" <")
-        sh(["git", "-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-m",
-            "Filings analyst: results from local run" + TRAILER])
+        sh(
+            [
+                "git",
+                "-c",
+                f"user.name={name}",
+                "-c",
+                f"user.email={email}",
+                "commit",
+                "-m",
+                "Filings analyst: results from local run" + TRAILER,
+            ]
+        )
     auth = base64.b64encode(f"x-access-token:{token}".encode()).decode()
-    r = subprocess.run(["git", "-c", f"http.https://github.com/.extraheader=AUTHORIZATION: basic {auth}", "push",
-                        f"https://github.com/{OWNER}/{REPO}.git", "HEAD:main"], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(
+        [
+            "git",
+            "-c",
+            f"http.https://github.com/.extraheader=AUTHORIZATION: basic {auth}",
+            "push",
+            f"https://github.com/{OWNER}/{REPO}.git",
+            "HEAD:main",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
     print((r.stdout + r.stderr).replace(token, "***").replace(auth, "***"))
     if r.returncode:
         sys.exit("Push failed (see above).")
@@ -104,7 +156,9 @@ def main():
         sh([PY, "run_evals.py", "--backend", "ollama"] + (["--limit", a.limit] if a.limit else []))
         sh([PY, "-m", "analyst.report"])
         if a.limit:
-            print("\nTrial finished. Check results/summary_ollama.json, then run without --limit to do the full run and push.")
+            print(
+                "\nTrial finished. Check results/summary_ollama.json, then run without --limit to do the full run and push."
+            )
             return
     push()
 
