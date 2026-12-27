@@ -23,7 +23,7 @@ flowchart LR
 
 The verifier was a language model, and language models misread tables. The most common mistake is accepting **last year's figure as this year's**, because both sit in the same row. Version 4 rebuilds the retrieved table and checks the line, the year and the amount in code (`analyst/numeric_gate.py`). The model is asked only when the rules cannot tell.
 
-I froze the rules, then tested them on the latest 10-Ks of eight companies the project had never used: Boeing, Starbucks, 3M, Lockheed Martin, Cisco, Verizon, Merck and General Motors. Each true figure was paired with three wrong ones, and every checker saw the same passages.
+I froze the rules, then tested them on the latest 10-Ks of eight companies the project had never used: Boeing, Starbucks, 3M, Lockheed Martin, Cisco, Verizon, Merck and General Motors. Each true figure was paired with three wrong ones, and every checker saw the same passages. The 31 true figures come from seven of the companies, because Starbucks reports in tenths of a million and the claim test could not match it.
 
 | Figures accepted | Model check (v3) | Rules, then model (v4) |
 |---|---|---|
