@@ -5,3 +5,6 @@ data/chroma/
 .env*
 *.pyc
 results/judge_sample.csv
+.coverage
+.*_cache/
+runs/

@@ -66,6 +66,7 @@ def make(
     chunks: Path | None = None,
     persist: bool = True,
     chat_model: str | None = None,
+    rules: bool = True,
 ):
     chunks = chunks or C.DATA / "chunks.jsonl"
     rows = load_rows(chunks)
@@ -80,4 +81,4 @@ def make(
         tag = f"{backend}-{llm.embed_model.replace(':', '_').replace('/', '_')}-{digest}"
         pdir = (C.INDEX_DIR / tag) if persist else None
     index = HybridIndex(to_documents(rows), emb, persist_dir=pdir)
-    return index, llm, build(index, llm, verify=verify, finance_tool=finance_tool())
+    return index, llm, build(index, llm, verify=verify, finance_tool=finance_tool(), rules=rules)

@@ -14,34 +14,7 @@ from langchain_core.embeddings import Embeddings
 
 from . import config as C
 
-_STOP = set(
-    [
-        "a",
-        "an",
-        "and",
-        "are",
-        "as",
-        "at",
-        "by",
-        "for",
-        "from",
-        "in",
-        "is",
-        "it",
-        "its",
-        "of",
-        "on",
-        "or",
-        "s",
-        "the",
-        "to",
-        "was",
-        "were",
-        "what",
-        "which",
-        "with",
-    ]
-)
+_STOP = set("a an and are as at by for from in is it its of on or s the to was were what which with".split())  # noqa: SIM905
 
 
 def bm25_tokens(text: str) -> list[str]:
@@ -77,7 +50,7 @@ class HybridIndex:
             for i in range(0, len(docs), 256):
                 batch = docs[i : i + 256]
                 self.vs.add_documents(batch, ids=[d.id for d in batch])
-        self.bm25 = BM25Retriever.from_documents(docs, k=k * 2, preprocess_func=bm25_tokens)
+        self.bm25 = bm25_index(docs, k * 2)
 
     def search(
         self, query: str, ticker: str | None = None, k: int | None = None, mode: str = "hybrid"
@@ -89,9 +62,7 @@ class HybridIndex:
         else:
             bm = self.bm25
             if ticker:  # BM25 has no metadata filter: over-fetch, then filter
-                bm = BM25Retriever.from_documents(
-                    [d for d in self.docs if d.metadata["ticker"] == ticker], k=k * 2, preprocess_func=bm25_tokens
-                )
+                bm = bm25_index([d for d in self.docs if d.metadata["ticker"] == ticker], k * 2)
             if mode == "bm25":
                 hits = bm.invoke(query)
             else:
@@ -99,6 +70,10 @@ class HybridIndex:
                     retrievers=[bm, dense], weights=[0.5, 0.5], c=C.RRF_K, id_key="chunk_id"
                 ).invoke(query)
         return hits[:k]
+
+
+def bm25_index(docs: list[Document], k: int) -> BM25Retriever:
+    return BM25Retriever.from_documents(docs, k=k, preprocess_func=bm25_tokens)
 
 
 def load_rows(path: Path) -> list[dict]:

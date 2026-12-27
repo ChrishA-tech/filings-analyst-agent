@@ -3,7 +3,7 @@
 import os
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .agents import ask
 from .pipeline import make
@@ -13,8 +13,8 @@ _STATE: dict = {}
 
 
 class Q(BaseModel):
-    question: str
-    ticker: str | None = None
+    question: str = Field(min_length=3, max_length=1000)
+    ticker: str | None = Field(default=None, max_length=10)
 
 
 def _app():

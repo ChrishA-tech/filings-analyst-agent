@@ -1,3 +1,7 @@
 -r requirements.txt
 pytest
+pytest-cov
 httpx
+ruff==0.17.8
+mypy==2.5.0
+pip-audit

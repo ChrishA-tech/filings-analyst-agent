@@ -21,6 +21,12 @@ COMPANIES = {
     "INTC": ("Intel", 50863),
     "CRM": ("Salesforce", 1108524),
 }
+# Another set can be given as "BA:Boeing:12927,VZ:Verizon:732712".
+if os.environ.get("ANALYST_COMPANIES"):
+    COMPANIES = {
+        ticker: (name, int(cik))
+        for ticker, name, cik in (entry.split(":") for entry in os.environ["ANALYST_COMPANIES"].split(","))
+    }
 # Not JPMorgan: its 10-K body is a cross-reference shell, the content sits in the annual-report exhibit.
 # How many consecutive 10-Ks to download per company (1 = latest only). >1 enables multi-year trend questions
 # over the 10-K prose; the XBRL facts file already spans all years, so the finance tool does trends regardless.

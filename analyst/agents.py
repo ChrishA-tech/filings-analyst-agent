@@ -9,6 +9,8 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, StateGraph
 
+from . import numeric_gate
+
 ABSTAIN = "INSUFFICIENT_EVIDENCE"
 INJECTION = re.compile(
     r"ignore (all |any |the )?(previous|prior|above) (instructions|rules)|system prompt|"
@@ -62,7 +64,7 @@ def _sources(docs) -> str:
     )
 
 
-def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
+def build(index, llm, verify: bool = True, judge=None, finance_tool=None, rules: bool = True):
     """judge defaults to the same model; pass a different one to separate generator and verifier.
 
     finance_tool: optional callable(question) -> {"status","answer","citations"} or None. When given, comparison
@@ -70,6 +72,7 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
     everything else falls through to the retrieve->research->verify path unchanged. Default None keeps the
     original behaviour exactly."""
     judge = judge or llm
+    # rules: check single figures against the retrieved tables first, and ask the judge only when that is unclear.
 
     def timed(name):
         def deco(fn):
@@ -127,15 +130,22 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
         all_sources = _sources(s["docs"])
         for c in s["draft"]["claims"]:
             cited = [int(i) for i in c.get("sources", []) if str(i).isdigit() and 1 <= int(i) <= len(s["docs"])]
-            v = parse_json(
-                judge.chat(
-                    [
-                        {"role": "system", "content": VERIFIER},
-                        {"role": "user", "content": f"SOURCES:\n{all_sources}\n\nCLAIM: {c['text']}"},
-                    ],
-                    max_tokens=150,
+            rule = numeric_gate.check(c["text"], [d.page_content for d in s["docs"]]) if rules else None
+            if rule and rule.status != numeric_gate.UNKNOWN:
+                supported = rule.status == numeric_gate.SUPPORTED
+                v: dict = {"supported": supported, "sources": rule.sources, "reason": rule.reason}
+                checked_by = "rules"
+            else:
+                checked_by = "model"
+                v = parse_json(
+                    judge.chat(
+                        [
+                            {"role": "system", "content": VERIFIER},
+                            {"role": "user", "content": f"SOURCES:\n{all_sources}\n\nCLAIM: {c['text']}"},
+                        ],
+                        max_tokens=150,
+                    )
                 )
-            )
             found = [int(i) for i in v.get("sources", []) if str(i).isdigit() and 1 <= int(i) <= len(s["docs"])]
             ok = bool(v.get("supported")) and bool(found or cited)
             ids = found or cited
@@ -146,11 +156,16 @@ def build(index, llm, verify: bool = True, judge=None, finance_tool=None):
                     "sources": ids,
                     "supported": ok,
                     "reason": v.get("reason", ""),
+                    "checked_by": checked_by,
                     "evidence": ev[:3000],
                     "citation_repaired": ok and bool(found) and not set(found) & set(cited),
                 }
             )
-        bad = [v["text"] for v in out if not v["supported"]]
+        bad = [
+            f"{v['text']} ({v['reason']})" if v["checked_by"] == "rules" else v["text"]
+            for v in out
+            if not v["supported"]
+        ]
         return {"verdicts": out, "feedback": "; ".join(bad)}
 
     def route(s):

@@ -1,0 +1,61 @@
+name: New filings
+# Tests the figure check on companies that were not used to write its rules. One job per company.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [analyst/numeric_gate.py, validation/claim_gate.py, .github/workflows/new-filings.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        company:
+          - "BA:Boeing:12927"
+          - "SBUX:Starbucks:829224"
+          - "MMM:3M:66740"
+          - "LMT:Lockheed Martin:936468"
+          - "CSCO:Cisco:858877"
+          - "VZ:Verizon:732712"
+          - "MRK:Merck:310158"
+          - "GM:General Motors:1467858"
+    env:
+      ANALYST_COMPANIES: ${{ matrix.company }}
+      OLLAMA_CHAT: qwen2.5:3b
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: Install Ollama and get the models
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors https://ollama.com/install.sh | sh
+          curl -fs localhost:11434/api/version || nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do curl -fs localhost:11434/api/version && break; sleep 1; done
+          for m in "$OLLAMA_CHAT" nomic-embed-text; do
+            for i in 1 2 3; do ollama pull "$m" > /dev/null 2>&1 && break; sleep 10; done
+            ollama show "$m" > /dev/null
+          done
+      - name: Download the latest 10-K and its tagged figures
+        run: |
+          rm -f data/chunks.jsonl
+          python -m analyst.sec
+          python -c "import glob, json; print(*[json.load(open(f))['entityName'] for f in glob.glob('data/sec/*_facts.json')])"
+          python -c "from analyst.pipeline import build_corpus; build_corpus()"
+      - name: Judge true and altered figures, then answer end to end
+        run: python validation/claim_gate.py --model "$OLLAMA_CHAT" --agent --out runs/report.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ strategy.job-index }}
+          path: runs/
