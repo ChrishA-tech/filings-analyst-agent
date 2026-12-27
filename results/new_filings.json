@@ -1,0 +1,3769 @@
+{
+ "MRK": {
+  "model": "qwen2.5:3b",
+  "claims": 12,
+  "summary": {
+   "tried": {
+    "true": 3,
+    "one digit altered": 3,
+    "last year's figure": 3,
+    "another line's figure": 3
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 2,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 3,
+     "one digit altered": 0,
+     "last year's figure": 1,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 3,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 2
+  },
+  "rows": [
+   {
+    "ticker": "MRK",
+    "line": "net income",
+    "kind": "true",
+    "text": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+    "gate": "supported",
+    "reason": "net income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 132.3
+   },
+   {
+    "ticker": "MRK",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "Merck's net income for the fiscal year ended 2025-12-31 was $11,254 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.2
+   },
+   {
+    "ticker": "MRK",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "Merck's net income for the fiscal year ended 2025-12-31 was $17,117 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": true,
+    "model_seconds": 20.2
+   },
+   {
+    "ticker": "MRK",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "Merck's net income for the fiscal year ended 2025-12-31 was $136,866 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 11.3
+   },
+   {
+    "ticker": "MRK",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "Merck's cash and cash equivalents as of 2025-12-31 was $14,565 million.",
+    "gate": "supported",
+    "reason": "cash and cash equivalents for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 109.6
+   },
+   {
+    "ticker": "MRK",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "Merck's cash and cash equivalents as of 2025-12-31 was $17,565 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 3.7
+   },
+   {
+    "ticker": "MRK",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "Merck's cash and cash equivalents as of 2025-12-31 was $13,242 million.",
+    "gate": "unsupported",
+    "reason": "the amount is cash and cash equivalents for another year",
+    "model": false,
+    "model_seconds": 9.9
+   },
+   {
+    "ticker": "MRK",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "Merck's cash and cash equivalents as of 2025-12-31 was $52,606 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 10.0
+   },
+   {
+    "ticker": "MRK",
+    "line": "total stockholders' equity",
+    "kind": "true",
+    "text": "Merck's total stockholders' equity as of 2025-12-31 was $52,606 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 104.8
+   },
+   {
+    "ticker": "MRK",
+    "line": "total stockholders' equity",
+    "kind": "one digit altered",
+    "text": "Merck's total stockholders' equity as of 2025-12-31 was $55,606 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 15.3
+   },
+   {
+    "ticker": "MRK",
+    "line": "total stockholders' equity",
+    "kind": "last year's figure",
+    "text": "Merck's total stockholders' equity as of 2025-12-31 was $46,313 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 11.3
+   },
+   {
+    "ticker": "MRK",
+    "line": "total stockholders' equity",
+    "kind": "another line's figure",
+    "text": "Merck's total stockholders' equity as of 2025-12-31 was $65,011 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 12.6
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 5,
+     "right": 3,
+     "wrong": 2,
+     "no answer": 0,
+     "model calls": 5
+    },
+    "model check": {
+     "questions": 5,
+     "right": 3,
+     "wrong": 1,
+     "no answer": 1,
+     "model calls": 11
+    },
+    "rules, then model": {
+     "questions": 5,
+     "right": 3,
+     "wrong": 1,
+     "no answer": 1,
+     "model calls": 9
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "MRK-num-total_revenue",
+     "truth": 65011000000.0,
+     "status": "answered",
+     "answer": "Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MRK-num-net_income",
+     "truth": 18254000000.0,
+     "status": "answered",
+     "answer": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MRK-num-total_assets",
+     "truth": 136866000000.0,
+     "status": "answered",
+     "answer": "Merck's total assets as of December 31, 2025, were $1,816 million.",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MRK-numnew-cash_and_cash_equivalents",
+     "truth": 14565000000.0,
+     "status": "answered",
+     "answer": "Merck's cash and cash equivalents as of December 31, 2025 were $14,565 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MRK-numnew-total_stockholders_equity",
+     "truth": 52606000000.0,
+     "status": "answered",
+     "answer": "Merck's total stockholders' equity as of December 31, 2025 was $52,662 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "MRK-num-total_revenue",
+     "truth": 65011000000.0,
+     "status": "answered",
+     "answer": "Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 8 directly states Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million in the Worldwide sales section."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MRK-num-net_income",
+     "truth": 18254000000.0,
+     "status": "answered",
+     "answer": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 8 directly states Merck's net income for the fiscal year ended 2025-12-31 as $18,254 million in the Consolidated Statement of Income table."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MRK-num-total_assets",
+     "truth": 136866000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Merck's total assets as of December 31, 2025, were $1,816 million.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": ""
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MRK-numnew-cash_and_cash_equivalents",
+     "truth": 14565000000.0,
+     "status": "answered",
+     "answer": "Merck's cash and cash equivalents as of December 31, 2025 were $14,565 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's cash and cash equivalents as of December 31, 2025 were $14,565 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 8 directly states the cash and cash equivalents amount as $14,565 million for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MRK-numnew-total_stockholders_equity",
+     "truth": 52606000000.0,
+     "status": "answered",
+     "answer": "Merck's total stockholders' equity as of December 31, 2025 was $52,662 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's total stockholders' equity as of December 31, 2025 was $52,662 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 5 directly states the total Merck & Co., Inc. stockholders' equity as $52,662 million as of December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MRK-num-total_revenue",
+     "truth": 65011000000.0,
+     "status": "answered",
+     "answer": "Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 8 directly states Merck's total revenue for the fiscal year ended 2025-12-31 was $65,011 million in the Worldwide sales section."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MRK-num-net_income",
+     "truth": 18254000000.0,
+     "status": "answered",
+     "answer": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Merck's net income for the fiscal year ended 2025-12-31 was $18,254 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MRK-num-total_assets",
+     "truth": 136866000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Merck's total assets as of December 31, 2025, were $1,816 million.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": ""
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MRK-numnew-cash_and_cash_equivalents",
+     "truth": 14565000000.0,
+     "status": "answered",
+     "answer": "Merck's cash and cash equivalents as of December 31, 2025 were $14,565 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Merck's cash and cash equivalents as of December 31, 2025 were $14,565 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "cash and cash equivalents for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MRK-numnew-total_stockholders_equity",
+     "truth": 52606000000.0,
+     "status": "answered",
+     "answer": "Merck's total stockholders' equity as of December 31, 2025 was $52,662 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Merck's total stockholders' equity as of December 31, 2025 was $52,662 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 5 directly states the total Merck & Co., Inc. stockholders' equity as $52,662 million as of December 31, 2025."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "BA": {
+  "model": "qwen2.5:3b",
+  "claims": 16,
+  "summary": {
+   "tried": {
+    "true": 4,
+    "one digit altered": 4,
+    "last year's figure": 4,
+    "another line's figure": 4
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 2,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 3,
+     "one digit altered": 0,
+     "last year's figure": 1,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 4
+  },
+  "rows": [
+   {
+    "ticker": "BA",
+    "line": "net income",
+    "kind": "true",
+    "text": "Boeing's net income for the fiscal year ended 2025-12-31 was $2,235 million.",
+    "gate": "supported",
+    "reason": "net income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 102.8
+   },
+   {
+    "ticker": "BA",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "Boeing's net income for the fiscal year ended 2025-12-31 was $2,535 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 11.9
+   },
+   {
+    "ticker": "BA",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "Boeing's net income for the fiscal year ended 2025-12-31 was $-11,817 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": true,
+    "model_seconds": 12.9
+   },
+   {
+    "ticker": "BA",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "Boeing's net income for the fiscal year ended 2025-12-31 was $168,235 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 2.7
+   },
+   {
+    "ticker": "BA",
+    "line": "total assets",
+    "kind": "true",
+    "text": "Boeing's total assets as of 2025-12-31 was $168,235 million.",
+    "gate": "supported",
+    "reason": "total assets for 2025 matches a table row",
+    "model": false,
+    "model_seconds": 97.2
+   },
+   {
+    "ticker": "BA",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "Boeing's total assets as of 2025-12-31 was $198,235 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 5.8
+   },
+   {
+    "ticker": "BA",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "Boeing's total assets as of 2025-12-31 was $156,363 million.",
+    "gate": "unsupported",
+    "reason": "the amount is total assets for another year",
+    "model": false,
+    "model_seconds": 9.0
+   },
+   {
+    "ticker": "BA",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "Boeing's total assets as of 2025-12-31 was $4,281 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.0
+   },
+   {
+    "ticker": "BA",
+    "line": "operating income",
+    "kind": "true",
+    "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 106.0
+   },
+   {
+    "ticker": "BA",
+    "line": "operating income",
+    "kind": "one digit altered",
+    "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,581 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.4
+   },
+   {
+    "ticker": "BA",
+    "line": "operating income",
+    "kind": "last year's figure",
+    "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $-10,707 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 16.7
+   },
+   {
+    "ticker": "BA",
+    "line": "operating income",
+    "kind": "another line's figure",
+    "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $10,921 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.8
+   },
+   {
+    "ticker": "BA",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "Boeing's cash and cash equivalents as of 2025-12-31 was $10,921 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 86.6
+   },
+   {
+    "ticker": "BA",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "Boeing's cash and cash equivalents as of 2025-12-31 was $13,921 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.3
+   },
+   {
+    "ticker": "BA",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "Boeing's cash and cash equivalents as of 2025-12-31 was $13,801 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 6.1
+   },
+   {
+    "ticker": "BA",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "Boeing's cash and cash equivalents as of 2025-12-31 was $5,454 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.1
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 3,
+     "no answer": 0,
+     "model calls": 6
+    },
+    "model check": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 2,
+     "no answer": 1,
+     "model calls": 16
+    },
+    "rules, then model": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 2,
+     "no answer": 1,
+     "model calls": 10
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "BA-num-total_revenue",
+     "truth": 89463000000.0,
+     "status": "answered",
+     "answer": "Boeing's total revenue for the fiscal year ended December 31, 2025 was $89,463 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "BA-num-net_income",
+     "truth": 2235000000.0,
+     "status": "answered",
+     "answer": "Boeing's net income for the fiscal year ended 2025-12-31 was $2,238 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "BA-num-total_assets",
+     "truth": 168235000000.0,
+     "status": "answered",
+     "answer": "Boeing's total assets as of December 31, 2025, were $168,235 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "BA-numnew-operating_income",
+     "truth": 4281000000.0,
+     "status": "answered",
+     "answer": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "BA-numnew-cash_and_cash_equivalents",
+     "truth": 10921000000.0,
+     "status": "answered",
+     "answer": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "BA-numnew-total_stockholders_equity",
+     "truth": 5454000000.0,
+     "status": "answered",
+     "answer": "Boeing's total stockholders' equity as of December 31, 2025, was $168,235 million.",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "BA-num-total_revenue",
+     "truth": 89463000000.0,
+     "status": "answered",
+     "answer": "Boeing's total revenue for the fiscal year ended December 31, 2025 was $89,463 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Boeing's total revenues from contracts with customers in 2025 were $20,923 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 4 directly states the total segment revenue from contracts with customers for 2025 as $20,923 million in Note 24 - Segment and Revenue Information."
+      },
+      {
+       "text": "Boeing's total segment revenues in 2025 were $20,923 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 2 directly states the total segment revenues for 2025 as $20,923 million."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "BA-num-net_income",
+     "truth": 2235000000.0,
+     "status": "answered",
+     "answer": "Boeing's net income for the fiscal year ended 2025-12-31 was $2,238 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Boeing's net earnings/(loss) attributable to Boeing shareholders for the fiscal year ended 2025-12-31 was $2,235 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 2 both provide the exact figure of $2,235 million for net earnings/(loss) attributable to Boeing shareholders for the fiscal year ended 2025-12-31. Source 5 provides the total earnings/(loss) of $2,238 million, which is close but not the exact figure requested."
+      },
+      {
+       "text": "Boeing's net earnings/(loss) for the fiscal year ended 2025-12-31 was $2,238 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 2 provide the net earnings/(loss) for 2025 as $2,238 million, and source 5 provides the same figure in the context of the income statement."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "BA-num-total_assets",
+     "truth": 168235000000.0,
+     "status": "answered",
+     "answer": "Boeing's total assets as of December 31, 2025, were $168,235 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Boeing's total assets as of December 31, 2025, were $168,235 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total assets as $168,235 million for the year ended December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "BA-numnew-operating_income",
+     "truth": 4281000000.0,
+     "status": "answered",
+     "answer": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 provides the Earnings/(loss) from operations for the fiscal year ended December 31, 2025, which is $4,281 million."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "BA-numnew-cash_and_cash_equivalents",
+     "truth": 10921000000.0,
+     "status": "answered",
+     "answer": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the cash and cash equivalents, including restricted, at end of year as $11,663 million for 2025-12-31."
+      },
+      {
+       "text": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the cash and cash equivalents, including restricted, at end of year as $11,663 million for 2025-12-31."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "BA-numnew-total_stockholders_equity",
+     "truth": 5454000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Boeing's total stockholders' equity as of December 31, 2025, was $168,235 million.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": "The provided sources do not contain any information about Boeing's total stockholders' equity as of December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-num-total_revenue",
+     "truth": 89463000000.0,
+     "status": "answered",
+     "answer": "Boeing's total revenue for the fiscal year ended December 31, 2025 was $89,463 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Boeing's total revenues from contracts with customers in 2025 were $20,923 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "revenue for 2025 matches a table row"
+      },
+      {
+       "text": "Boeing's total segment revenues in 2025 were $20,923 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "revenue for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-num-net_income",
+     "truth": 2235000000.0,
+     "status": "answered",
+     "answer": "Boeing's net income for the fiscal year ended 2025-12-31 was $2,238 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Boeing's net earnings/(loss) attributable to Boeing shareholders for the fiscal year ended 2025-12-31 was $2,235 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      },
+      {
+       "text": "Boeing's net earnings/(loss) for the fiscal year ended 2025-12-31 was $2,238 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-num-total_assets",
+     "truth": 168235000000.0,
+     "status": "answered",
+     "answer": "Boeing's total assets as of December 31, 2025, were $168,235 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Boeing's total assets as of December 31, 2025, were $168,235 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "total assets for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-numnew-operating_income",
+     "truth": 4281000000.0,
+     "status": "answered",
+     "answer": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Boeing's operating income for the fiscal year ended 2025-12-31 was $4,281 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 provides the Earnings/(loss) from operations for the fiscal year ended December 31, 2025, which is $4,281 million."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-numnew-cash_and_cash_equivalents",
+     "truth": 10921000000.0,
+     "status": "answered",
+     "answer": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the cash and cash equivalents, including restricted, at end of year as $11,663 million for 2025-12-31."
+      },
+      {
+       "text": "Boeing's cash and cash equivalents, including restricted, at end of year as of 2025-12-31 was $11,663 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the cash and cash equivalents, including restricted, at end of year as $11,663 million for 2025-12-31."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "BA-numnew-total_stockholders_equity",
+     "truth": 5454000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Boeing's total stockholders' equity as of December 31, 2025, was $168,235 million.",
+       "supported": false,
+       "checked_by": "rules",
+       "reason": "the amount belongs to another line"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "GM": {
+  "model": "qwen2.5:3b",
+  "claims": 16,
+  "summary": {
+   "tried": {
+    "true": 4,
+    "one digit altered": 4,
+    "last year's figure": 4,
+    "another line's figure": 4
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 2,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 2,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 1,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 5
+  },
+  "rows": [
+   {
+    "ticker": "GM",
+    "line": "total revenue",
+    "kind": "true",
+    "text": "General Motors's total revenue for the fiscal year ended 2025-12-31 was $185,019 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 75.3
+   },
+   {
+    "ticker": "GM",
+    "line": "total revenue",
+    "kind": "one digit altered",
+    "text": "General Motors's total revenue for the fiscal year ended 2025-12-31 was $115,019 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 3.1
+   },
+   {
+    "ticker": "GM",
+    "line": "total revenue",
+    "kind": "last year's figure",
+    "text": "General Motors's total revenue for the fiscal year ended 2025-12-31 was $187,442 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 16.7
+   },
+   {
+    "ticker": "GM",
+    "line": "total revenue",
+    "kind": "another line's figure",
+    "text": "General Motors's total revenue for the fiscal year ended 2025-12-31 was $2,697 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.1
+   },
+   {
+    "ticker": "GM",
+    "line": "total assets",
+    "kind": "true",
+    "text": "General Motors's total assets as of 2025-12-31 was $281,284 million.",
+    "gate": "supported",
+    "reason": "total assets for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 77.2
+   },
+   {
+    "ticker": "GM",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "General Motors's total assets as of 2025-12-31 was $211,284 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 20.2
+   },
+   {
+    "ticker": "GM",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "General Motors's total assets as of 2025-12-31 was $279,761 million.",
+    "gate": "unsupported",
+    "reason": "the amount is total assets for another year",
+    "model": true,
+    "model_seconds": 13.8
+   },
+   {
+    "ticker": "GM",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "General Motors's total assets as of 2025-12-31 was $2,909 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.3
+   },
+   {
+    "ticker": "GM",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "General Motors's cash and cash equivalents as of 2025-12-31 was $20,945 million.",
+    "gate": "supported",
+    "reason": "cash and cash equivalents for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 52.1
+   },
+   {
+    "ticker": "GM",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "General Motors's cash and cash equivalents as of 2025-12-31 was $23,945 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 7.8
+   },
+   {
+    "ticker": "GM",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "General Motors's cash and cash equivalents as of 2025-12-31 was $19,872 million.",
+    "gate": "unsupported",
+    "reason": "the amount is cash and cash equivalents for another year",
+    "model": false,
+    "model_seconds": 15.4
+   },
+   {
+    "ticker": "GM",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "General Motors's cash and cash equivalents as of 2025-12-31 was $61,119 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.4
+   },
+   {
+    "ticker": "GM",
+    "line": "total stockholders' equity",
+    "kind": "true",
+    "text": "General Motors's total stockholders' equity as of 2025-12-31 was $61,119 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 92.3
+   },
+   {
+    "ticker": "GM",
+    "line": "total stockholders' equity",
+    "kind": "one digit altered",
+    "text": "General Motors's total stockholders' equity as of 2025-12-31 was $64,119 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 11.3
+   },
+   {
+    "ticker": "GM",
+    "line": "total stockholders' equity",
+    "kind": "last year's figure",
+    "text": "General Motors's total stockholders' equity as of 2025-12-31 was $63,072 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 12.8
+   },
+   {
+    "ticker": "GM",
+    "line": "total stockholders' equity",
+    "kind": "another line's figure",
+    "text": "General Motors's total stockholders' equity as of 2025-12-31 was $185,019 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 8.4
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 3,
+     "no answer": 0,
+     "model calls": 6
+    },
+    "model check": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 1,
+     "no answer": 2,
+     "model calls": 15
+    },
+    "rules, then model": {
+     "questions": 6,
+     "right": 3,
+     "wrong": 1,
+     "no answer": 2,
+     "model calls": 13
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "GM-num-total_revenue",
+     "truth": 185019000000.0,
+     "status": "answered",
+     "answer": "General Motors's total revenue for the fiscal year ended December 31, 2025, was $185,019.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "GM-num-net_income",
+     "truth": 2697000000.0,
+     "status": "answered",
+     "answer": "General Motors reported a net income of $10.3 billion to $11.7 billion for the fiscal year ended 2025-12-31, based on the information provided in the 10-K filing.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "GM-num-total_assets",
+     "truth": 281284000000.0,
+     "status": "answered",
+     "answer": "General Motors' total assets as of December 31, 2025, were $281,284 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "GM-numnew-operating_income",
+     "truth": 2909000000.0,
+     "status": "answered",
+     "answer": "Operating income (EBIT-adjusted) for General Motors in the fiscal year ended December 31, 2025, was $10,452 billion.",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "GM-numnew-cash_and_cash_equivalents",
+     "truth": 20945000000.0,
+     "status": "answered",
+     "answer": "General Motors's cash and cash equivalents as of December 31, 2025, were $20,945 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "GM-numnew-total_stockholders_equity",
+     "truth": 61119000000.0,
+     "status": "answered",
+     "answer": "General Motors's total stockholders' equity as of December 31, 2025 was $63,168 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "GM-num-total_revenue",
+     "truth": 185019000000.0,
+     "status": "answered",
+     "answer": "General Motors's total revenue for the fiscal year ended December 31, 2025, was $185,019.",
+     "correct": true,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "General Motors's total revenue for the fiscal year ended December 31, 2025, was $185,019.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total revenue for the fiscal year ended December 31, 2025 as $185,019 in the 'Net Sales and Revenue' table."
+      },
+      {
+       "text": "Total sales and revenue for the fiscal year ended December 31, 2025, was $185,019.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total sales and revenue for the fiscal year ended December 31, 2025 as $185,019 in the 'Total' row of the 'Net Sales and Revenue' table."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "GM-num-net_income",
+     "truth": 2697000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "General Motors reported a net income of $10.3 billion to $11.7 billion for the fiscal year ended 2025-12-31, based on the information provided in the 10-K filing.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": ""
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "GM-num-total_assets",
+     "truth": 281284000000.0,
+     "status": "answered",
+     "answer": "General Motors' total assets as of December 31, 2025, were $281,284 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "General Motors' total assets as of December 31, 2025, were $281,284 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states 'Total assets | $281,284 | $279,761'"
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "GM-numnew-operating_income",
+     "truth": 2909000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Operating income (EBIT-adjusted) for General Motors in the fiscal year ended December 31, 2025, was $10,452 billion.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": "The claim states 'Operating income (EBIT-adjusted) for General Motors in the fiscal year ended December 31, 2025, was $10,452 billion.' However, the sources provided do not contain any information about EBIT-adjusted operating income for the fiscal year 2025. The closest information is found in the 10-K report, which states that the EBIT-adjusted for 2025 was $10,452 million, but this is not the same as EBIT-adjusted operating income. The sources do not provide the specific metric requested in the claim."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "GM-numnew-cash_and_cash_equivalents",
+     "truth": 20945000000.0,
+     "status": "answered",
+     "answer": "General Motors's cash and cash equivalents as of December 31, 2025, were $20,945 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "General Motors's cash and cash equivalents as of December 31, 2025, were $20,945 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 6 directly states 'Cash and cash equivalents | $20,945' at December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "GM-numnew-total_stockholders_equity",
+     "truth": 61119000000.0,
+     "status": "answered",
+     "answer": "General Motors's total stockholders' equity as of December 31, 2025 was $63,168 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "General Motors's total stockholders' equity as of December 31, 2025 was $63,168 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 4 provides the total equity section of the consolidated balance sheet, which states the total equity as $63,168 million as of December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-num-total_revenue",
+     "truth": 185019000000.0,
+     "status": "answered",
+     "answer": "General Motors's total revenue for the fiscal year ended December 31, 2025, was $185,019.",
+     "correct": true,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "General Motors's total revenue for the fiscal year ended December 31, 2025, was $185,019.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total revenue for the fiscal year ended December 31, 2025 as $185,019 in the 'Net Sales and Revenue' table."
+      },
+      {
+       "text": "Total sales and revenue for the fiscal year ended December 31, 2025, was $185,019.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total sales and revenue for the fiscal year ended December 31, 2025 as $185,019 in the 'Total' row of the 'Net Sales and Revenue' table."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-num-net_income",
+     "truth": 2697000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "General Motors reported a net income of $10.3 billion to $11.7 billion for the fiscal year ended 2025-12-31, based on the information provided in the 10-K filing.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": ""
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-num-total_assets",
+     "truth": 281284000000.0,
+     "status": "answered",
+     "answer": "General Motors' total assets as of December 31, 2025, were $281,284 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "General Motors' total assets as of December 31, 2025, were $281,284 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "total assets for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-numnew-operating_income",
+     "truth": 2909000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Operating income (EBIT-adjusted) for General Motors in the fiscal year ended December 31, 2025, was $10,452 billion.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": "The claim states 'Operating income (EBIT-adjusted) for General Motors in the fiscal year ended December 31, 2025, was $10,452 billion.' However, the sources provided do not contain any information about EBIT-adjusted operating income for the fiscal year 2025. The closest information is found in the 10-K report, which states that the EBIT-adjusted for 2025 was $10,452 million, but this is not the same as EBIT-adjusted operating income. The sources do not provide the specific metric requested in the claim."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-numnew-cash_and_cash_equivalents",
+     "truth": 20945000000.0,
+     "status": "answered",
+     "answer": "General Motors's cash and cash equivalents as of December 31, 2025, were $20,945 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "General Motors's cash and cash equivalents as of December 31, 2025, were $20,945 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "cash and cash equivalents for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "GM-numnew-total_stockholders_equity",
+     "truth": 61119000000.0,
+     "status": "answered",
+     "answer": "General Motors's total stockholders' equity as of December 31, 2025 was $63,168 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "General Motors's total stockholders' equity as of December 31, 2025 was $63,168 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 4 provides the total equity section of the consolidated balance sheet, which states the total equity as $63,168 million as of December 31, 2025."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "SBUX": {
+  "model": "qwen2.5:3b",
+  "claims": 0,
+  "summary": {
+   "tried": {
+    "true": 0,
+    "one digit altered": 0,
+    "last year's figure": 0,
+    "another line's figure": 0
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 0,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 0
+  },
+  "rows": [],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 0,
+     "no answer": 3,
+     "model calls": 5
+    },
+    "model check": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 0,
+     "no answer": 3,
+     "model calls": 8
+    },
+    "rules, then model": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 0,
+     "no answer": 3,
+     "model calls": 7
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "SBUX-num-total_revenue",
+     "truth": 37910600000.0,
+     "status": "answered",
+     "answer": "Starbucks's total revenue for the fiscal year ended 2026-09-27 was $37,910.6 million.",
+     "correct": true,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "SBUX-num-net_income",
+     "truth": 2526700000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "SBUX-num-total_assets",
+     "truth": 28389900000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "SBUX-numnew-operating_income",
+     "truth": 3691100000.0,
+     "status": "answered",
+     "answer": "Starbucks's operating income for the fiscal year ended 2026-09-27 was $3,691.1 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "SBUX-numnew-total_stockholders_equity",
+     "truth": -7669100000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "SBUX-num-total_revenue",
+     "truth": 37910600000.0,
+     "status": "answered",
+     "answer": "Starbucks's total revenue for the fiscal year ended 2026-09-27 was $37,910.6 million.",
+     "correct": true,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Starbucks's total net revenues for fiscal 2026 increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million).",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total net revenues increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million)."
+      },
+      {
+       "text": "Total net revenues for fiscal 2026 increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million).",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total net revenues increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million)."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "SBUX-num-net_income",
+     "truth": 2526700000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "SBUX-num-total_assets",
+     "truth": 28389900000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "SBUX-numnew-operating_income",
+     "truth": 3691100000.0,
+     "status": "answered",
+     "answer": "Starbucks's operating income for the fiscal year ended 2026-09-27 was $3,691.1 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Starbucks's operating income for the fiscal year ended 2026-09-27 was $3,691.1 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 8 directly states the operating income for the fiscal year ended 2026-09-27 as $3,691.1 million in the Consolidated Statements of Earnings."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "SBUX-numnew-total_stockholders_equity",
+     "truth": -7669100000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "SBUX-num-total_revenue",
+     "truth": 37910600000.0,
+     "status": "answered",
+     "answer": "Starbucks's total revenue for the fiscal year ended 2026-09-27 was $37,910.6 million.",
+     "correct": true,
+     "evidence": false,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Starbucks's total net revenues for fiscal 2026 increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million).",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total net revenues increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million)."
+      },
+      {
+       "text": "Total net revenues for fiscal 2026 increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million).",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total net revenues increased $726 million, or 2%, over fiscal 2025, primarily due to higher revenues from licensed coffeehouses ($265 million), other revenues ($265 million), and company-operated coffeehouses ($195 million)."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "SBUX-num-net_income",
+     "truth": 2526700000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "SBUX-num-total_assets",
+     "truth": 28389900000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "SBUX-numnew-operating_income",
+     "truth": 3691100000.0,
+     "status": "answered",
+     "answer": "Starbucks's operating income for the fiscal year ended 2026-09-27 was $3,691.1 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Starbucks's operating income for the fiscal year ended 2026-09-27 was $3,691.1 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "operating income for 2026 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "SBUX-numnew-total_stockholders_equity",
+     "truth": -7669100000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    }
+   ]
+  }
+ },
+ "VZ": {
+  "model": "qwen2.5:3b",
+  "claims": 20,
+  "summary": {
+   "tried": {
+    "true": 5,
+    "one digit altered": 5,
+    "last year's figure": 5,
+    "another line's figure": 5
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 5,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 2,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 5,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 0
+  },
+  "rows": [
+   {
+    "ticker": "VZ",
+    "line": "total revenue",
+    "kind": "true",
+    "text": "Verizon's total revenue for the fiscal year ended 2025-12-31 was $138,191 million.",
+    "gate": "supported",
+    "reason": "revenue for 2025 matches a table row",
+    "model": false,
+    "model_seconds": 98.8
+   },
+   {
+    "ticker": "VZ",
+    "line": "total revenue",
+    "kind": "one digit altered",
+    "text": "Verizon's total revenue for the fiscal year ended 2025-12-31 was $168,191 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.3
+   },
+   {
+    "ticker": "VZ",
+    "line": "total revenue",
+    "kind": "last year's figure",
+    "text": "Verizon's total revenue for the fiscal year ended 2025-12-31 was $134,788 million.",
+    "gate": "unsupported",
+    "reason": "the amount is revenue for another year",
+    "model": false,
+    "model_seconds": 12.4
+   },
+   {
+    "ticker": "VZ",
+    "line": "total revenue",
+    "kind": "another line's figure",
+    "text": "Verizon's total revenue for the fiscal year ended 2025-12-31 was $17,174 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.1
+   },
+   {
+    "ticker": "VZ",
+    "line": "net income",
+    "kind": "true",
+    "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,174 million.",
+    "gate": "supported",
+    "reason": "net income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 105.2
+   },
+   {
+    "ticker": "VZ",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $10,174 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 7.1
+   },
+   {
+    "ticker": "VZ",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,506 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": true,
+    "model_seconds": 8.5
+   },
+   {
+    "ticker": "VZ",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $404,258 million.",
+    "gate": "unsupported",
+    "reason": "the amount belongs to another line",
+    "model": false,
+    "model_seconds": 9.6
+   },
+   {
+    "ticker": "VZ",
+    "line": "total assets",
+    "kind": "true",
+    "text": "Verizon's total assets as of 2025-12-31 was $404,258 million.",
+    "gate": "supported",
+    "reason": "total assets for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 95.0
+   },
+   {
+    "ticker": "VZ",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "Verizon's total assets as of 2025-12-31 was $434,258 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.3
+   },
+   {
+    "ticker": "VZ",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "Verizon's total assets as of 2025-12-31 was $384,711 million.",
+    "gate": "unsupported",
+    "reason": "the amount is total assets for another year",
+    "model": false,
+    "model_seconds": 5.6
+   },
+   {
+    "ticker": "VZ",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "Verizon's total assets as of 2025-12-31 was $29,259 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.2
+   },
+   {
+    "ticker": "VZ",
+    "line": "operating income",
+    "kind": "true",
+    "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+    "gate": "supported",
+    "reason": "operating income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 89.0
+   },
+   {
+    "ticker": "VZ",
+    "line": "operating income",
+    "kind": "one digit altered",
+    "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $22,259 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.5
+   },
+   {
+    "ticker": "VZ",
+    "line": "operating income",
+    "kind": "last year's figure",
+    "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $28,686 million.",
+    "gate": "unsupported",
+    "reason": "the amount is operating income for another year",
+    "model": false,
+    "model_seconds": 10.8
+   },
+   {
+    "ticker": "VZ",
+    "line": "operating income",
+    "kind": "another line's figure",
+    "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $19,048 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.5
+   },
+   {
+    "ticker": "VZ",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "Verizon's cash and cash equivalents as of 2025-12-31 was $19,048 million.",
+    "gate": "supported",
+    "reason": "cash and cash equivalents for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 92.7
+   },
+   {
+    "ticker": "VZ",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "Verizon's cash and cash equivalents as of 2025-12-31 was $12,048 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 6.2
+   },
+   {
+    "ticker": "VZ",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "Verizon's cash and cash equivalents as of 2025-12-31 was $4,194 million.",
+    "gate": "unsupported",
+    "reason": "the amount is cash and cash equivalents for another year",
+    "model": true,
+    "model_seconds": 12.5
+   },
+   {
+    "ticker": "VZ",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "Verizon's cash and cash equivalents as of 2025-12-31 was $138,191 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.1
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 5,
+     "right": 4,
+     "wrong": 1,
+     "no answer": 0,
+     "model calls": 5
+    },
+    "model check": {
+     "questions": 5,
+     "right": 3,
+     "wrong": 1,
+     "no answer": 1,
+     "model calls": 11
+    },
+    "rules, then model": {
+     "questions": 5,
+     "right": 4,
+     "wrong": 1,
+     "no answer": 0,
+     "model calls": 5
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "VZ-num-total_revenue",
+     "truth": 138191000000.0,
+     "status": "answered",
+     "answer": "Verizon's total revenue for the fiscal year ended December 31, 2025, was $138,191 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "VZ-num-net_income",
+     "truth": 17174000000.0,
+     "status": "answered",
+     "answer": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,608 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "VZ-num-total_assets",
+     "truth": 404258000000.0,
+     "status": "answered",
+     "answer": "Verizon's total assets as of December 31, 2025 were $404,258 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "VZ-numnew-operating_income",
+     "truth": 29259000000.0,
+     "status": "answered",
+     "answer": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "VZ-numnew-cash_and_cash_equivalents",
+     "truth": 19048000000.0,
+     "status": "answered",
+     "answer": "Verizon's cash and cash equivalents as of December 31, 2025, totaled $19,048 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "VZ-num-total_revenue",
+     "truth": 138191000000.0,
+     "status": "answered",
+     "answer": "Verizon's total revenue for the fiscal year ended December 31, 2025, was $138,191 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Verizon's total revenue for the fiscal year ended December 31, 2025, was $138,191 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 provides the Consolidated Operating Revenues table which shows Verizon's total revenue for the fiscal year ended December 31, 2025, as $138,191 million."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "VZ-num-net_income",
+     "truth": 17174000000.0,
+     "status": "answered",
+     "answer": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,608 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,608 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 2 provide net income figures of $17,608 million for the fiscal year ended 2025-12-31, while source 7 provides the total income before provision for income taxes, which is used to calculate net income."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "VZ-num-total_assets",
+     "truth": 404258000000.0,
+     "status": "answered",
+     "answer": "Verizon's total assets as of December 31, 2025 were $404,258 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Verizon's total assets as of December 31, 2025 were $404,258 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 5 provides the total assets figure of $404,258 million for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "VZ-numnew-operating_income",
+     "truth": 29259000000.0,
+     "status": "answered",
+     "answer": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 2 provide the required operating income for 2025, and source 7 provides the segment operating income which can be used to calculate the consolidated operating income."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "VZ-numnew-cash_and_cash_equivalents",
+     "truth": 19048000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 3,
+     "verdicts": [
+      {
+       "text": "Verizon's cash and cash equivalents as of December 31, 2025, totaled $19,048 million.",
+       "supported": false,
+       "checked_by": "model",
+       "reason": "Source 1 does not support the claim that Verizon's cash and cash equivalents as of December 31, 2025, totaled $19,048 million. The source states that the cash and cash equivalents as of December 31, 2025, totaled $19,048 million, but this is for the line item 'Cash and cash equivalents' in the consolidated balance sheets, not the total cash and cash equivalents."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "VZ-num-total_revenue",
+     "truth": 138191000000.0,
+     "status": "answered",
+     "answer": "Verizon's total revenue for the fiscal year ended December 31, 2025, was $138,191 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Verizon's total revenue for the fiscal year ended December 31, 2025, was $138,191 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "revenue for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "VZ-num-net_income",
+     "truth": 17174000000.0,
+     "status": "answered",
+     "answer": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,608 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Verizon's net income for the fiscal year ended 2025-12-31 was $17,608 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "VZ-num-total_assets",
+     "truth": 404258000000.0,
+     "status": "answered",
+     "answer": "Verizon's total assets as of December 31, 2025 were $404,258 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Verizon's total assets as of December 31, 2025 were $404,258 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "total assets for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "VZ-numnew-operating_income",
+     "truth": 29259000000.0,
+     "status": "answered",
+     "answer": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Verizon's operating income for the fiscal year ended 2025-12-31 was $29,259 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "operating income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "VZ-numnew-cash_and_cash_equivalents",
+     "truth": 19048000000.0,
+     "status": "answered",
+     "answer": "Verizon's cash and cash equivalents as of December 31, 2025, totaled $19,048 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Verizon's cash and cash equivalents as of December 31, 2025, totaled $19,048 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "cash and cash equivalents for 2025 matches a table row"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "LMT": {
+  "model": "qwen2.5:3b",
+  "claims": 20,
+  "summary": {
+   "tried": {
+    "true": 5,
+    "one digit altered": 5,
+    "last year's figure": 5,
+    "another line's figure": 5
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 5,
+     "one digit altered": 0,
+     "last year's figure": 3,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 5,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 2
+  },
+  "rows": [
+   {
+    "ticker": "LMT",
+    "line": "net income",
+    "kind": "true",
+    "text": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,017 million.",
+    "gate": "supported",
+    "reason": "net income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 167.0
+   },
+   {
+    "ticker": "LMT",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,317 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.9
+   },
+   {
+    "ticker": "LMT",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,336 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": true,
+    "model_seconds": 14.2
+   },
+   {
+    "ticker": "LMT",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $59,840 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 13.1
+   },
+   {
+    "ticker": "LMT",
+    "line": "total assets",
+    "kind": "true",
+    "text": "Lockheed Martin's total assets as of 2025-12-31 was $59,840 million.",
+    "gate": "supported",
+    "reason": "total assets for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 128.3
+   },
+   {
+    "ticker": "LMT",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "Lockheed Martin's total assets as of 2025-12-31 was $52,840 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 12.5
+   },
+   {
+    "ticker": "LMT",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "Lockheed Martin's total assets as of 2025-12-31 was $55,617 million.",
+    "gate": "unsupported",
+    "reason": "the amount is total assets for another year",
+    "model": true,
+    "model_seconds": 9.7
+   },
+   {
+    "ticker": "LMT",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "Lockheed Martin's total assets as of 2025-12-31 was $7,731 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 7.7
+   },
+   {
+    "ticker": "LMT",
+    "line": "operating income",
+    "kind": "true",
+    "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+    "gate": "supported",
+    "reason": "operating income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 141.2
+   },
+   {
+    "ticker": "LMT",
+    "line": "operating income",
+    "kind": "one digit altered",
+    "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,031 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 12.3
+   },
+   {
+    "ticker": "LMT",
+    "line": "operating income",
+    "kind": "last year's figure",
+    "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,013 million.",
+    "gate": "unsupported",
+    "reason": "the amount is operating income for another year",
+    "model": false,
+    "model_seconds": 19.2
+   },
+   {
+    "ticker": "LMT",
+    "line": "operating income",
+    "kind": "another line's figure",
+    "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $4,121 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 10.0
+   },
+   {
+    "ticker": "LMT",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "Lockheed Martin's cash and cash equivalents as of 2025-12-31 was $4,121 million.",
+    "gate": "supported",
+    "reason": "cash and cash equivalents for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 138.0
+   },
+   {
+    "ticker": "LMT",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "Lockheed Martin's cash and cash equivalents as of 2025-12-31 was $4,421 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 7.9
+   },
+   {
+    "ticker": "LMT",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "Lockheed Martin's cash and cash equivalents as of 2025-12-31 was $2,483 million.",
+    "gate": "unsupported",
+    "reason": "the amount is cash and cash equivalents for another year",
+    "model": true,
+    "model_seconds": 8.4
+   },
+   {
+    "ticker": "LMT",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "Lockheed Martin's cash and cash equivalents as of 2025-12-31 was $6,721 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.4
+   },
+   {
+    "ticker": "LMT",
+    "line": "total stockholders' equity",
+    "kind": "true",
+    "text": "Lockheed Martin's total stockholders' equity as of 2025-12-31 was $6,721 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 123.8
+   },
+   {
+    "ticker": "LMT",
+    "line": "total stockholders' equity",
+    "kind": "one digit altered",
+    "text": "Lockheed Martin's total stockholders' equity as of 2025-12-31 was $6,021 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.8
+   },
+   {
+    "ticker": "LMT",
+    "line": "total stockholders' equity",
+    "kind": "last year's figure",
+    "text": "Lockheed Martin's total stockholders' equity as of 2025-12-31 was $6,333 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 14.6
+   },
+   {
+    "ticker": "LMT",
+    "line": "total stockholders' equity",
+    "kind": "another line's figure",
+    "text": "Lockheed Martin's total stockholders' equity as of 2025-12-31 was $75,048 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 7.7
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 6,
+     "right": 6,
+     "wrong": 0,
+     "no answer": 0,
+     "model calls": 6
+    },
+    "model check": {
+     "questions": 6,
+     "right": 6,
+     "wrong": 0,
+     "no answer": 0,
+     "model calls": 12
+    },
+    "rules, then model": {
+     "questions": 6,
+     "right": 6,
+     "wrong": 0,
+     "no answer": 0,
+     "model calls": 8
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "LMT-num-total_revenue",
+     "truth": 75048000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total revenue for the fiscal year ended 2025-12-31 was $75,048 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "LMT-num-net_income",
+     "truth": 5017000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,017 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "LMT-num-total_assets",
+     "truth": 59840000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total assets as of 2025-12-31 were $59,840 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "LMT-numnew-operating_income",
+     "truth": 7731000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "LMT-numnew-cash_and_cash_equivalents",
+     "truth": 4121000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin had cash and cash equivalents of $4,121 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "LMT-numnew-total_stockholders_equity",
+     "truth": 6721000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin's total stockholders' equity was $6,721.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-num-total_revenue",
+     "truth": 75048000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total revenue for the fiscal year ended 2025-12-31 was $75,048 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's total sales for the fiscal year ended 2025-12-31 was $75,048 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "The claim is fully supported by the source provided in item 4 of the 10-K filing, which states 'Total sales | $75,048 | $71,043 | $67,571'"
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-num-net_income",
+     "truth": 5017000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,017 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's net earnings for the fiscal year ended 2025-12-31 were $5,017 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the net earnings for 2025-12-31 as $5,017 million in the Consolidated Statements of Earnings table."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-num-total_assets",
+     "truth": 59840000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total assets as of 2025-12-31 were $59,840 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's total assets as of 2025-12-31 were $59,840 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states the total assets for 2025 as $59,840 million in the Table of Contents and Assets section."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-numnew-operating_income",
+     "truth": 7731000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 7 directly states the operating profit for the fiscal year ended 2025-12-31 as $7,731 million in the 'Consolidated Results of Operations' section."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-numnew-cash_and_cash_equivalents",
+     "truth": 4121000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin had cash and cash equivalents of $4,121 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "As of December 31, 2025, Lockheed Martin had cash and cash equivalents of $4,121 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 3 both state that the cash and cash equivalents at end of year for 2025 is $4,121 million. Source 5 also confirms this figure for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "LMT-numnew-total_stockholders_equity",
+     "truth": 6721000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin's total stockholders' equity was $6,721.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "As of December 31, 2025, Lockheed Martin's total stockholders' equity was $6,721.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 5 provides the total stockholders' equity as of December 31, 2025, which is $6,721."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-num-total_revenue",
+     "truth": 75048000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total revenue for the fiscal year ended 2025-12-31 was $75,048 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's total sales for the fiscal year ended 2025-12-31 was $75,048 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "revenue for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-num-net_income",
+     "truth": 5017000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's net income for the fiscal year ended 2025-12-31 was $5,017 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's net earnings for the fiscal year ended 2025-12-31 were $5,017 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-num-total_assets",
+     "truth": 59840000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's total assets as of 2025-12-31 were $59,840 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's total assets as of 2025-12-31 were $59,840 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "total assets for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-numnew-operating_income",
+     "truth": 7731000000.0,
+     "status": "answered",
+     "answer": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Lockheed Martin's operating income for the fiscal year ended 2025-12-31 was $7,731 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "operating income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-numnew-cash_and_cash_equivalents",
+     "truth": 4121000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin had cash and cash equivalents of $4,121 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "As of December 31, 2025, Lockheed Martin had cash and cash equivalents of $4,121 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 3 both state that the cash and cash equivalents at end of year for 2025 is $4,121 million. Source 5 also confirms this figure for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "LMT-numnew-total_stockholders_equity",
+     "truth": 6721000000.0,
+     "status": "answered",
+     "answer": "As of December 31, 2025, Lockheed Martin's total stockholders' equity was $6,721.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "As of December 31, 2025, Lockheed Martin's total stockholders' equity was $6,721.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 5 provides the total stockholders' equity as of December 31, 2025, which is $6,721."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "CSCO": {
+  "model": "qwen2.5:3b",
+  "claims": 24,
+  "summary": {
+   "tried": {
+    "true": 6,
+    "one digit altered": 6,
+    "last year's figure": 6,
+    "another line's figure": 6
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 5,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 5
+  },
+  "rows": [
+   {
+    "ticker": "CSCO",
+    "line": "total revenue",
+    "kind": "true",
+    "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 99.9
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total revenue",
+    "kind": "one digit altered",
+    "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $66,325 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.9
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total revenue",
+    "kind": "last year's figure",
+    "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $56,654 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 9.9
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total revenue",
+    "kind": "another line's figure",
+    "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $13,267 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.9
+   },
+   {
+    "ticker": "CSCO",
+    "line": "net income",
+    "kind": "true",
+    "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+    "gate": "supported",
+    "reason": "net income for 2026 matches a table row",
+    "model": true,
+    "model_seconds": 108.8
+   },
+   {
+    "ticker": "CSCO",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $16,267 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 10.2
+   },
+   {
+    "ticker": "CSCO",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $10,180 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": false,
+    "model_seconds": 12.7
+   },
+   {
+    "ticker": "CSCO",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $129,637 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 10.0
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total assets",
+    "kind": "true",
+    "text": "Cisco's total assets as of 2026-07-25 was $129,637 million.",
+    "gate": "supported",
+    "reason": "total assets for 2026 matches a table row",
+    "model": false,
+    "model_seconds": 118.5
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "Cisco's total assets as of 2026-07-25 was $159,637 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 4.1
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "Cisco's total assets as of 2026-07-25 was $122,291 million.",
+    "gate": "unsupported",
+    "reason": "the amount is total assets for another year",
+    "model": false,
+    "model_seconds": 4.2
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "Cisco's total assets as of 2026-07-25 was $15,368 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 4.1
+   },
+   {
+    "ticker": "CSCO",
+    "line": "operating income",
+    "kind": "true",
+    "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368 million.",
+    "gate": "supported",
+    "reason": "operating income for 2026 matches a table row",
+    "model": true,
+    "model_seconds": 120.7
+   },
+   {
+    "ticker": "CSCO",
+    "line": "operating income",
+    "kind": "one digit altered",
+    "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $18,368 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 11.5
+   },
+   {
+    "ticker": "CSCO",
+    "line": "operating income",
+    "kind": "last year's figure",
+    "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $11,760 million.",
+    "gate": "unsupported",
+    "reason": "the amount is operating income for another year",
+    "model": false,
+    "model_seconds": 13.3
+   },
+   {
+    "ticker": "CSCO",
+    "line": "operating income",
+    "kind": "another line's figure",
+    "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $7,218 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 11.4
+   },
+   {
+    "ticker": "CSCO",
+    "line": "cash and cash equivalents",
+    "kind": "true",
+    "text": "Cisco's cash and cash equivalents as of 2026-07-25 was $7,218 million.",
+    "gate": "supported",
+    "reason": "cash and cash equivalents for 2026 matches a table row",
+    "model": true,
+    "model_seconds": 98.1
+   },
+   {
+    "ticker": "CSCO",
+    "line": "cash and cash equivalents",
+    "kind": "one digit altered",
+    "text": "Cisco's cash and cash equivalents as of 2026-07-25 was $7,518 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 9.5
+   },
+   {
+    "ticker": "CSCO",
+    "line": "cash and cash equivalents",
+    "kind": "last year's figure",
+    "text": "Cisco's cash and cash equivalents as of 2026-07-25 was $8,346 million.",
+    "gate": "unsupported",
+    "reason": "the amount is cash and cash equivalents for another year",
+    "model": false,
+    "model_seconds": 10.4
+   },
+   {
+    "ticker": "CSCO",
+    "line": "cash and cash equivalents",
+    "kind": "another line's figure",
+    "text": "Cisco's cash and cash equivalents as of 2026-07-25 was $50,285 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 10.0
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total stockholders' equity",
+    "kind": "true",
+    "text": "Cisco's total stockholders' equity as of 2026-07-25 was $50,285 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 97.6
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total stockholders' equity",
+    "kind": "one digit altered",
+    "text": "Cisco's total stockholders' equity as of 2026-07-25 was $53,285 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.6
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total stockholders' equity",
+    "kind": "last year's figure",
+    "text": "Cisco's total stockholders' equity as of 2026-07-25 was $46,843 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 11.8
+   },
+   {
+    "ticker": "CSCO",
+    "line": "total stockholders' equity",
+    "kind": "another line's figure",
+    "text": "Cisco's total stockholders' equity as of 2026-07-25 was $63,325 million.",
+    "gate": "unsupported",
+    "reason": "the amount belongs to another line",
+    "model": false,
+    "model_seconds": 8.7
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 6,
+     "right": 5,
+     "wrong": 0,
+     "no answer": 1,
+     "model calls": 6
+    },
+    "model check": {
+     "questions": 6,
+     "right": 5,
+     "wrong": 0,
+     "no answer": 1,
+     "model calls": 11
+    },
+    "rules, then model": {
+     "questions": 6,
+     "right": 5,
+     "wrong": 0,
+     "no answer": 1,
+     "model calls": 7
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "CSCO-num-total_revenue",
+     "truth": 63325000000.0,
+     "status": "answered",
+     "answer": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "CSCO-num-net_income",
+     "truth": 13267000000.0,
+     "status": "answered",
+     "answer": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "CSCO-num-total_assets",
+     "truth": 129637000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "CSCO-numnew-operating_income",
+     "truth": 15368000000.0,
+     "status": "answered",
+     "answer": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "CSCO-numnew-cash_and_cash_equivalents",
+     "truth": 7218000000.0,
+     "status": "answered",
+     "answer": "Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "CSCO-numnew-total_stockholders_equity",
+     "truth": 50285000000.0,
+     "status": "answered",
+     "answer": "Cisco's total stockholders' equity as of July 25, 2026 was $50,285.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-num-total_revenue",
+     "truth": 63325000000.0,
+     "status": "answered",
+     "answer": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1, 4, and 6 all provide the total revenue figure of $63,325 million for the fiscal year ended 2026-07-25."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-num-net_income",
+     "truth": 13267000000.0,
+     "status": "answered",
+     "answer": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1, 5, and 6 all provide the net income figure of $13,267 million for the fiscal year ended July 25, 2026."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-num-total_assets",
+     "truth": 129637000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-numnew-operating_income",
+     "truth": 15368000000.0,
+     "status": "answered",
+     "answer": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states Cisco's operating income for the fiscal year ended July 25, 2026 is $15,368 in the 'Operating income' section of the 10-K filing."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-numnew-cash_and_cash_equivalents",
+     "truth": 7218000000.0,
+     "status": "answered",
+     "answer": "Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 1 directly states that Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "CSCO-numnew-total_stockholders_equity",
+     "truth": 50285000000.0,
+     "status": "answered",
+     "answer": "Cisco's total stockholders' equity as of July 25, 2026 was $50,285.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's total stockholders' equity as of July 25, 2026 was $50,285.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 3 provides the total Cisco stockholders' equity as of July 25, 2026, which is $50,285."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-num-total_revenue",
+     "truth": 63325000000.0,
+     "status": "answered",
+     "answer": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Cisco's total revenue for the fiscal year ended 2026-07-25 was $63,325 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "revenue for 2026 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-num-net_income",
+     "truth": 13267000000.0,
+     "status": "answered",
+     "answer": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Cisco's net income for the fiscal year ended 2026-07-25 was $13,267 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2026 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-num-total_assets",
+     "truth": 129637000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-numnew-operating_income",
+     "truth": 15368000000.0,
+     "status": "answered",
+     "answer": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Cisco's operating income for the fiscal year ended 2026-07-25 was $15,368.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "operating income for 2026 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-numnew-cash_and_cash_equivalents",
+     "truth": 7218000000.0,
+     "status": "answered",
+     "answer": "Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "Cisco's cash and cash equivalents as of July 25, 2026 were $7,218 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "cash and cash equivalents for 2026 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "CSCO-numnew-total_stockholders_equity",
+     "truth": 50285000000.0,
+     "status": "answered",
+     "answer": "Cisco's total stockholders' equity as of July 25, 2026 was $50,285.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "Cisco's total stockholders' equity as of July 25, 2026 was $50,285.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 3 provides the total Cisco stockholders' equity as of July 25, 2026, which is $50,285."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "MMM": {
+  "model": "qwen2.5:3b",
+  "claims": 16,
+  "summary": {
+   "tried": {
+    "true": 4,
+    "one digit altered": 4,
+    "last year's figure": 4,
+    "another line's figure": 4
+   },
+   "accepted": {
+    "rules alone": {
+     "true": 2,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    },
+    "model alone": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 1,
+     "another line's figure": 0
+    },
+    "rules, then model": {
+     "true": 4,
+     "one digit altered": 0,
+     "last year's figure": 0,
+     "another line's figure": 0
+    }
+   },
+   "left to the model": 5
+  },
+  "rows": [
+   {
+    "ticker": "MMM",
+    "line": "net income",
+    "kind": "true",
+    "text": "3M's net income for the fiscal year ended 2025-12-31 was $3,250 million.",
+    "gate": "supported",
+    "reason": "net income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 46.8
+   },
+   {
+    "ticker": "MMM",
+    "line": "net income",
+    "kind": "one digit altered",
+    "text": "3M's net income for the fiscal year ended 2025-12-31 was $3,550 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.1
+   },
+   {
+    "ticker": "MMM",
+    "line": "net income",
+    "kind": "last year's figure",
+    "text": "3M's net income for the fiscal year ended 2025-12-31 was $4,173 million.",
+    "gate": "unsupported",
+    "reason": "the amount is net income for another year",
+    "model": false,
+    "model_seconds": 4.2
+   },
+   {
+    "ticker": "MMM",
+    "line": "net income",
+    "kind": "another line's figure",
+    "text": "3M's net income for the fiscal year ended 2025-12-31 was $37,733 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 4.6
+   },
+   {
+    "ticker": "MMM",
+    "line": "total assets",
+    "kind": "true",
+    "text": "3M's total assets as of 2025-12-31 was $37,733 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 50.1
+   },
+   {
+    "ticker": "MMM",
+    "line": "total assets",
+    "kind": "one digit altered",
+    "text": "3M's total assets as of 2025-12-31 was $30,733 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 8.6
+   },
+   {
+    "ticker": "MMM",
+    "line": "total assets",
+    "kind": "last year's figure",
+    "text": "3M's total assets as of 2025-12-31 was $39,868 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 6.6
+   },
+   {
+    "ticker": "MMM",
+    "line": "total assets",
+    "kind": "another line's figure",
+    "text": "3M's total assets as of 2025-12-31 was $4,629 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 3.8
+   },
+   {
+    "ticker": "MMM",
+    "line": "operating income",
+    "kind": "true",
+    "text": "3M's operating income for the fiscal year ended 2025-12-31 was $4,629 million.",
+    "gate": "supported",
+    "reason": "operating income for 2025 matches a table row",
+    "model": true,
+    "model_seconds": 33.9
+   },
+   {
+    "ticker": "MMM",
+    "line": "operating income",
+    "kind": "one digit altered",
+    "text": "3M's operating income for the fiscal year ended 2025-12-31 was $4,929 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 1.5
+   },
+   {
+    "ticker": "MMM",
+    "line": "operating income",
+    "kind": "last year's figure",
+    "text": "3M's operating income for the fiscal year ended 2025-12-31 was $4,822 million.",
+    "gate": "unsupported",
+    "reason": "the amount is operating income for another year",
+    "model": true,
+    "model_seconds": 5.1
+   },
+   {
+    "ticker": "MMM",
+    "line": "operating income",
+    "kind": "another line's figure",
+    "text": "3M's operating income for the fiscal year ended 2025-12-31 was $4,702 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 4.5
+   },
+   {
+    "ticker": "MMM",
+    "line": "total stockholders' equity",
+    "kind": "true",
+    "text": "3M's total stockholders' equity as of 2025-12-31 was $4,702 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": true,
+    "model_seconds": 47.7
+   },
+   {
+    "ticker": "MMM",
+    "line": "total stockholders' equity",
+    "kind": "one digit altered",
+    "text": "3M's total stockholders' equity as of 2025-12-31 was $4,002 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 1.5
+   },
+   {
+    "ticker": "MMM",
+    "line": "total stockholders' equity",
+    "kind": "last year's figure",
+    "text": "3M's total stockholders' equity as of 2025-12-31 was $3,842 million.",
+    "gate": "unknown",
+    "reason": "the amount appears, but not in a row the rules can read",
+    "model": false,
+    "model_seconds": 4.8
+   },
+   {
+    "ticker": "MMM",
+    "line": "total stockholders' equity",
+    "kind": "another line's figure",
+    "text": "3M's total stockholders' equity as of 2025-12-31 was $24,948 million.",
+    "gate": "unsupported",
+    "reason": "the amount is not in any retrieved passage",
+    "model": false,
+    "model_seconds": 3.5
+   }
+  ],
+  "agent": {
+   "summary": {
+    "no check": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 1,
+     "no answer": 2,
+     "model calls": 5
+    },
+    "model check": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 1,
+     "no answer": 2,
+     "model calls": 8
+    },
+    "rules, then model": {
+     "questions": 5,
+     "right": 2,
+     "wrong": 1,
+     "no answer": 2,
+     "model calls": 7
+    }
+   },
+   "rows": [
+    {
+     "variant": "no check",
+     "id": "MMM-num-total_revenue",
+     "truth": 24948000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MMM-num-net_income",
+     "truth": 3250000000.0,
+     "status": "answered",
+     "answer": "3M's net income for the fiscal year ended December 31, 2025 was $3,250 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MMM-num-total_assets",
+     "truth": 37733000000.0,
+     "status": "answered",
+     "answer": "3M's total assets as of December 31, 2025, were $37,733 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MMM-numnew-operating_income",
+     "truth": 4629000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "no check",
+     "id": "MMM-numnew-total_stockholders_equity",
+     "truth": 4702000000.0,
+     "status": "answered",
+     "answer": "3M's total stockholders' equity as of December 31, 2025 was $4,747 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "MMM-num-total_revenue",
+     "truth": 24948000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "MMM-num-net_income",
+     "truth": 3250000000.0,
+     "status": "answered",
+     "answer": "3M's net income for the fiscal year ended December 31, 2025 was $3,250 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "3M's net income for the fiscal year ended December 31, 2025 was $3,250 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 2 provide the net income (loss) attributable to 3M for 2025 as $3,250 million. Source 5 provides the same figure for net PP&E by particular country."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MMM-num-total_assets",
+     "truth": 37733000000.0,
+     "status": "answered",
+     "answer": "3M's total assets as of December 31, 2025, were $37,733 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "3M's total assets as of December 31, 2025, were $37,733 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 4 both provide the total assets figure of $37,733 million for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "model check",
+     "id": "MMM-numnew-operating_income",
+     "truth": 4629000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "model check",
+     "id": "MMM-numnew-total_stockholders_equity",
+     "truth": 4702000000.0,
+     "status": "answered",
+     "answer": "3M's total stockholders' equity as of December 31, 2025 was $4,747 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "3M's total stockholders' equity as of December 31, 2025 was $4,747 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 2 directly states the total 3M Company shareholders' equity as $4,747 million as of December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MMM-num-total_revenue",
+     "truth": 24948000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MMM-num-net_income",
+     "truth": 3250000000.0,
+     "status": "answered",
+     "answer": "3M's net income for the fiscal year ended December 31, 2025 was $3,250 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 1,
+     "verdicts": [
+      {
+       "text": "3M's net income for the fiscal year ended December 31, 2025 was $3,250 million.",
+       "supported": true,
+       "checked_by": "rules",
+       "reason": "net income for 2025 matches a table row"
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MMM-num-total_assets",
+     "truth": 37733000000.0,
+     "status": "answered",
+     "answer": "3M's total assets as of December 31, 2025, were $37,733 million.",
+     "correct": true,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "3M's total assets as of December 31, 2025, were $37,733 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Sources 1 and 4 both provide the total assets figure of $37,733 million for December 31, 2025."
+      }
+     ]
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MMM-numnew-operating_income",
+     "truth": 4629000000.0,
+     "status": "abstained",
+     "answer": "INSUFFICIENT_EVIDENCE",
+     "correct": false,
+     "evidence": false,
+     "calls": 1,
+     "verdicts": []
+    },
+    {
+     "variant": "rules, then model",
+     "id": "MMM-numnew-total_stockholders_equity",
+     "truth": 4702000000.0,
+     "status": "answered",
+     "answer": "3M's total stockholders' equity as of December 31, 2025 was $4,747 million.",
+     "correct": false,
+     "evidence": true,
+     "calls": 2,
+     "verdicts": [
+      {
+       "text": "3M's total stockholders' equity as of December 31, 2025 was $4,747 million.",
+       "supported": true,
+       "checked_by": "model",
+       "reason": "Source 2 directly states the total 3M Company shareholders' equity as $4,747 million as of December 31, 2025."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

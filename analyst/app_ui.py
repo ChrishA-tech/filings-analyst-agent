@@ -46,7 +46,7 @@ def _facts_by(meta):
 
 
 st.title("📊 Filings Analyst Agent")
-st.caption("Cited, verified answers over SEC 10-K filings — with a deterministic XBRL finance tool for numbers.")
+st.caption("Cited, verified answers over SEC 10-K filings - with a deterministic XBRL finance tool for numbers.")
 
 with st.sidebar:
     backend = st.selectbox(
@@ -149,5 +149,5 @@ with fin_tab:
         st.line_chart(pts)
     else:
         st.caption(
-            "Only one fiscal year of XBRL available for this metric — set ANALYST_YEARS and re-download for trends."
+            "Only one fiscal year of XBRL available for this metric - set ANALYST_YEARS and re-download for trends."
         )

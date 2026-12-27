@@ -11,10 +11,47 @@ flowchart LR
     G -- ok --> R[Hybrid retrieval<br/>BM25 + Chroma vectors<br/>reciprocal rank fusion]
     R --> A[Researcher agent<br/>answer + per-claim citations]
     A -- no evidence --> AB[Abstain]
-    A --> V[Verifier agent<br/>judges each claim vs cited text]
+    A --> N{Rules<br/>line, year and amount<br/>in the table?}
+    N -- yes --> F
+    N -- wrong figure, 1st pass --> A
+    N -- cannot tell --> V[Verifier agent<br/>judges each claim vs all passages]
     V -- unsupported claims, 1st pass --> A
     V --> F[Finalize<br/>keep supported claims only]
 ```
+
+## What's new in v4: figures are checked by rules before a model
+
+The verifier was a language model, and language models misread tables. The most common mistake is accepting **last year's figure as this year's**, because both sit in the same row. Version 4 rebuilds the retrieved table and checks the line, the year and the amount in code (`analyst/numeric_gate.py`). The model is asked only when the rules cannot tell.
+
+I froze the rules, then tested them on the latest 10-Ks of eight companies the project had never used: Boeing, Starbucks, 3M, Lockheed Martin, Cisco, Verizon, Merck and General Motors. Each true figure was paired with three wrong ones, and every checker saw the same passages.
+
+| Figures accepted | Model check (v3) | Rules, then model (v4) |
+|---|---|---|
+| True figure (should accept) | 27 of 31 | **30 of 31** |
+| Last year's figure (should reject) | 10 of 31 | **1 of 31** |
+| Another line's figure (should reject) | 0 of 31 | 0 of 31 |
+| One digit altered (should reject) | 0 of 31 | 0 of 31 |
+
+The rules settled 101 of the 124 claims without a model call, and none of those 101 verdicts was wrong.
+
+End to end on 44 questions the gain is smaller, because the draft answer is usually right already:
+
+| 44 questions, qwen2.5:3b | No check | Model check | Rules, then model |
+|---|---|---|---|
+| Right | 28 | 27 | 28 |
+| Wrong | 10 | 6 | 6 |
+| No answer | 6 | 11 | 10 |
+| Model calls | 44 | 92 | 66 |
+
+So v4 keeps the same protection against wrong answers with 28% fewer model calls. Several of the remaining "wrong" answers quote a neighbouring definition, such as net income including minority interests, where the score expects the figure for shareholders only.
+
+```bash
+ANALYST_COMPANIES="BA:Boeing:12927" python -m analyst.sec
+python -c "from analyst.pipeline import build_corpus; build_corpus()"
+python validation/claim_gate.py --model qwen2.5:3b --agent --out runs/report.json
+```
+
+The [New filings workflow](.github/workflows/new-filings.yml) runs this for all eight companies. [Every claim and answer](results/new_filings.json) is saved.
 
 ## What's new in v3: a deterministic finance tool, trends, and a live demo
 
@@ -48,6 +85,7 @@ python run_evals.py --backend ollama    # regenerate the results table, now incl
 | Multi-agent orchestration (LangGraph state graph, conditional routing, bounded revision loop) | `analyst/agents.py` |
 | RAG: 10-K HTML parsing, Item-level sectioning, chunking with overlap, metadata filters | `analyst/text.py`, `analyst/sec.py` |
 | Hybrid search: BM25 + dense vectors (Chroma) fused with RRF via LangChain `EnsembleRetriever` | `analyst/retrieval.py` |
+| Rule-based figure check before the model verifier, tested on unseen filings | `analyst/numeric_gate.py`, `validation/claim_gate.py` |
 | Evaluation with ground truth: numeric answers checked against the XBRL values tagged in the same filing | `analyst/evals.py` |
 | Faithfulness: LLM-as-judge verifier, plus a calibration step against human labels (Cohen's kappa) | `analyst/agents.py`, `analyst/judge_labels.py` |
 | Ablation: identical questions with and without the verifier | `run_evals.py` |
@@ -141,7 +179,11 @@ It creates a Python 3.12 env with `uv`, downloads the filings from SEC EDGAR, pu
 
 ## Honest limits
 
-- Five companies, one filing each, about 80 questions. That is enough to compare variants, not to claim general accuracy.
+- The main results table covers five companies and 95 questions; the v4 test covers eight more. That is enough to compare variants, not to claim general accuracy.
+- The figure check reads six common lines (revenue, net income, operating income, total assets, cash, equity) and claims about one figure and one year. Everything else goes to the model.
+- If a table is split and its year header is in another passage, the rules do not guess the year.
+- Starbucks reports in tenths of a million, which the claim test cannot match, so it contributes to the 44 questions but not to the 124 claims.
+- The v4 test used one small model on CPU. A larger verifier would make fewer mistakes of its own.
 - The verifier uses an LLM as judge. Its agreement with a human is only known once `judge_labels.py` has been run on hand-labelled claims; until then, "supported by verifier" is the model's opinion.
 - Numeric scoring accepts any number in the answer that matches the truth within 1%, so a long answer with many figures has a small chance of a lucky match.
 - Qualitative scoring checks grounding and retrieval, not the quality of the prose.
