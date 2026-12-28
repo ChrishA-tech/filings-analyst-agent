@@ -4,7 +4,7 @@ This run benchmarks a numeric retrieval-to-answer path backed by public SEC Comp
 
 ## Frozen design
 
-- Freeze 30 answerable company/metric/year questions and 15 evidence-unavailable questions across JPMorgan Chase, PepsiCo, IBM, Disney and Oracle, using fiscal years 2022–2024. These issuers were outside the agent's default corpus and the prior 150-case controlled benchmark.
+- Freeze 30 answerable company/metric/year questions and 15 evidence-unavailable questions across JPMorgan Chase, PepsiCo, IBM, Disney and Oracle, using fiscal years 2022-2024. These issuers were outside the agent's default corpus and the prior 150-case controlled benchmark.
 - Build the index from SEC filing-level assets and net income facts. Operating income questions are intentionally unsupported in this restricted corpus. A company may publish the metric elsewhere.
 - Retrieve the top three evidence rows with lexical ranking within issuer. Compare the top row as a retrieval-only answer, fresh LLM generation, and the same generation after verification.
 - Score the numeric value and cited fact against the frozen accession-backed reference. The gate itself sees the retrieved facts and the expected issuer, metric and year from the benchmark's structured query metadata. It receives neither the reference value nor the expected document ID. A deployment would need to validate how it parses arbitrary queries into that metadata.
